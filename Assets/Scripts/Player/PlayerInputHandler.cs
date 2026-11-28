@@ -10,6 +10,7 @@ namespace DragonBall.Player
     /// Reads keyboard input for Goku using Unity's New Input System (with Legacy fallback).
     /// Supports A/D or Left/Right arrows for movement, and W / Up Arrow / Space for jumping.
     /// </summary>
+    [DefaultExecutionOrder(-100)]
     public class PlayerInputHandler : MonoBehaviour, IFighterInput
     {
         public float MoveX { get; private set; }
@@ -20,6 +21,7 @@ namespace DragonBall.Player
         // Ready for future combat & flight modules
         public bool AttackPressed { get; private set; }
         public bool KiBlastPressed { get; private set; }
+        public bool SpecialAttackPressed { get; private set; }
         public bool BlockHeld { get; private set; }
         public bool FlightTogglePressed { get; private set; }
 
@@ -36,6 +38,7 @@ namespace DragonBall.Player
             JumpHeld = false;
             AttackPressed = false;
             KiBlastPressed = false;
+            SpecialAttackPressed = false;
             BlockHeld = false;
             FlightTogglePressed = false;
 
@@ -79,6 +82,7 @@ namespace DragonBall.Player
             // Reserved fighting bindings
             AttackPressed = keyboard.jKey.wasPressedThisFrame || keyboard.zKey.wasPressedThisFrame;
             KiBlastPressed = keyboard.kKey.wasPressedThisFrame || keyboard.xKey.wasPressedThisFrame;
+            SpecialAttackPressed = false;
             BlockHeld = keyboard.lKey.isPressed || keyboard.leftShiftKey.isPressed;
             FlightTogglePressed = keyboard.fKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
@@ -114,6 +118,7 @@ namespace DragonBall.Player
 
             AttackPressed = Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Z);
             KiBlastPressed = Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.X);
+            SpecialAttackPressed = false;
             BlockHeld = Input.GetKey(KeyCode.L) || Input.GetKey(KeyCode.LeftShift);
             FlightTogglePressed = Input.GetKeyDown(KeyCode.F);
 #endif
