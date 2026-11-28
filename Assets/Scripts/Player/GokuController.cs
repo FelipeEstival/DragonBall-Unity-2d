@@ -58,12 +58,16 @@ namespace DragonBall.Player
         private float jumpBufferTimer;
         private bool wasGrounded;
         private bool jumpCutApplied;
+        private bool isGravitySuspended;
 
         public int FacingDirection { get; private set; } = 1;
         public bool IsGrounded { get; private set; }
         public bool IsMovementLocked { get; private set; }
         public FighterState CurrentState { get; private set; } = FighterState.Idle;
         public Rigidbody2D Body => body;
+        public Animator Animator => animator;
+        public SpriteRenderer SpriteRenderer => spriteRenderer;
+        public IFighterInput InputSource => inputSource;
 
         public event Action OnJumped;
         public event Action OnLanded;
@@ -180,6 +184,35 @@ namespace DragonBall.Player
         }
 
         /// <summary>
+        /// Permite que módulos externos (combate, vida, voo) atualizem o estado de alto nível do lutador.
+        /// </summary>
+        public void SetState(FighterState newState)
+        {
+            CurrentState = newState;
+        }
+
+        /// <summary>
+        /// Suspende ou restaura a gravidade (útil para ataques aéreos ou especiais no ar como Kamehameha).
+        /// </summary>
+        public void SetGravitySuspended(bool suspended, bool stopVerticalVelocity = true)
+        {
+            isGravitySuspended = suspended;
+
+            if (suspended)
+            {
+                body.gravityScale = 0f;
+                if (stopVerticalVelocity)
+                {
+                    body.linearVelocity = new Vector2(body.linearVelocity.x, 0f);
+                }
+            }
+            else
+            {
+                ApplyDynamicGravity();
+            }
+        }
+
+        /// <summary>
         /// Sets the fighter's horizontal facing direction (+1 right, -1 left) and updates SpriteRenderer.flipX.
         /// </summary>
         public void FaceDirection(float horizontalInput)
@@ -266,6 +299,12 @@ namespace DragonBall.Player
 
         private void ApplyDynamicGravity()
         {
+            if (isGravitySuspended)
+            {
+                body.gravityScale = 0f;
+                return;
+            }
+
             body.gravityScale = body.linearVelocity.y < -0.05f
                 ? baseGravityScale * fallGravityMultiplier
                 : baseGravityScale;

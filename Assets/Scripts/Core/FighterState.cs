@@ -31,6 +31,7 @@ namespace DragonBall.Core
         // Extension hooks for future combat systems
         bool AttackPressed { get; }
         bool KiBlastPressed { get; }
+        bool SpecialAttackPressed { get; }
         bool BlockHeld { get; }
         bool FlightTogglePressed { get; }
     }
