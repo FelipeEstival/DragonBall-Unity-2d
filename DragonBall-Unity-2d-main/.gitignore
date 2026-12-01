@@ -13,6 +13,8 @@
 # Arquivos locais do editor e macOS
 .vs/
 .DS_Store
+**/.DS_Store
+.agents/
 *.csproj
 *.sln
 *.slnx
