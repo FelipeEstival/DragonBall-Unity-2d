@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using DragonBall.Core;
 
 namespace DragonBall.Combat
 {
@@ -140,8 +141,11 @@ namespace DragonBall.Combat
 
         private void TryDamageTarget(Collider2D other)
         {
-            IDamageable damageable = other.GetComponent<IDamageable>()
-                ?? other.GetComponentInParent<IDamageable>();
+            IDamageable damageable = other.GetComponent<IDamageable>();
+            if (damageable == null)
+            {
+                damageable = other.GetComponentInParent<IDamageable>();
+            }
 
             if (damageable == null || !damageable.IsAlive)
             {
@@ -176,6 +180,7 @@ namespace DragonBall.Combat
             if (damageable.TakeDamage(info))
             {
                 HitstopController.RequestHitstop(hitstopDuration);
+                CameraController2D.RequestShake(isPiercing ? 0.55f : 0.40f);
                 SpawnImpactVfx(hitPoint);
 
                 if (!isPiercing)
@@ -190,6 +195,10 @@ namespace DragonBall.Combat
             if (impactVfxPrefab != null)
             {
                 Instantiate(impactVfxPrefab, position, Quaternion.identity);
+            }
+            else
+            {
+                HitEffectSpawner.SpawnKiHit(position);
             }
         }
     }

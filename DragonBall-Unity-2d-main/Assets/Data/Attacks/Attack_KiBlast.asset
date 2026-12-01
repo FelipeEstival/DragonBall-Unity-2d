@@ -16,10 +16,10 @@ MonoBehaviour:
   category: 2
   animatorTrigger: KiBlast
   animatorStateName: Goku_KiBlast
-  damage: 12
+  damage: 14
   knockbackForce: {x: 5.5, y: 1.2}
   hitstunDuration: 0.2
-  hitstopDuration: 0.035
+  hitstopDuration: 0.045
   forwardLungeSpeed: 0
   hitboxShape: 0
   hitboxOffset: {x: 0.35, y: 0}
@@ -32,7 +32,7 @@ MonoBehaviour:
   projectileSpawnOffset: {x: 0, y: 0}
   kiCost: 15
   kiGainOnHit: 0
-  cooldown: 0.32
+  cooldown: 0.3
   totalDuration: 0.4
   fallbackComboWindowNormalized: 0.55
   lockMovement: 1

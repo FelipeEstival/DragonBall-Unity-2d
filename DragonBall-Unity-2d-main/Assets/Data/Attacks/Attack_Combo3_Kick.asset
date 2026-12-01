@@ -17,9 +17,9 @@ MonoBehaviour:
   animatorTrigger: Attack
   animatorStateName: Goku_Attack3
   damage: 18
-  knockbackForce: {x: 10.5, y: 4.5}
-  hitstunDuration: 0.35
-  hitstopDuration: 0.085
+  knockbackForce: {x: 9.5, y: 4}
+  hitstunDuration: 0.34
+  hitstopDuration: 0.07
   forwardLungeSpeed: 4.2
   hitboxShape: 0
   hitboxOffset: {x: 0.45, y: 0.1}

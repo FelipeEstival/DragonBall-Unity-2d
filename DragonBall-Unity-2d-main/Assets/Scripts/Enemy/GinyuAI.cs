@@ -32,10 +32,10 @@ namespace DragonBall.Enemy
 
         [Header("Detecção e Alcance")]
         [Tooltip("Distância máxima em que o Ginyu detecta o Goku e começa a perseguir.")]
-        [SerializeField, Min(1f)] private float detectionRange = 9.5f;
+        [SerializeField, Min(1f)] private float detectionRange = 22f;
 
         [Tooltip("Distância acima da qual o Ginyu perde o interesse e volta para Idle.")]
-        [SerializeField, Min(1f)] private float loseInterestRange = 13f;
+        [SerializeField, Min(1f)] private float loseInterestRange = 26f;
 
         [Tooltip("Distância horizontal para parar de correr e desferir o ataque.")]
         [SerializeField, Min(0.5f)] private float attackRange = 1.65f;
@@ -44,10 +44,11 @@ namespace DragonBall.Enemy
         [SerializeField, Min(0.5f)] private float maxVerticalAttackDelta = 1.6f;
 
         [Header("Movimentação")]
-        [SerializeField, Min(0f)] private float moveSpeed = 4.2f;
+        [SerializeField, Min(0f)] private float moveSpeed = 4.35f;
         [SerializeField, Min(0f)] private float acceleration = 36f;
         [SerializeField, Min(0f)] private float deceleration = 42f;
-        [SerializeField, Min(0f)] private float postAttackPause = 0.25f;
+        [SerializeField, Min(0f)] private float postAttackPause = 0.28f;
+        [SerializeField, Min(0f)] private float postHurtRecoveryPause = 0.18f;
 
         [Header("Orientação e Animator")]
         [SerializeField] private bool spritesFaceRightByDefault = true;
@@ -55,6 +56,7 @@ namespace DragonBall.Enemy
 
         private IDamageable targetDamageable;
         private Hurtbox2D[] childHurtboxes;
+        private PhysicsMaterial2D runtimeFrictionlessMaterial;
         private int facingDirection = -1; // Começa olhando para a esquerda (em direção ao Goku)
         private float targetMoveInputX;
         private float postAttackPauseTimer;
@@ -78,6 +80,10 @@ namespace DragonBall.Enemy
             {
                 targetMoveInputX = 0f;
                 isAwareOfTarget = false;
+                if (enemyCombat != null)
+                {
+                    enemyCombat.CancelAttack();
+                }
                 if (CurrentState != GinyuState.Dead)
                 {
                     CurrentState = GinyuState.Idle;
@@ -119,8 +125,27 @@ namespace DragonBall.Enemy
             childHurtboxes = GetComponentsInChildren<Hurtbox2D>(includeInactive: true);
             body.constraints |= RigidbodyConstraints2D.FreezeRotation;
 
+            // Evita travamento/aderência nas paredes laterais da arena
+            if (body.sharedMaterial == null)
+            {
+                runtimeFrictionlessMaterial = new PhysicsMaterial2D("EnemyNoFriction")
+                {
+                    friction = 0f,
+                    bounciness = 0f
+                };
+                body.sharedMaterial = runtimeFrictionlessMaterial;
+            }
+
             CacheAnimatorParameters();
             ApplyFacingDirection(facingDirection);
+        }
+
+        private void OnDestroy()
+        {
+            if (runtimeFrictionlessMaterial != null)
+            {
+                Destroy(runtimeFrictionlessMaterial);
+            }
         }
 
         private void OnEnable()
@@ -181,6 +206,7 @@ namespace DragonBall.Enemy
             else if (CurrentState == GinyuState.Hurt)
             {
                 CurrentState = GinyuState.Idle;
+                postAttackPauseTimer = Mathf.Max(postAttackPauseTimer, postHurtRecoveryPause);
             }
 
             if (postAttackPauseTimer > 0f)
@@ -393,17 +419,22 @@ namespace DragonBall.Enemy
 
         private void ResolveTargetIfNeeded()
         {
-            if (target != null)
+            if (target == null)
             {
-                return;
+                GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+                if (playerObj != null)
+                {
+                    target = playerObj.transform;
+                }
             }
 
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
+            if (target != null && targetDamageable == null)
             {
-                target = playerObj.transform;
-                targetDamageable = playerObj.GetComponent<IDamageable>()
-                    ?? playerObj.GetComponentInParent<IDamageable>();
+                targetDamageable = target.GetComponent<IDamageable>();
+                if (targetDamageable == null)
+                {
+                    targetDamageable = target.GetComponentInParent<IDamageable>();
+                }
             }
         }
 
