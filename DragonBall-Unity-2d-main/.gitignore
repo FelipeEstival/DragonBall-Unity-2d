@@ -19,6 +19,7 @@
 
 # macOS
 .DS_Store
+**/.DS_Store
 
 # Unity
 [Ll]ibrary/
