@@ -1,0 +1,1209 @@
+fileFormatVersion: 2
+guid: a3b277ade816a42e89e64fd3aedc3dc3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3648621626206947100
+    second: COMANDOS-NOVO_0
+  - first:
+      213: 7382245503629818673
+    second: COMANDOS-NOVO_1
+  - first:
+      213: -8081328670015918946
+    second: COMANDOS-NOVO_2
+  - first:
+      213: 7090118895788419981
+    second: COMANDOS-NOVO_3
+  - first:
+      213: 8676928715888137779
+    second: COMANDOS-NOVO_4
+  - first:
+      213: -993551202495937991
+    second: COMANDOS-NOVO_5
+  - first:
+      213: 3179993960766442149
+    second: COMANDOS-NOVO_6
+  - first:
+      213: 5243665678130252077
+    second: COMANDOS-NOVO_7
+  - first:
+      213: -3358363063809014203
+    second: COMANDOS-NOVO_8
+  - first:
+      213: -951764095403531932
+    second: COMANDOS-NOVO_9
+  - first:
+      213: 5979764739568288492
+    second: COMANDOS-NOVO_10
+  - first:
+      213: -1444462685719903829
+    second: COMANDOS-NOVO_11
+  - first:
+      213: -3809126234338238975
+    second: COMANDOS-NOVO_12
+  - first:
+      213: -6042783654933562642
+    second: COMANDOS-NOVO_13
+  - first:
+      213: -48150488309821458
+    second: COMANDOS-NOVO_14
+  - first:
+      213: 4646317505664008284
+    second: COMANDOS-NOVO_15
+  - first:
+      213: 238990334229416038
+    second: COMANDOS-NOVO_16
+  - first:
+      213: -618756623808360778
+    second: COMANDOS-NOVO_17
+  - first:
+      213: -3801228049616725191
+    second: COMANDOS-NOVO_18
+  - first:
+      213: -5132244022791594501
+    second: COMANDOS-NOVO_19
+  - first:
+      213: 5361540533100775944
+    second: COMANDOS-NOVO_20
+  - first:
+      213: 5313527433968308143
+    second: COMANDOS-NOVO_21
+  - first:
+      213: 1115134707935413409
+    second: COMANDOS-NOVO_22
+  - first:
+      213: 308447940018647579
+    second: COMANDOS-NOVO_23
+  - first:
+      213: 9053098242497430310
+    second: COMANDOS-NOVO_24
+  - first:
+      213: -3022467547526159152
+    second: COMANDOS-NOVO_25
+  - first:
+      213: 4315930097199990081
+    second: COMANDOS-NOVO_26
+  - first:
+      213: -2412905507747365307
+    second: COMANDOS-NOVO_27
+  - first:
+      213: 8964889645774450271
+    second: COMANDOS-NOVO_28
+  - first:
+      213: -646383398018851579
+    second: COMANDOS-NOVO_29
+  - first:
+      213: -4246160244289838715
+    second: COMANDOS-NOVO_30
+  - first:
+      213: 713354313482288659
+    second: COMANDOS-NOVO_31
+  - first:
+      213: 5030603587461089149
+    second: COMANDOS-NOVO_32
+  - first:
+      213: 1428543905875964053
+    second: COMANDOS-NOVO_33
+  - first:
+      213: 7133113591085949506
+    second: COMANDOS-NOVO_34
+  - first:
+      213: -2070551877413858475
+    second: COMANDOS-NOVO_35
+  - first:
+      213: 5420288828433618482
+    second: COMANDOS-NOVO_36
+  - first:
+      213: 3139589529002714267
+    second: COMANDOS-NOVO_37
+  - first:
+      213: 7575837823660154365
+    second: COMANDOS-NOVO_38
+  - first:
+      213: -3445970515645744929
+    second: COMANDOS-NOVO_39
+  - first:
+      213: -7380178646195583813
+    second: COMANDOS-NOVO_40
+  - first:
+      213: 2999035792951777894
+    second: COMANDOS-NOVO_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_0
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 433
+        width: 63
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c178fdda90282a230800000000000000
+      internalID: 3648621626206947100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 253
+        width: 165
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b74983c21037660800000000000000
+      internalID: 7382245503629818673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_2
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 342
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c658e246a59df80800000000000000
+      internalID: -8081328670015918946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_3
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 342
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8be0c61299256260800000000000000
+      internalID: 7090118895788419981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_4
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 342
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33616ebd1b4aa6870800000000000000
+      internalID: 8676928715888137779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_5
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 342
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932411502723632f0800000000000000
+      internalID: -993551202495937991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_6
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 342
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa0f53b8ab912c20800000000000000
+      internalID: 3179993960766442149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_7
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 282
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d298cd1f62e35c840800000000000000
+      internalID: 5243665678130252077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_8
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 282
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5460fda3692b461d0800000000000000
+      internalID: -3358363063809014203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_9
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 282
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461608f0997aac2f0800000000000000
+      internalID: -951764095403531932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2cf5639546cf250800000000000000
+      internalID: 5979764739568288492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_11
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 72
+        width: 165
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1cb5627dc34fbe0800000000000000
+      internalID: -1444462685719903829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_12
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 72
+        width: 165
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ed5a91fd3432bc0800000000000000
+      internalID: -3809126234338238975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_13
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 72
+        width: 164
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeaf5292848b32ca0800000000000000
+      internalID: -6042783654933562642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_14
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 131
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef0880d26fe45ff0800000000000000
+      internalID: -48150488309821458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_15
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 138
+        width: 81
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5048c677290b7040800000000000000
+      internalID: 4646317505664008284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_16
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 90
+        width: 159
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6680f785170115300800000000000000
+      internalID: 238990334229416038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_17
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 132
+        width: 75
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be8b73012cb967f0800000000000000
+      internalID: -618756623808360778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_18
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 90
+        width: 158
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b18588a335f3bc0800000000000000
+      internalID: -3801228049616725191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_19
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 5
+        width: 57
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd92e8c04b96c8b0800000000000000
+      internalID: -5132244022791594501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_20
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 41
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a845c45b4086a40800000000000000
+      internalID: 5361540533100775944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_21
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 41
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf49f58c017db940800000000000000
+      internalID: 5313527433968308143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_22
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 41
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4033fcb11c97f00800000000000000
+      internalID: 1115134707935413409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_23
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 36
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12338864c3d74400800000000000000
+      internalID: 308447940018647579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_24
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 42
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623c5ccd2e013ad70800000000000000
+      internalID: 9053098242497430310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_25
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 42
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4ae8c77c90e06d0800000000000000
+      internalID: -3022467547526159152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_26
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 41
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145c50f7e8345eb30800000000000000
+      internalID: 4315930097199990081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_27
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 41
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e722e8933a38ed0800000000000000
+      internalID: -2412905507747365307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_28
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 41
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ea6f282afa96c70800000000000000
+      internalID: 8964889645774450271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_29
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 36
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d506469b59707f0800000000000000
+      internalID: -646383398018851579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_30
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 42
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581e7b341cb9215c0800000000000000
+      internalID: -4246160244289838715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_31
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 42
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31eba16f7f756e900800000000000000
+      internalID: 713354313482288659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_32
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 0
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d778c6c3f4b40d540800000000000000
+      internalID: 5030603587461089149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_33
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 0
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59039c71d1533d310800000000000000
+      internalID: 1428543905875964053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_34
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 0
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242603ba409edf260800000000000000
+      internalID: 7133113591085949506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_35
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 0
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5539ab9a90ce343e0800000000000000
+      internalID: -2070551877413858475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_36
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 0
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 236ddc6b8fbb83b40800000000000000
+      internalID: 5420288828433618482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_37
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 0
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b942eb8da00129b20800000000000000
+      internalID: 3139589529002714267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_38
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 0
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd5b33bc58c22960800000000000000
+      internalID: 7575837823660154365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_39
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 0
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd83774d2147d20d0800000000000000
+      internalID: -3445970515645744929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_40
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 0
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb4c6968f96549990800000000000000
+      internalID: -7380178646195583813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COMANDOS-NOVO_41
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 0
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a92930a27be9920800000000000000
+      internalID: 2999035792951777894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      COMANDOS-NOVO_0: 3648621626206947100
+      COMANDOS-NOVO_1: 7382245503629818673
+      COMANDOS-NOVO_10: 5979764739568288492
+      COMANDOS-NOVO_11: -1444462685719903829
+      COMANDOS-NOVO_12: -3809126234338238975
+      COMANDOS-NOVO_13: -6042783654933562642
+      COMANDOS-NOVO_14: -48150488309821458
+      COMANDOS-NOVO_15: 4646317505664008284
+      COMANDOS-NOVO_16: 238990334229416038
+      COMANDOS-NOVO_17: -618756623808360778
+      COMANDOS-NOVO_18: -3801228049616725191
+      COMANDOS-NOVO_19: -5132244022791594501
+      COMANDOS-NOVO_2: -8081328670015918946
+      COMANDOS-NOVO_20: 5361540533100775944
+      COMANDOS-NOVO_21: 5313527433968308143
+      COMANDOS-NOVO_22: 1115134707935413409
+      COMANDOS-NOVO_23: 308447940018647579
+      COMANDOS-NOVO_24: 9053098242497430310
+      COMANDOS-NOVO_25: -3022467547526159152
+      COMANDOS-NOVO_26: 4315930097199990081
+      COMANDOS-NOVO_27: -2412905507747365307
+      COMANDOS-NOVO_28: 8964889645774450271
+      COMANDOS-NOVO_29: -646383398018851579
+      COMANDOS-NOVO_3: 7090118895788419981
+      COMANDOS-NOVO_30: -4246160244289838715
+      COMANDOS-NOVO_31: 713354313482288659
+      COMANDOS-NOVO_32: 5030603587461089149
+      COMANDOS-NOVO_33: 1428543905875964053
+      COMANDOS-NOVO_34: 7133113591085949506
+      COMANDOS-NOVO_35: -2070551877413858475
+      COMANDOS-NOVO_36: 5420288828433618482
+      COMANDOS-NOVO_37: 3139589529002714267
+      COMANDOS-NOVO_38: 7575837823660154365
+      COMANDOS-NOVO_39: -3445970515645744929
+      COMANDOS-NOVO_4: 8676928715888137779
+      COMANDOS-NOVO_40: -7380178646195583813
+      COMANDOS-NOVO_41: 2999035792951777894
+      COMANDOS-NOVO_5: -993551202495937991
+      COMANDOS-NOVO_6: 3179993960766442149
+      COMANDOS-NOVO_7: 5243665678130252077
+      COMANDOS-NOVO_8: -3358363063809014203
+      COMANDOS-NOVO_9: -951764095403531932
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

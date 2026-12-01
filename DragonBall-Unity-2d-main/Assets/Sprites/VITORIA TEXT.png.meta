@@ -1,0 +1,1989 @@
+fileFormatVersion: 2
+guid: bd6265bb3b9054ecdba469481fea36f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3908689260938126493
+    second: VITORIA TEXT_0
+  - first:
+      213: 3981673906513100820
+    second: VITORIA TEXT_1
+  - first:
+      213: 887988345936639056
+    second: VITORIA TEXT_2
+  - first:
+      213: -3407846189462154320
+    second: VITORIA TEXT_3
+  - first:
+      213: 754825882201616624
+    second: VITORIA TEXT_4
+  - first:
+      213: -7239102102080238533
+    second: VITORIA TEXT_5
+  - first:
+      213: -7240352592990000800
+    second: VITORIA TEXT_6
+  - first:
+      213: -235860609452214584
+    second: VITORIA TEXT_7
+  - first:
+      213: 3297206639711469060
+    second: VITORIA TEXT_8
+  - first:
+      213: 6508958260628904041
+    second: VITORIA TEXT_9
+  - first:
+      213: 2429411149583107606
+    second: VITORIA TEXT_10
+  - first:
+      213: 5805629985624129628
+    second: VITORIA TEXT_11
+  - first:
+      213: -7990462889781205156
+    second: VITORIA TEXT_12
+  - first:
+      213: -6893814931296548096
+    second: VITORIA TEXT_13
+  - first:
+      213: -4008307288709461057
+    second: VITORIA TEXT_14
+  - first:
+      213: -5697316754955407308
+    second: VITORIA TEXT_15
+  - first:
+      213: -7716443718642106978
+    second: VITORIA TEXT_16
+  - first:
+      213: 7716248042651831417
+    second: VITORIA TEXT_17
+  - first:
+      213: -5871423566094378611
+    second: VITORIA TEXT_18
+  - first:
+      213: -7329071253438169134
+    second: VITORIA TEXT_19
+  - first:
+      213: 910997830935808465
+    second: VITORIA TEXT_20
+  - first:
+      213: -2295421270338131301
+    second: VITORIA TEXT_21
+  - first:
+      213: -7722364759497691977
+    second: VITORIA TEXT_22
+  - first:
+      213: 8111965788991351057
+    second: VITORIA TEXT_23
+  - first:
+      213: -2333158405709436942
+    second: VITORIA TEXT_24
+  - first:
+      213: -881917059158909256
+    second: VITORIA TEXT_25
+  - first:
+      213: 2526328971386518709
+    second: VITORIA TEXT_26
+  - first:
+      213: 8471299231961911246
+    second: VITORIA TEXT_27
+  - first:
+      213: -5344322186861381832
+    second: VITORIA TEXT_28
+  - first:
+      213: -4821217253609698899
+    second: VITORIA TEXT_29
+  - first:
+      213: -2531108213258938449
+    second: VITORIA TEXT_30
+  - first:
+      213: 4504863741793166086
+    second: VITORIA TEXT_31
+  - first:
+      213: -246605256558486051
+    second: VITORIA TEXT_32
+  - first:
+      213: 6037231418820151796
+    second: VITORIA TEXT_33
+  - first:
+      213: 3339624340966833944
+    second: VITORIA TEXT_34
+  - first:
+      213: -5277469009573026684
+    second: VITORIA TEXT_35
+  - first:
+      213: -6868440262523298513
+    second: VITORIA TEXT_36
+  - first:
+      213: 9022828717305014049
+    second: VITORIA TEXT_37
+  - first:
+      213: 7792947904160844175
+    second: VITORIA TEXT_38
+  - first:
+      213: -6464612120255504991
+    second: VITORIA TEXT_39
+  - first:
+      213: 6085640129765310192
+    second: VITORIA TEXT_40
+  - first:
+      213: 4927569731339507190
+    second: VITORIA TEXT_41
+  - first:
+      213: 7627319023179429437
+    second: VITORIA TEXT_42
+  - first:
+      213: -7781191008190609822
+    second: VITORIA TEXT_43
+  - first:
+      213: 5876566185101050511
+    second: VITORIA TEXT_44
+  - first:
+      213: -544001856413184543
+    second: VITORIA TEXT_45
+  - first:
+      213: 7406330136433931323
+    second: VITORIA TEXT_46
+  - first:
+      213: -3689963550473919803
+    second: VITORIA TEXT_47
+  - first:
+      213: -8569565776190637375
+    second: VITORIA TEXT_48
+  - first:
+      213: 5125408865661681838
+    second: VITORIA TEXT_49
+  - first:
+      213: 5913853658741232530
+    second: VITORIA TEXT_50
+  - first:
+      213: 113401143713033047
+    second: VITORIA TEXT_51
+  - first:
+      213: -649495259982715963
+    second: VITORIA TEXT_52
+  - first:
+      213: 7723684759751811994
+    second: VITORIA TEXT_53
+  - first:
+      213: -6982942307468352431
+    second: VITORIA TEXT_54
+  - first:
+      213: -8534278009522873736
+    second: VITORIA TEXT_55
+  - first:
+      213: -7089324815162843941
+    second: VITORIA TEXT_56
+  - first:
+      213: 6743847891050788322
+    second: VITORIA TEXT_57
+  - first:
+      213: -5081397827918878257
+    second: VITORIA TEXT_58
+  - first:
+      213: -1201303934725588911
+    second: VITORIA TEXT_59
+  - first:
+      213: -3024461964276535996
+    second: VITORIA TEXT_60
+  - first:
+      213: -7235798543877364663
+    second: VITORIA TEXT_61
+  - first:
+      213: 3540310274638183505
+    second: VITORIA TEXT_62
+  - first:
+      213: 5613303107761405298
+    second: VITORIA TEXT_63
+  - first:
+      213: -5389932080298054650
+    second: VITORIA TEXT_64
+  - first:
+      213: 7431029007104675277
+    second: VITORIA TEXT_65
+  - first:
+      213: -2071861234737036972
+    second: VITORIA TEXT_66
+  - first:
+      213: 3536344871922011186
+    second: VITORIA TEXT_67
+  - first:
+      213: 7828500514594201500
+    second: VITORIA TEXT_68
+  - first:
+      213: 5016974263002784642
+    second: VITORIA TEXT_69
+  - first:
+      213: -6003686974949450984
+    second: VITORIA TEXT_70
+  - first:
+      213: 2030366468494460720
+    second: VITORIA TEXT_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VITORIA TEXT_0
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 827
+        width: 128
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b166883db81c9c0800000000000000
+      internalID: -3908689260938126493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_1
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 850
+        width: 34
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410c729725fb14730800000000000000
+      internalID: 3981673906513100820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_2
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 843
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0547d3422b4c25c00800000000000000
+      internalID: 887988345936639056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_3
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 874
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b390fb32f5e4b0d0800000000000000
+      internalID: -3407846189462154320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_4
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 531
+        width: 267
+        height: 338
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0f5eff32ea97a00800000000000000
+      internalID: 754825882201616624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_5
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 810
+        width: 34
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c49b81efa898b90800000000000000
+      internalID: -7239102102080238533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_6
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 746
+        width: 402
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069a04e7da9158b90800000000000000
+      internalID: -7240352592990000800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_7
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 827
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6f71d760e0abcf0800000000000000
+      internalID: -235860609452214584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_8
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 779
+        width: 58
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ebf0f28f702cd20800000000000000
+      internalID: 3297206639711469060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_9
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 451
+        width: 218
+        height: 394
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96851a65d07745a50800000000000000
+      internalID: 6508958260628904041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_10
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 779
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6164648a19007b120800000000000000
+      internalID: 2429411149583107606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_11
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 754
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c508b7e56bdb19050800000000000000
+      internalID: 5805629985624129628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_12
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 779
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5766a7465c2c1190800000000000000
+      internalID: -7990462889781205156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_13
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 715
+        width: 114
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b09c058df3450a0800000000000000
+      internalID: -6893814931296548096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_14
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 723
+        width: 43
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb0dd102c1af58c0800000000000000
+      internalID: -4008307288709461057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_15
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 787
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4307008d8901fe0b0800000000000000
+      internalID: -5697316754955407308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_16
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 747
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9dfa05425fa9e490800000000000000
+      internalID: -7716443718642106978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_17
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 707
+        width: 67
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cc01d56be951b60800000000000000
+      internalID: 7716248042651831417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_18
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 730
+        width: 163
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d895611ff53848ea0800000000000000
+      internalID: -5871423566094378611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_19
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 739
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df7a4da688e94a90800000000000000
+      internalID: -7329071253438169134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_20
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 387
+        width: 258
+        height: 370
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9841853b384ac00800000000000000
+      internalID: 910997830935808465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_21
+      rect:
+        serializedVersion: 2
+        x: 1743
+        y: 715
+        width: 19
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9aae9b24860520e0800000000000000
+      internalID: -2295421270338131301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_22
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 283
+        width: 314
+        height: 450
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc25248a26a4d490800000000000000
+      internalID: -7722364759497691977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_23
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 675
+        width: 34
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11963f2f7ed739070800000000000000
+      internalID: 8111965788991351057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_24
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 707
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7e8f6aac4fe9fd0800000000000000
+      internalID: -2333158405709436942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_25
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 715
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bed9777b1dc2c3f0800000000000000
+      internalID: -881917059158909256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_26
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 363
+        width: 266
+        height: 354
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc754d70d25f0320800000000000000
+      internalID: 2526328971386518709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_27
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 379
+        width: 170
+        height: 354
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf0123c4c9109570800000000000000
+      internalID: 8471299231961911246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_28
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 522
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83773e6594725d5b0800000000000000
+      internalID: -5344322186861381832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_29
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 331
+        width: 170
+        height: 338
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da90c95a378971db0800000000000000
+      internalID: -4821217253609698899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_30
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 347
+        width: 226
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa790ac8d72bfdcd0800000000000000
+      internalID: -2531108213258938449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_31
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 355
+        width: 226
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6036e1394bd748e30800000000000000
+      internalID: 4504863741793166086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_32
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 467
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd561363d1e39cf0800000000000000
+      internalID: -246605256558486051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_33
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 418
+        width: 98
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f94a912dfd88c350800000000000000
+      internalID: 6037231418820151796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_34
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 395
+        width: 59
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f739ed4aab85e20800000000000000
+      internalID: 3339624340966833944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_35
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 315
+        width: 106
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4846443a5e9a2c6b0800000000000000
+      internalID: -5277469009573026684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_36
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 235
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2dde47c8f56ea0a0800000000000000
+      internalID: -6868440262523298513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 379
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127a824d9e6873d70800000000000000
+      internalID: 9022828717305014049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_38
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 370
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89c1ac74dc162c60800000000000000
+      internalID: 7792947904160844175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_39
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 314
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad5c7117851946a0800000000000000
+      internalID: -6464612120255504991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_40
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 323
+        width: 59
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fef5857479847450800000000000000
+      internalID: 6085640129765310192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_41
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 299
+        width: 89
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f55572309e326440800000000000000
+      internalID: 4927569731339507190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_42
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 315
+        width: 88
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3670358d3ea9d960800000000000000
+      internalID: 7627319023179429437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_43
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 322
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266c55b2108a30490800000000000000
+      internalID: -7781191008190609822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_44
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 323
+        width: 105
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82450a5fc1cd8150800000000000000
+      internalID: 5876566185101050511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_45
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 291
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edc65f91315378f0800000000000000
+      internalID: -544001856413184543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_46
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 275
+        width: 99
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b343a67c40298c660800000000000000
+      internalID: 7406330136433931323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_47
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 323
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2ecdb73bd9accc0800000000000000
+      internalID: -3689963550473919803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_48
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 299
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1caffce7459c21980800000000000000
+      internalID: -8569565776190637375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_49
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 187
+        width: 148
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0076e253c112740800000000000000
+      internalID: 5125408865661681838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 235
+        width: 97
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2935ae6d19a321250800000000000000
+      internalID: 5913853658741232530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_51
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 252
+        width: 153
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b63284db1e29100800000000000000
+      internalID: 113401143713033047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_52
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 276
+        width: 26
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c32e6190878cf6f0800000000000000
+      internalID: -649495259982715963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_53
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 235
+        width: 11
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93ea1efd5a003b60800000000000000
+      internalID: 7723684759751811994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_54
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 259
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1546d44f7fa971f90800000000000000
+      internalID: -6982942307468352431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_55
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 235
+        width: 562
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a16fbed57209980800000000000000
+      internalID: -8534278009522873736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_56
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 259
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc5bd634a8ad9d90800000000000000
+      internalID: -7089324815162843941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_57
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 243
+        width: 10
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5795d2de5f69d50800000000000000
+      internalID: 6743847891050788322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_58
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 283
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc92470199f3b79b0800000000000000
+      internalID: -5081397827918878257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_59
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 283
+        width: 88
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158f667af6c145fe0800000000000000
+      internalID: -1201303934725588911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_60
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 211
+        width: 58
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ded962ed3f606d0800000000000000
+      internalID: -3024461964276535996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_61
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 227
+        width: 10
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944a6edaf87459b90800000000000000
+      internalID: -7235798543877364663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_62
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 203
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c797aff65b12130800000000000000
+      internalID: 3540310274638183505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_63
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 243
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27df6ba9f6576ed40800000000000000
+      internalID: 5613303107761405298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_64
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 227
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c2a5e745d1335b0800000000000000
+      internalID: -5389932080298054650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_65
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 243
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd091cb281502760800000000000000
+      internalID: 7431029007104675277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_66
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 211
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451c8972f254f33e0800000000000000
+      internalID: -2071861234737036972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_67
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 203
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c8f26bcee931130800000000000000
+      internalID: 3536344871922011186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_68
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 163
+        width: 51
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f9958adbb64ac60800000000000000
+      internalID: 7828500514594201500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_69
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 203
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283ee89d28fdf9540800000000000000
+      internalID: 5016974263002784642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_70
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 195
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b9f73518e9eaca0800000000000000
+      internalID: -6003686974949450984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VITORIA TEXT_71
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 187
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0370a76bb8f4d2c10800000000000000
+      internalID: 2030366468494460720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VITORIA TEXT_0: -3908689260938126493
+      VITORIA TEXT_1: 3981673906513100820
+      VITORIA TEXT_10: 2429411149583107606
+      VITORIA TEXT_11: 5805629985624129628
+      VITORIA TEXT_12: -7990462889781205156
+      VITORIA TEXT_13: -6893814931296548096
+      VITORIA TEXT_14: -4008307288709461057
+      VITORIA TEXT_15: -5697316754955407308
+      VITORIA TEXT_16: -7716443718642106978
+      VITORIA TEXT_17: 7716248042651831417
+      VITORIA TEXT_18: -5871423566094378611
+      VITORIA TEXT_19: -7329071253438169134
+      VITORIA TEXT_2: 887988345936639056
+      VITORIA TEXT_20: 910997830935808465
+      VITORIA TEXT_21: -2295421270338131301
+      VITORIA TEXT_22: -7722364759497691977
+      VITORIA TEXT_23: 8111965788991351057
+      VITORIA TEXT_24: -2333158405709436942
+      VITORIA TEXT_25: -881917059158909256
+      VITORIA TEXT_26: 2526328971386518709
+      VITORIA TEXT_27: 8471299231961911246
+      VITORIA TEXT_28: -5344322186861381832
+      VITORIA TEXT_29: -4821217253609698899
+      VITORIA TEXT_3: -3407846189462154320
+      VITORIA TEXT_30: -2531108213258938449
+      VITORIA TEXT_31: 4504863741793166086
+      VITORIA TEXT_32: -246605256558486051
+      VITORIA TEXT_33: 6037231418820151796
+      VITORIA TEXT_34: 3339624340966833944
+      VITORIA TEXT_35: -5277469009573026684
+      VITORIA TEXT_36: -6868440262523298513
+      VITORIA TEXT_37: 9022828717305014049
+      VITORIA TEXT_38: 7792947904160844175
+      VITORIA TEXT_39: -6464612120255504991
+      VITORIA TEXT_4: 754825882201616624
+      VITORIA TEXT_40: 6085640129765310192
+      VITORIA TEXT_41: 4927569731339507190
+      VITORIA TEXT_42: 7627319023179429437
+      VITORIA TEXT_43: -7781191008190609822
+      VITORIA TEXT_44: 5876566185101050511
+      VITORIA TEXT_45: -544001856413184543
+      VITORIA TEXT_46: 7406330136433931323
+      VITORIA TEXT_47: -3689963550473919803
+      VITORIA TEXT_48: -8569565776190637375
+      VITORIA TEXT_49: 5125408865661681838
+      VITORIA TEXT_5: -7239102102080238533
+      VITORIA TEXT_50: 5913853658741232530
+      VITORIA TEXT_51: 113401143713033047
+      VITORIA TEXT_52: -649495259982715963
+      VITORIA TEXT_53: 7723684759751811994
+      VITORIA TEXT_54: -6982942307468352431
+      VITORIA TEXT_55: -8534278009522873736
+      VITORIA TEXT_56: -7089324815162843941
+      VITORIA TEXT_57: 6743847891050788322
+      VITORIA TEXT_58: -5081397827918878257
+      VITORIA TEXT_59: -1201303934725588911
+      VITORIA TEXT_6: -7240352592990000800
+      VITORIA TEXT_60: -3024461964276535996
+      VITORIA TEXT_61: -7235798543877364663
+      VITORIA TEXT_62: 3540310274638183505
+      VITORIA TEXT_63: 5613303107761405298
+      VITORIA TEXT_64: -5389932080298054650
+      VITORIA TEXT_65: 7431029007104675277
+      VITORIA TEXT_66: -2071861234737036972
+      VITORIA TEXT_67: 3536344871922011186
+      VITORIA TEXT_68: 7828500514594201500
+      VITORIA TEXT_69: 5016974263002784642
+      VITORIA TEXT_7: -235860609452214584
+      VITORIA TEXT_70: -6003686974949450984
+      VITORIA TEXT_71: 2030366468494460720
+      VITORIA TEXT_8: 3297206639711469060
+      VITORIA TEXT_9: 6508958260628904041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
