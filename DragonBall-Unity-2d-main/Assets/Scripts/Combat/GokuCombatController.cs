@@ -61,7 +61,7 @@ namespace DragonBall.Combat
 
         [Header("Combo, Buffer e Física de Golpe")]
         [Tooltip("Tempo em segundos que um clique de ataque fica guardado no buffer para encadear o próximo golpe.")]
-        [SerializeField, Min(0.05f)] private float attackBufferTime = 0.22f;
+        [SerializeField, Min(0.05f)] private float attackBufferTime = 0.26f;
 
         [Tooltip("Tempo sem atacar após o fim de um golpe antes de resetar o combo para o Hit 1.")]
         [SerializeField, Min(0.1f)] private float comboResetTime = 0.75f;
@@ -86,9 +86,14 @@ namespace DragonBall.Combat
 
         private IFighterInput inputSource;
         private Animator animator;
+        private Hurtbox2D[] childHurtboxes;
         private readonly HashSet<int> availableAnimatorParams = new HashSet<int>();
         private int isAttackingParamHash;
         private int comboStepParamHash;
+        private int attackTriggerHash;
+        private int airAttackTriggerHash;
+        private int kiBlastTriggerHash;
+        private int specialTriggerHash;
 
         // Posições locais iniciais para espelhar AttackPoint e FirePoint sem escalar o transform do Goku
         private Vector3 initialAttackPointLocalPos;
@@ -170,6 +175,7 @@ namespace DragonBall.Combat
 
             initialAttackPointLocalPos = attackPoint.localPosition;
             initialFirePointLocalPos = firePoint.localPosition;
+            childHurtboxes = GetComponentsInChildren<Hurtbox2D>(includeInactive: true);
 
             // Resolve automaticamente a Layer 'Enemy' se não tiver sido configurada no Inspector
             if (enemyLayer.value == 0)
@@ -259,6 +265,11 @@ namespace DragonBall.Combat
                         gokuController.SetMovementLocked(false, stopHorizontalVelocity: false);
                     }
                 }
+            }
+
+            if (gokuController != null && gokuController.IsExternallyLocked)
+            {
+                return;
             }
 
             if (inputSource == null)
@@ -562,6 +573,7 @@ namespace DragonBall.Combat
             {
                 animator.SetBool(isAttackingParamHash, false);
             }
+            ResetAttackTriggers();
 
             // Avança o índice para o próximo clique dentro da janela de reset ou reseta após o golpe finalizador
             if (wasGroundMelee && !wasLastComboHit)
@@ -606,6 +618,7 @@ namespace DragonBall.Combat
             {
                 animator.SetBool(isAttackingParamHash, false);
             }
+            ResetAttackTriggers();
         }
 
         private void ResetCombo()
@@ -761,8 +774,11 @@ namespace DragonBall.Combat
                     continue;
                 }
 
-                IDamageable damageable = hitCollider.GetComponent<IDamageable>()
-                    ?? hitCollider.GetComponentInParent<IDamageable>();
+                IDamageable damageable = hitCollider.GetComponent<IDamageable>();
+                if (damageable == null)
+                {
+                    damageable = hitCollider.GetComponentInParent<IDamageable>();
+                }
 
                 if (damageable == null || !damageable.IsAlive)
                 {
@@ -813,9 +829,19 @@ namespace DragonBall.Combat
                         HitstopController.RequestHitstop(activeAttack.hitstopDuration);
                     }
 
+                    // Screen Shake proporcional à força do golpe (leve para jab, médio para cruzado/chute aéreo, forte para finalizador)
+                    bool isHeavyHit = activeAttack.damage >= 15f
+                        || (groundComboAttacks != null && groundComboAttacks.Length > 1 && currentComboIndex >= groundComboAttacks.Length - 1);
+                    float shakeTrauma = isHeavyHit ? 0.50f : (activeAttack.damage >= 10f ? 0.30f : 0.22f);
+                    CameraController2D.RequestShake(shakeTrauma);
+
                     if (meleeHitVfxPrefab != null)
                     {
                         Instantiate(meleeHitVfxPrefab, hitPoint, Quaternion.identity);
+                    }
+                    else
+                    {
+                        HitEffectSpawner.SpawnMeleeHit(hitPoint, isHeavyHit);
                     }
 
                     OnMeleeHitConnected?.Invoke(activeAttack, hitPoint);
@@ -877,8 +903,26 @@ namespace DragonBall.Combat
             ForceCancelAttack();
             if (gokuController != null)
             {
-                gokuController.SetMovementLocked(true, stopHorizontalVelocity: true);
+                gokuController.SetExternalLock(true, stopHorizontalVelocity: true);
                 gokuController.SetState(FighterState.Dead);
+            }
+
+            if (childHurtboxes != null)
+            {
+                foreach (Hurtbox2D hurtbox in childHurtboxes)
+                {
+                    if (hurtbox == null)
+                    {
+                        continue;
+                    }
+
+                    hurtbox.enabled = false;
+                    Collider2D col = hurtbox.GetComponent<Collider2D>();
+                    if (col != null)
+                    {
+                        col.enabled = false;
+                    }
+                }
             }
         }
 
@@ -901,6 +945,10 @@ namespace DragonBall.Combat
             availableAnimatorParams.Clear();
             isAttackingParamHash = Animator.StringToHash(isAttackingParam);
             comboStepParamHash = Animator.StringToHash(comboStepParam);
+            attackTriggerHash = Animator.StringToHash("Attack");
+            airAttackTriggerHash = Animator.StringToHash("AirAttack");
+            kiBlastTriggerHash = Animator.StringToHash("KiBlast");
+            specialTriggerHash = Animator.StringToHash("Special");
 
             if (animator == null || animator.runtimeAnimatorController == null)
             {
@@ -911,6 +959,19 @@ namespace DragonBall.Combat
             {
                 availableAnimatorParams.Add(param.nameHash);
             }
+        }
+
+        private void ResetAttackTriggers()
+        {
+            if (animator == null || animator.runtimeAnimatorController == null)
+            {
+                return;
+            }
+
+            if (availableAnimatorParams.Contains(attackTriggerHash)) animator.ResetTrigger(attackTriggerHash);
+            if (availableAnimatorParams.Contains(airAttackTriggerHash)) animator.ResetTrigger(airAttackTriggerHash);
+            if (availableAnimatorParams.Contains(kiBlastTriggerHash)) animator.ResetTrigger(kiBlastTriggerHash);
+            if (availableAnimatorParams.Contains(specialTriggerHash)) animator.ResetTrigger(specialTriggerHash);
         }
 
         private void TriggerAttackAnimation(AttackData attack)

@@ -59,10 +59,14 @@ namespace DragonBall.Player
         private bool wasGrounded;
         private bool jumpCutApplied;
         private bool isGravitySuspended;
+        private bool isCombatLocked;
+        private bool isExternallyLocked;
+        private PhysicsMaterial2D runtimeFrictionlessMaterial;
 
         public int FacingDirection { get; private set; } = 1;
         public bool IsGrounded { get; private set; }
-        public bool IsMovementLocked { get; private set; }
+        public bool IsExternallyLocked => isExternallyLocked;
+        public bool IsMovementLocked => isExternallyLocked || isCombatLocked;
         public FighterState CurrentState { get; private set; } = FighterState.Idle;
         public Rigidbody2D Body => body;
         public Animator Animator => animator;
@@ -96,6 +100,17 @@ namespace DragonBall.Player
             // Ensure Z rotation is always locked for 2D side-view fighting physics
             body.constraints |= RigidbodyConstraints2D.FreezeRotation;
             body.gravityScale = baseGravityScale;
+
+            // Material sem atrito evita que o Goku grude nas paredes laterais ou sobre a cabeça do inimigo no ar
+            if (body.sharedMaterial == null)
+            {
+                runtimeFrictionlessMaterial = new PhysicsMaterial2D("FighterNoFriction")
+                {
+                    friction = 0f,
+                    bounciness = 0f
+                };
+                body.sharedMaterial = runtimeFrictionlessMaterial;
+            }
 
             // Auto-resolve Ground layer if not assigned in the Inspector
             if (groundLayer.value == 0)
@@ -160,6 +175,25 @@ namespace DragonBall.Player
                 ApplyHorizontalMovement();
                 TryExecuteBufferedJump();
             }
+            else if (CurrentState == FighterState.HitStun && body != null)
+            {
+                // Desaceleração suave do knockback para sensação de impacto firme sem deslizar infinitamente
+                float dampedX = Mathf.MoveTowards(
+                    body.linearVelocity.x,
+                    0f,
+                    groundDeceleration * 0.35f * Time.fixedDeltaTime
+                );
+                body.linearVelocity = new Vector2(dampedX, body.linearVelocity.y);
+            }
+            else if (isExternallyLocked && body != null && CurrentState != FighterState.Attacking)
+            {
+                float stoppedX = Mathf.MoveTowards(
+                    body.linearVelocity.x,
+                    0f,
+                    groundDeceleration * Time.fixedDeltaTime
+                );
+                body.linearVelocity = new Vector2(stoppedX, body.linearVelocity.y);
+            }
 
             ApplyDynamicGravity();
             UpdateState();
@@ -167,16 +201,34 @@ namespace DragonBall.Player
         }
 
         /// <summary>
-        /// Locks or unlocks player locomotion (useful during melee combos, ki blasts, hitstun, or cutscenes).
+        /// Trava ou libera o lutador por controle de partida (WaitingToStart, Intro, MatchEnd).
+        /// Independente do lock de combate/hitstun para nunca ser liberado acidentalmente no meio de uma cutscene.
         /// </summary>
-        public void SetMovementLocked(bool locked, bool stopHorizontalVelocity = true)
+        public void SetExternalLock(bool locked, bool stopHorizontalVelocity = true)
         {
-            IsMovementLocked = locked;
+            isExternallyLocked = locked;
 
             if (locked)
             {
                 jumpBufferTimer = 0f;
-                if (stopHorizontalVelocity)
+                if (stopHorizontalVelocity && body != null)
+                {
+                    body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Locks or unlocks player locomotion (useful during melee combos, ki blasts, or hitstun).
+        /// </summary>
+        public void SetMovementLocked(bool locked, bool stopHorizontalVelocity = true)
+        {
+            isCombatLocked = locked;
+
+            if (locked)
+            {
+                jumpBufferTimer = 0f;
+                if (stopHorizontalVelocity && body != null)
                 {
                     body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
                 }
@@ -416,6 +468,14 @@ namespace DragonBall.Player
             if (availableAnimatorParams.Contains(verticalVelocityParamHash))
             {
                 animator.SetFloat(verticalVelocityParamHash, body.linearVelocity.y);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (runtimeFrictionlessMaterial != null)
+            {
+                Destroy(runtimeFrictionlessMaterial);
             }
         }
 

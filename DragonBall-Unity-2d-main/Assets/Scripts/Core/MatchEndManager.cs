@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DragonBall.Combat;
@@ -102,6 +103,7 @@ namespace DragonBall.Core
 
         private Coroutine endSequenceRoutine;
         private Coroutine dragonBallLoopRoutine;
+        private MatchIntroManager matchIntroManager;
 
         private Vector3 victoryBaseScale = Vector3.one;
         private Vector3 defeatBaseScale = Vector3.one;
@@ -469,6 +471,11 @@ namespace DragonBall.Core
                 buttonsCanvasGroup.interactable = true;
                 buttonsCanvasGroup.blocksRaycasts = true;
             }
+
+            if (playAgainButton != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(playAgainButton.gameObject);
+            }
         }
 
         private static IEnumerator FadeCanvasGroupRoutine(CanvasGroup group, float from, float to, float duration)
@@ -507,6 +514,11 @@ namespace DragonBall.Core
 
         private void LockAllFightersImmediately()
         {
+            if (matchIntroManager != null)
+            {
+                matchIntroManager.NotifyMatchEnded();
+            }
+
             if (gokuInputHandler != null)
             {
                 gokuInputHandler.SetInputLocked(true);
@@ -519,7 +531,7 @@ namespace DragonBall.Core
 
             if (gokuController != null)
             {
-                gokuController.SetMovementLocked(true, stopHorizontalVelocity: true);
+                gokuController.SetExternalLock(true, stopHorizontalVelocity: true);
             }
 
             if (enemyAI != null)
@@ -680,6 +692,11 @@ namespace DragonBall.Core
             if (audioSource == null)
             {
                 audioSource = GetComponent<AudioSource>();
+            }
+
+            if (matchIntroManager == null)
+            {
+                matchIntroManager = FindFirstObjectByType<MatchIntroManager>();
             }
         }
 

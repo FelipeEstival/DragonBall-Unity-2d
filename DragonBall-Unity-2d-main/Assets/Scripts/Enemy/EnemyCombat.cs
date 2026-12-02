@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using DragonBall.Combat;
+using DragonBall.Core;
 
 namespace DragonBall.Enemy
 {
@@ -22,11 +23,12 @@ namespace DragonBall.Enemy
         [SerializeField, Min(0f)] private float attackDamage = 12f;
         [SerializeField] private Vector2 knockbackForce = new Vector2(6f, 2.2f);
         [SerializeField, Min(0f)] private float hitstunDuration = 0.25f;
-        [SerializeField, Range(0f, 0.2f)] private float hitstopDuration = 0.045f;
+        [SerializeField, Range(0f, 0.2f)] private float hitstopDuration = 0.05f;
+        [SerializeField, Range(0f, 1f)] private float hitScreenShakeTrauma = 0.34f;
         [SerializeField, Min(0f)] private float forwardLungeSpeed = 3.0f;
 
         [Header("Cooldown e Failsafe")]
-        [SerializeField, Min(0.1f)] private float attackCooldown = 1.25f;
+        [SerializeField, Min(0.1f)] private float attackCooldown = 1.35f;
         [Tooltip("Duração máxima de segurança caso o Animation Event 'AnimEvent_EndAttack' não dispare.")]
         [SerializeField, Min(0.1f)] private float attackDurationFailsafe = 0.65f;
 
@@ -204,9 +206,17 @@ namespace DragonBall.Enemy
             attackElapsedTimer = 0f;
             hitTargetsThisSwing.Clear();
 
-            if (animator != null && hasIsAttackingParam)
+            if (animator != null)
             {
-                animator.SetBool(isAttackingParamHash, false);
+                if (hasIsAttackingParam)
+                {
+                    animator.SetBool(isAttackingParamHash, false);
+                }
+
+                if (hasAttackTrigger)
+                {
+                    animator.ResetTrigger(attackTriggerHash);
+                }
             }
 
             OnAttackFinished?.Invoke();
@@ -258,9 +268,17 @@ namespace DragonBall.Enemy
             attackElapsedTimer = 0f;
             hitTargetsThisSwing.Clear();
 
-            if (animator != null && hasIsAttackingParam)
+            if (animator != null)
             {
-                animator.SetBool(isAttackingParamHash, false);
+                if (hasIsAttackingParam)
+                {
+                    animator.SetBool(isAttackingParamHash, false);
+                }
+
+                if (hasAttackTrigger)
+                {
+                    animator.ResetTrigger(attackTriggerHash);
+                }
             }
 
             OnAttackFinished?.Invoke();
@@ -286,8 +304,11 @@ namespace DragonBall.Enemy
                     continue;
                 }
 
-                IDamageable damageable = hitCollider.GetComponent<IDamageable>()
-                    ?? hitCollider.GetComponentInParent<IDamageable>();
+                IDamageable damageable = hitCollider.GetComponent<IDamageable>();
+                if (damageable == null)
+                {
+                    damageable = hitCollider.GetComponentInParent<IDamageable>();
+                }
 
                 if (damageable == null || !damageable.IsAlive)
                 {
@@ -322,6 +343,8 @@ namespace DragonBall.Enemy
                 if (damageable.TakeDamage(info))
                 {
                     HitstopController.RequestHitstop(hitstopDuration);
+                    CameraController2D.RequestShake(hitScreenShakeTrauma);
+                    HitEffectSpawner.SpawnMeleeHit(hitPoint, isHeavy: false);
                 }
             }
         }

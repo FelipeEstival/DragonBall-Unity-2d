@@ -35,9 +35,11 @@ namespace DragonBall.EditorTools
     {
         private const string GokuSheetPath = "Assets/Sprites/GOKU-SPRITES.png";
         private const string GinyuSheetPath = "Assets/Sprites/Ginyu sprites.png";
-        private const string LifeBarSheetPath = "Assets/Sprites/VIDA-NOVA.png";
-        private const string KiBarSheetPath = "Assets/Sprites/NOVO-KI.png";
-        private const string CommandsTexturePath = "Assets/Sprites/COMANDOS-NOVO.png";
+        private const string PlayerLifeBarSheetPath = "Assets/Sprites/NOVOS/VIDA_ATUALIZADA.png";
+        private const string EnemyLifeBarSheetPath = "Assets/Sprites/NOVOS/VIDA-INIMIGO-ATUALIZADO.png";
+        private const string KiBarSheetPath = "Assets/Sprites/NOVOS/KI-ATUALIZADO.png";
+        private const string CommandsSpritePath = "Assets/Sprites/NOVOS/COMANDOS-ATUALIZADOS copiar.png";
+        private const float HudPixelsPerUnit = 100f;
         private const string StartTextTexturePath = "Assets/Sprites/START-TEXT.png";
         private const string VictoryTextTexturePath = "Assets/Sprites/VITORIA TEXT.png";
         private const string DefeatTextTexturePath = "Assets/Sprites/DERROTA_TEXT.png";
@@ -96,6 +98,24 @@ namespace DragonBall.EditorTools
             {
                 SetupCaptainGinyuEnemy();
             }
+            else
+            {
+                // Atualiza a vida padrão do Capitão Ginyu (150 -> 300) se ainda estiver no valor legado
+                GameObject existingGinyu = GameObject.Find("CaptainGinyu");
+                HealthSystem existingGinyuHealth = existingGinyu != null ? existingGinyu.GetComponent<HealthSystem>() : null;
+                if (existingGinyuHealth != null)
+                {
+                    SerializedObject ginyuHealthSo = new SerializedObject(existingGinyuHealth);
+                    SerializedProperty maxHpProp = ginyuHealthSo.FindProperty("maxHealth");
+                    if (maxHpProp != null && Mathf.Approximately(maxHpProp.floatValue, 150f))
+                    {
+                        maxHpProp.floatValue = 300f;
+                        ginyuHealthSo.ApplyModifiedPropertiesWithoutUndo();
+                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+                        EditorSceneManager.SaveOpenScenes();
+                    }
+                }
+            }
 
             if (gokuObj != null && IsCombatHudOutdated())
             {
@@ -128,7 +148,13 @@ namespace DragonBall.EditorTools
                 SetupMatchEnd();
             }
 
-            // Sincroniza Goku na cena caso ainda esteja com Kamehameha ou Combo multi-hit atribuídos
+            // Garante Câmera 2D dinâmica + Screen Shake e margem segura no fundo de Namekusei
+            if (gokuObj != null)
+            {
+                EnsureDynamicCameraAndStagePolish(gokuObj);
+            }
+
+            // Garante combo completo de 3 hits no Goku (Jab -> Cruzado -> Chute Giratório) com buffer responsivo
             if (gokuObj != null)
             {
                 GokuCombatController combat = gokuObj.GetComponent<GokuCombatController>();
@@ -136,20 +162,70 @@ namespace DragonBall.EditorTools
                 {
                     SerializedObject combatSo = new SerializedObject(combat);
                     SerializedProperty comboProp = combatSo.FindProperty("groundComboAttacks");
-                    SerializedProperty specialProp = combatSo.FindProperty("specialAttack");
-                    bool needsSimplify = comboProp.arraySize > 1 || specialProp.objectReferenceValue != null;
-                    if (needsSimplify)
+                    AttackData combo1 = AssetDatabase.LoadAssetAtPath<AttackData>($"{AttacksDataFolder}/Attack_Combo1_Jab.asset");
+                    AttackData combo2 = AssetDatabase.LoadAssetAtPath<AttackData>($"{AttacksDataFolder}/Attack_Combo2_Cross.asset");
+                    AttackData combo3 = AssetDatabase.LoadAssetAtPath<AttackData>($"{AttacksDataFolder}/Attack_Combo3_Kick.asset");
+
+                    if (combo1 != null && combo2 != null && combo3 != null && comboProp.arraySize < 3)
                     {
-                        if (comboProp.arraySize > 1)
-                        {
-                            comboProp.arraySize = 1;
-                        }
-                        specialProp.objectReferenceValue = null;
+                        comboProp.arraySize = 3;
+                        comboProp.GetArrayElementAtIndex(0).objectReferenceValue = combo1;
+                        comboProp.GetArrayElementAtIndex(1).objectReferenceValue = combo2;
+                        comboProp.GetArrayElementAtIndex(2).objectReferenceValue = combo3;
                         combatSo.ApplyModifiedPropertiesWithoutUndo();
                         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
                         EditorSceneManager.SaveOpenScenes();
                     }
                 }
+            }
+        }
+
+        private static void EnsureDynamicCameraAndStagePolish(GameObject gokuObj)
+        {
+            bool dirty = false;
+            Camera mainCam = Camera.main;
+            if (mainCam != null && mainCam.GetComponent<CameraController2D>() == null)
+            {
+                CameraController2D camCtrl = mainCam.gameObject.AddComponent<CameraController2D>();
+                GameObject ginyuObj = GameObject.Find("CaptainGinyu");
+                SerializedObject camSo = new SerializedObject(camCtrl);
+                camSo.FindProperty("playerTarget").objectReferenceValue = gokuObj != null ? gokuObj.transform : null;
+                camSo.FindProperty("enemyTarget").objectReferenceValue = ginyuObj != null ? ginyuObj.transform : null;
+                camSo.ApplyModifiedPropertiesWithoutUndo();
+                dirty = true;
+            }
+
+            // Garante margem extra de fundo para que Screen Shake forte de KO nunca revele bordas pretas
+            GameObject bgObj = GameObject.Find("NamekBackground");
+            if (bgObj != null && bgObj.transform.localScale.x < 2.58f)
+            {
+                bgObj.transform.localScale = new Vector3(2.62f, 2.62f, 1f);
+                dirty = true;
+            }
+
+            // Garante que o Capitão Ginyu mantenha perseguição ativa em toda a arena
+            GameObject ginyu = GameObject.Find("CaptainGinyu");
+            if (ginyu != null)
+            {
+                GinyuAI ai = ginyu.GetComponent<GinyuAI>();
+                if (ai != null)
+                {
+                    SerializedObject aiSo = new SerializedObject(ai);
+                    SerializedProperty detProp = aiSo.FindProperty("detectionRange");
+                    if (detProp != null && detProp.floatValue < 18f)
+                    {
+                        detProp.floatValue = 22f;
+                        aiSo.FindProperty("loseInterestRange").floatValue = 26f;
+                        aiSo.ApplyModifiedPropertiesWithoutUndo();
+                        dirty = true;
+                    }
+                }
+            }
+
+            if (dirty)
+            {
+                EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+                EditorSceneManager.SaveOpenScenes();
             }
         }
 
@@ -267,10 +343,10 @@ namespace DragonBall.EditorTools
                 mainCam.transform.position = new Vector3(0f, 0f, -10f);
             }
 
-            // 2. Background
+            // 2. Background (margem extra para Screen Shake forte nunca mostrar borda preta)
             GameObject bgObj = GameObject.Find("NamekBackground") ?? new GameObject("NamekBackground");
             bgObj.transform.position = new Vector3(0f, 0.3f, 10f);
-            bgObj.transform.localScale = new Vector3(2.45f, 2.45f, 1f);
+            bgObj.transform.localScale = new Vector3(2.62f, 2.62f, 1f);
             SpriteRenderer bgRenderer = GetOrAdd<SpriteRenderer>(bgObj);
             bgRenderer.sprite = bgSprite;
             bgRenderer.sortingOrder = -10;
@@ -374,30 +450,85 @@ namespace DragonBall.EditorTools
             Debug.Log("[DragonBallSceneSetup] Cena base de Namekusei, Goku, Capitão Ginyu e HUD configurados com sucesso!");
         }
 
+        // Coordenadas pixel-exatas (Y bottom-up da Unity, textura 501x1051) das novas barras de vida (6 estados: 100% -> 0%)
+        private static readonly SpriteSliceDefinition[] PlayerLifeBarSlices =
+        {
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_0", 0, 889, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_1", 0, 711, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_2", 0, 533, 501, 163, centerPivot: true),
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_3", 0, 356, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_4", 0, 178, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA_ATUALIZADA_5", 0, 0, 501, 163, centerPivot: true)
+        };
+
+        private static readonly SpriteSliceDefinition[] EnemyLifeBarSlices =
+        {
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_0", 0, 889, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_1", 0, 711, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_2", 0, 533, 501, 163, centerPivot: true),
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_3", 0, 356, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_4", 0, 178, 501, 162, centerPivot: true),
+            new SpriteSliceDefinition("VIDA-INIMIGO-ATUALIZADO_5", 0, 0, 501, 163, centerPivot: true)
+        };
+
+        // Coordenadas pixel-exatas (Y bottom-up da Unity, textura 1161x878) da barra de Ki em grade 2x3 (6 estados)
+        private static readonly SpriteSliceDefinition[] KiBarSlices =
+        {
+            new SpriteSliceDefinition("KI-ATUALIZADO_0", 0, 665, 509, 213, centerPivot: true),   // 100% (col esq, linha 0)
+            new SpriteSliceDefinition("KI-ATUALIZADO_1", 652, 665, 509, 213, centerPivot: true), //  40% (col dir, linha 0)
+            new SpriteSliceDefinition("KI-ATUALIZADO_2", 0, 332, 509, 214, centerPivot: true),   //  80% (col esq, linha 1)
+            new SpriteSliceDefinition("KI-ATUALIZADO_3", 652, 332, 509, 213, centerPivot: true), //  20% (col dir, linha 1)
+            new SpriteSliceDefinition("KI-ATUALIZADO_4", 0, 0, 509, 213, centerPivot: true),     //  60% (col esq, linha 2)
+            new SpriteSliceDefinition("KI-ATUALIZADO_5", 652, 0, 509, 213, centerPivot: true)    //   0% (col dir, linha 2)
+        };
+
         private static bool IsCombatHudOutdated()
         {
-            if (GameObject.Find("CombatHUDCanvas") == null || GameObject.Find("SpecialCommandsHint") != null)
+            GameObject canvasObj = GameObject.Find("CombatHUDCanvas");
+            if (canvasObj == null || GameObject.Find("SpecialCommandsHint") != null)
             {
                 return true;
             }
 
-            GameObject gokuLifeObj = GameObject.Find("GokuLifeBar");
-            Image gokuLifeImg = gokuLifeObj != null ? gokuLifeObj.GetComponent<Image>() : null;
-            if (gokuLifeImg == null || gokuLifeImg.sprite == null || !gokuLifeImg.sprite.name.StartsWith("VIDA-NOVA"))
+            Transform hudGroupTf = canvasObj.transform.Find("CombatHUDGroup");
+            if (hudGroupTf == null || hudGroupTf.GetComponent<CanvasGroup>() == null)
             {
                 return true;
             }
 
-            GameObject gokuKiObj = GameObject.Find("GokuKiBar");
-            Image gokuKiImg = gokuKiObj != null ? gokuKiObj.GetComponent<Image>() : null;
-            if (gokuKiImg == null || gokuKiImg.sprite == null || !gokuKiImg.sprite.name.StartsWith("NOVO-KI"))
+            Transform playerLifeTf = hudGroupTf.Find("HUD_Player/PlayerHealthBar");
+            Image playerLifeImg = playerLifeTf != null ? playerLifeTf.GetComponent<Image>() : null;
+            RectTransform playerLifeRt = playerLifeTf as RectTransform;
+            if (playerLifeImg == null || playerLifeImg.sprite == null || playerLifeImg.sprite.name != "VIDA_ATUALIZADA_0"
+                || playerLifeRt == null || playerLifeRt.sizeDelta.x < 520f
+                || playerLifeTf.Find("DelayedDrainImage") == null)
             {
                 return true;
             }
 
-            GameObject commandsArtObj = GameObject.Find("CommandsArtwork");
-            RawImage commandsRaw = commandsArtObj != null ? commandsArtObj.GetComponent<RawImage>() : null;
-            if (commandsRaw == null || commandsRaw.texture == null || commandsRaw.texture.name != "COMANDOS-NOVO")
+            Transform enemyLifeTf = hudGroupTf.Find("HUD_Enemy/EnemyHealthBar");
+            Image enemyLifeImg = enemyLifeTf != null ? enemyLifeTf.GetComponent<Image>() : null;
+            RectTransform enemyLifeRt = enemyLifeTf as RectTransform;
+            if (enemyLifeImg == null || enemyLifeImg.sprite == null || enemyLifeImg.sprite.name != "VIDA-INIMIGO-ATUALIZADO_0"
+                || enemyLifeRt == null || enemyLifeRt.sizeDelta.x < 520f
+                || enemyLifeTf.Find("DelayedDrainImage") == null)
+            {
+                return true;
+            }
+
+            Transform playerKiTf = hudGroupTf.Find("HUD_Player/PlayerKiBar");
+            Image playerKiImg = playerKiTf != null ? playerKiTf.GetComponent<Image>() : null;
+            RectTransform playerKiRt = playerKiTf as RectTransform;
+            if (playerKiImg == null || playerKiImg.sprite == null || playerKiImg.sprite.name != "KI-ATUALIZADO_0"
+                || playerKiRt == null || playerKiRt.sizeDelta.x > 200f)
+            {
+                return true;
+            }
+
+            Transform commandsTf = hudGroupTf.Find("HUD_CommandsHint");
+            Image commandsImg = commandsTf != null ? commandsTf.GetComponent<Image>() : null;
+            if (commandsImg == null || commandsImg.sprite == null || commandsImg.sprite.texture == null
+                || commandsImg.sprite.texture.name != "COMANDOS-ATUALIZADOS copiar")
             {
                 return true;
             }
@@ -405,7 +536,199 @@ namespace DragonBall.EditorTools
             return false;
         }
 
-        private static Sprite[] LoadBarStages(string sheetPath, string prefix)
+        private static void EnsureAllHudSpritesImported()
+        {
+            EnsureHudSpriteSheetImport(PlayerLifeBarSheetPath, HudPixelsPerUnit, PlayerLifeBarSlices);
+            EnsureHudSpriteSheetImport(EnemyLifeBarSheetPath, HudPixelsPerUnit, EnemyLifeBarSlices);
+            EnsureHudSpriteSheetImport(KiBarSheetPath, HudPixelsPerUnit, KiBarSlices);
+            EnsureHudSingleSpriteImport(CommandsSpritePath, HudPixelsPerUnit);
+        }
+
+        private static void EnsureHudSpriteSheetImport(string sheetPath, float pixelsPerUnit, SpriteSliceDefinition[] slices)
+        {
+            if (!File.Exists(sheetPath))
+            {
+                Debug.LogWarning($"[DragonBallSceneSetup] Arquivo de HUD não encontrado em '{sheetPath}'.");
+                return;
+            }
+
+            TextureImporter importer = AssetImporter.GetAtPath(sheetPath) as TextureImporter;
+            if (importer == null)
+            {
+                AssetDatabase.ImportAsset(sheetPath, ImportAssetOptions.ForceUpdate);
+                importer = AssetImporter.GetAtPath(sheetPath) as TextureImporter;
+                if (importer == null)
+                {
+                    Debug.LogError($"[DragonBallSceneSetup] TextureImporter indisponível para '{sheetPath}'.");
+                    return;
+                }
+            }
+
+            bool importerChanged = false;
+            if (importer.textureType != TextureImporterType.Sprite)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importerChanged = true;
+            }
+
+            if (importer.spriteImportMode != SpriteImportMode.Multiple)
+            {
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                importerChanged = true;
+            }
+
+            if (!Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit))
+            {
+                importer.spritePixelsPerUnit = pixelsPerUnit;
+                importerChanged = true;
+            }
+
+            if (importer.filterMode != FilterMode.Point)
+            {
+                importer.filterMode = FilterMode.Point;
+                importerChanged = true;
+            }
+
+            if (importer.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importerChanged = true;
+            }
+
+            if (importer.mipmapEnabled)
+            {
+                importer.mipmapEnabled = false;
+                importerChanged = true;
+            }
+
+            // Reimporta primeiro as propriedades do TextureImporter antes de aplicar o DataProvider,
+            // evitando que dataProvider.Apply() sobrescreva spriteImportMode/filterMode/compression.
+            if (importerChanged)
+            {
+                importer.SaveAndReimport();
+            }
+
+            SpriteDataProviderFactories factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            if (dataProvider == null)
+            {
+                return;
+            }
+
+            dataProvider.InitSpriteEditorDataProvider();
+
+            List<SpriteRect> spriteRects = dataProvider.GetSpriteRects().ToList();
+            ISpriteNameFileIdDataProvider nameFileIdProvider = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            List<SpriteNameFileIdPair> nameFileIdPairs = nameFileIdProvider != null
+                ? nameFileIdProvider.GetNameFileIdPairs().ToList()
+                : new List<SpriteNameFileIdPair>();
+
+            bool slicesModified = false;
+            foreach (SpriteSliceDefinition def in slices)
+            {
+                bool alreadyExists = spriteRects.Any(r => r.name == def.Name);
+                if (alreadyExists)
+                {
+                    continue;
+                }
+
+                GUID newGuid = GUID.Generate();
+                SpriteRect newRect = new SpriteRect
+                {
+                    name = def.Name,
+                    spriteID = newGuid,
+                    rect = def.Rect,
+                    alignment = def.Alignment,
+                    pivot = def.Pivot
+                };
+
+                spriteRects.Add(newRect);
+                nameFileIdPairs.Add(new SpriteNameFileIdPair(def.Name, newGuid));
+                slicesModified = true;
+            }
+
+            if (slicesModified)
+            {
+                dataProvider.SetSpriteRects(spriteRects.ToArray());
+                if (nameFileIdProvider != null)
+                {
+                    nameFileIdProvider.SetNameFileIdPairs(nameFileIdPairs);
+                }
+                dataProvider.Apply();
+                importer.SaveAndReimport();
+            }
+
+            if (importerChanged || slicesModified)
+            {
+                Debug.Log($"[DragonBallSceneSetup] Sprite sheet de HUD configurada em pixel art (Point/Uncompressed/Multiple): '{sheetPath}'.");
+            }
+        }
+
+        private static void EnsureHudSingleSpriteImport(string assetPath, float pixelsPerUnit)
+        {
+            if (!File.Exists(assetPath))
+            {
+                Debug.LogWarning($"[DragonBallSceneSetup] Sprite de HUD não encontrado em '{assetPath}'.");
+                return;
+            }
+
+            TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                if (importer == null)
+                {
+                    return;
+                }
+            }
+
+            bool changed = false;
+            if (importer.textureType != TextureImporterType.Sprite)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                changed = true;
+            }
+
+            if (importer.spriteImportMode != SpriteImportMode.Single)
+            {
+                importer.spriteImportMode = SpriteImportMode.Single;
+                changed = true;
+            }
+
+            if (!Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit))
+            {
+                importer.spritePixelsPerUnit = pixelsPerUnit;
+                changed = true;
+            }
+
+            if (importer.filterMode != FilterMode.Point)
+            {
+                importer.filterMode = FilterMode.Point;
+                changed = true;
+            }
+
+            if (importer.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                changed = true;
+            }
+
+            if (importer.mipmapEnabled)
+            {
+                importer.mipmapEnabled = false;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                importer.SaveAndReimport();
+                Debug.Log($"[DragonBallSceneSetup] Sprite único de HUD configurado em pixel art (Point/Uncompressed/Single): '{assetPath}'.");
+            }
+        }
+
+        private static Sprite[] LoadOrderedSprites(string sheetPath, params string[] orderedNames)
         {
             Dictionary<string, Sprite> map = AssetDatabase
                 .LoadAllAssetsAtPath(sheetPath)
@@ -413,27 +736,13 @@ namespace DragonBall.EditorTools
                 .GroupBy(s => s.name)
                 .ToDictionary(g => g.Key, g => g.First());
 
-            // Ordem real na folha 2x4 (coluna esquerda cima->baixo, depois coluna direita cima->baixo):
-            // _0 (100%), _2 (~88%), _4 (~76%), _6 (~53%), _1 (~38%), _3 (~25%), _5 (~11%), _7 (0% vazia)
-            string[] orderedNames =
-            {
-                $"{prefix}_0",
-                $"{prefix}_2",
-                $"{prefix}_4",
-                $"{prefix}_6",
-                $"{prefix}_1",
-                $"{prefix}_3",
-                $"{prefix}_5",
-                $"{prefix}_7"
-            };
-
             Sprite[] stages = new Sprite[orderedNames.Length];
             for (int i = 0; i < orderedNames.Length; i++)
             {
                 map.TryGetValue(orderedNames[i], out stages[i]);
             }
 
-            if (stages[0] == null)
+            if (stages.Length == 0 || stages[0] == null)
             {
                 Debug.LogWarning($"[DragonBallSceneSetup] Sprites de '{sheetPath}' não encontrados. Verifique se o arquivo está em Sprite Mode = Multiple.");
             }
@@ -444,11 +753,45 @@ namespace DragonBall.EditorTools
         [MenuItem("Tools/Dragon Ball/Setup Combat HUD (Life-bar & Comandos)")]
         public static void SetupCombatHUD()
         {
-            // Carrega os 8 estágios fatiados de VIDA-NOVA.png e NOVO-KI.png (cheia -> vazia)
-            Sprite[] lifeStages = LoadBarStages(LifeBarSheetPath, "VIDA-NOVA");
-            Sprite[] kiStages = LoadBarStages(KiBarSheetPath, "NOVO-KI");
+            // Garante configuração Pixel Art (Point, Uncompressed, PPU consistente) e fatiamento correto de todos os 4 novos assets
+            EnsureAllHudSpritesImported();
 
-            Texture2D commandsTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(CommandsTexturePath);
+            // Vida do Jogador (Goku): 6 estados verticais topo -> base (100% -> 0%)
+            Sprite[] playerLifeStages = LoadOrderedSprites(
+                PlayerLifeBarSheetPath,
+                "VIDA_ATUALIZADA_0",
+                "VIDA_ATUALIZADA_1",
+                "VIDA_ATUALIZADA_2",
+                "VIDA_ATUALIZADA_3",
+                "VIDA_ATUALIZADA_4",
+                "VIDA_ATUALIZADA_5"
+            );
+
+            // Vida do Inimigo (Ginyu): 6 estados verticais espelhados topo -> base (100% -> 0%)
+            Sprite[] enemyLifeStages = LoadOrderedSprites(
+                EnemyLifeBarSheetPath,
+                "VIDA-INIMIGO-ATUALIZADO_0",
+                "VIDA-INIMIGO-ATUALIZADO_1",
+                "VIDA-INIMIGO-ATUALIZADO_2",
+                "VIDA-INIMIGO-ATUALIZADO_3",
+                "VIDA-INIMIGO-ATUALIZADO_4",
+                "VIDA-INIMIGO-ATUALIZADO_5"
+            );
+
+            // Barra de Ki: grade 2x3 — coluna esquerda (100%, 80%, 60%) seguida da coluna direita (40%, 20%, 0%)
+            Sprite[] kiStages = LoadOrderedSprites(
+                KiBarSheetPath,
+                "KI-ATUALIZADO_0",
+                "KI-ATUALIZADO_2",
+                "KI-ATUALIZADO_4",
+                "KI-ATUALIZADO_1",
+                "KI-ATUALIZADO_3",
+                "KI-ATUALIZADO_5"
+            );
+
+            Sprite commandsSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CommandsSpritePath)
+                ?? AssetDatabase.LoadAllAssetsAtPath(CommandsSpritePath).OfType<Sprite>().FirstOrDefault();
+
             Sprite builtinUiSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd")
                 ?? AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Background.psd");
             Font builtinFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -469,6 +812,7 @@ namespace DragonBall.EditorTools
 
             Canvas canvas = canvasObj.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.pixelPerfect = true;
             canvas.sortingOrder = 100;
 
             CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
@@ -486,99 +830,126 @@ namespace DragonBall.EditorTools
             KiSystem gokuKi = gokuObj != null ? gokuObj.GetComponent<KiSystem>() : null;
             HealthSystem ginyuHealth = ginyuObj != null ? ginyuObj.GetComponent<HealthSystem>() : null;
 
-            // --- 1. HUD do Goku (Canto Superior Esquerdo) ---
-            RectTransform gokuPanel = CreateHudContainer(
-                canvasObj.transform,
-                "GokuHUD",
+            // Grupo raiz do HUD de Combate (inicia 100% oculto durante WaitingToStart e Intro; revelado no Fighting)
+            GameObject hudGroupObj = new GameObject("CombatHUDGroup", typeof(RectTransform), typeof(CanvasGroup));
+            hudGroupObj.transform.SetParent(canvasObj.transform, false);
+            if (uiLayer != -1)
+            {
+                hudGroupObj.layer = uiLayer;
+            }
+
+            RectTransform hudGroupRt = hudGroupObj.GetComponent<RectTransform>();
+            hudGroupRt.anchorMin = Vector2.zero;
+            hudGroupRt.anchorMax = Vector2.one;
+            hudGroupRt.offsetMin = Vector2.zero;
+            hudGroupRt.offsetMax = Vector2.zero;
+
+            CanvasGroup hudGroupCg = hudGroupObj.GetComponent<CanvasGroup>();
+            hudGroupCg.alpha = 1f;
+            hudGroupCg.interactable = false;
+            hudGroupCg.blocksRaycasts = false;
+
+            // --- 1. HUD do Jogador / Goku (Canto Superior Esquerdo, simétrico ao Inimigo) ---
+            RectTransform playerPanel = CreateHudContainer(
+                hudGroupObj.transform,
+                "HUD_Player",
                 anchorMin: new Vector2(0f, 1f),
                 anchorMax: new Vector2(0f, 1f),
                 pivot: new Vector2(0f, 1f),
-                anchoredPos: new Vector2(36f, -26f),
-                size: new Vector2(460f, 166f),
+                anchoredPos: new Vector2(28f, -18f),
+                size: new Vector2(580f, 240f),
                 uiLayer
             );
 
-            Text gokuNameText = CreateHudText(
-                gokuPanel,
-                "GokuLabel",
+            // Barra de Vida do Goku (501x162 -> proporção 3.093:1 -> 560x181)
+            CreateSpriteLifeBar(
+                playerPanel,
+                "PlayerHealthBar",
+                playerLifeStages,
+                gokuHealth,
+                autoFindTag: "Player",
+                displayName: "GOKU",
+                label: null,
+                anchoredPos: new Vector2(0f, -6f),
+                size: new Vector2(560f, 181f),
+                anchorTopLeft: true,
+                uiLayer,
+                out SpriteLifeBarUI playerLifeBarUI
+            );
+
+            // Nome + HP alinhado acima da trilha da barra (à direita do retrato do Goku, sem sobreposição)
+            Text playerNameText = CreateHudText(
+                playerPanel,
+                "PlayerNameLabel",
                 "GOKU   100/100",
                 builtinFont,
                 fontSize: 24,
                 alignment: TextAnchor.MiddleLeft,
                 color: new Color(1f, 0.92f, 0.45f, 1f),
-                anchoredPos: new Vector2(10f, -4f),
-                size: new Vector2(440f, 32f),
+                anchoredPos: new Vector2(162f, -4f),
+                size: new Vector2(380f, 32f),
                 anchorTopLeft: true,
                 uiLayer
             );
+            AssignStatusLabel(playerLifeBarUI, playerNameText);
 
-            CreateSpriteLifeBar(
-                gokuPanel,
-                "GokuLifeBar",
-                lifeStages,
-                gokuHealth,
-                autoFindTag: "Player",
-                displayName: "GOKU",
-                label: gokuNameText,
-                anchoredPos: new Vector2(0f, -38f),
-                size: new Vector2(440f, 68f),
-                anchorTopLeft: true,
-                uiLayer
-            );
-
-            // Barra de Ki (NOVO-KI.png) logo abaixo da Life-bar do Goku
+            // Barra de Ki/Stamina compacta (509x213 -> proporção 2.390:1 -> 180x75) logo abaixo da vida do Goku
             CreateKiBar(
-                gokuPanel,
+                playerPanel,
                 gokuKi,
                 kiStages,
                 builtinFont,
-                anchoredPos: new Vector2(0f, -110f),
-                size: new Vector2(340f, 52f),
+                anchoredPos: new Vector2(158f, -152f),
+                size: new Vector2(180f, 75f),
                 uiLayer
             );
 
-            // --- 2. HUD do Capitão Ginyu (Canto Superior Direito) ---
-            RectTransform ginyuPanel = CreateHudContainer(
-                canvasObj.transform,
-                "GinyuHUD",
+            // --- 2. HUD do Inimigo / Capitão Ginyu (Canto Superior Direito, espelho simétrico do Goku) ---
+            RectTransform enemyPanel = CreateHudContainer(
+                hudGroupObj.transform,
+                "HUD_Enemy",
                 anchorMin: new Vector2(1f, 1f),
                 anchorMax: new Vector2(1f, 1f),
                 pivot: new Vector2(1f, 1f),
-                anchoredPos: new Vector2(-36f, -26f),
-                size: new Vector2(460f, 112f),
+                anchoredPos: new Vector2(-28f, -18f),
+                size: new Vector2(580f, 194f),
                 uiLayer
             );
 
-            Text ginyuNameText = CreateHudText(
-                ginyuPanel,
-                "GinyuLabel",
-                "CAPITÃO GINYU   150/150",
-                builtinFont,
-                fontSize: 24,
-                alignment: TextAnchor.MiddleRight,
-                color: new Color(0.86f, 0.65f, 1f, 1f),
-                anchoredPos: new Vector2(-10f, -4f),
-                size: new Vector2(440f, 32f),
-                anchorTopLeft: false,
-                uiLayer
-            );
-
+            // Barra de Vida do Inimigo (501x162 espelhada -> 560x181)
             CreateSpriteLifeBar(
-                ginyuPanel,
-                "GinyuLifeBar",
-                lifeStages,
+                enemyPanel,
+                "EnemyHealthBar",
+                enemyLifeStages,
                 ginyuHealth,
                 autoFindTag: "Enemy",
                 displayName: "CAPITÃO GINYU",
-                label: ginyuNameText,
-                anchoredPos: new Vector2(0f, -38f),
-                size: new Vector2(440f, 68f),
+                label: null,
+                anchoredPos: new Vector2(0f, -6f),
+                size: new Vector2(560f, 181f),
+                anchorTopLeft: false,
+                uiLayer,
+                out SpriteLifeBarUI enemyLifeBarUI
+            );
+
+            // Nome + HP alinhado à direita acima da trilha da barra (à esquerda do emblema de espadas)
+            Text enemyNameText = CreateHudText(
+                enemyPanel,
+                "EnemyNameLabel",
+                "CAPITÃO GINYU   300/300",
+                builtinFont,
+                fontSize: 24,
+                alignment: TextAnchor.MiddleRight,
+                color: new Color(0.88f, 0.68f, 1f, 1f),
+                anchoredPos: new Vector2(-162f, -4f),
+                size: new Vector2(380f, 32f),
                 anchorTopLeft: false,
                 uiLayer
             );
+            AssignStatusLabel(enemyLifeBarUI, enemyNameText);
 
-            // --- 3. Lista Visual de Comandos (Canto Inferior Esquerdo usando COMANDOS-NOVO.png) ---
-            CreateCommandsPanel(canvasObj.transform, commandsTexture, builtinUiSprite, builtinFont, uiLayer);
+            // --- 3. Painel Visual de Comandos (Canto Inferior Esquerdo, dentro do CombatHUDGroup) ---
+            CreateCommandsPanel(hudGroupObj.transform, commandsSprite, uiLayer);
 
             // Garante que o banner "LUTEM!" e o MatchIntroManager continuem vinculados ao novo Canvas
             if (Object.FindFirstObjectByType<MatchIntroManager>() != null || File.Exists(StartTextTexturePath))
@@ -595,7 +966,7 @@ namespace DragonBall.EditorTools
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             EditorSceneManager.SaveOpenScenes();
 
-            Debug.Log("[DragonBallSceneSetup] HUD de Combate atualizado com VIDA-NOVA, NOVO-KI e COMANDOS-NOVO!");
+            Debug.Log("[DragonBallSceneSetup] HUD de Combate atualizado com VIDA_ATUALIZADA, VIDA-INIMIGO-ATUALIZADO, KI-ATUALIZADO e COMANDOS-ATUALIZADOS!");
         }
 
         private static bool IsMatchIntroMissing()
@@ -607,7 +978,9 @@ namespace DragonBall.EditorTools
             }
 
             GameObject canvasObj = GameObject.Find("CombatHUDCanvas");
-            if (canvasObj == null || canvasObj.transform.Find("LutemBanner") == null)
+            if (canvasObj == null
+                || canvasObj.transform.Find("LutemBanner") == null
+                || canvasObj.transform.Find("StartPromptPanel") == null)
             {
                 return true;
             }
@@ -650,7 +1023,113 @@ namespace DragonBall.EditorTools
 
         private static void SetupMatchIntroInternal(Transform canvasTransform, int uiLayer)
         {
-            // 1. Cria ou recria o objeto de UI "LutemBanner" no centro do Canvas usando START-TEXT.png
+            EnsureEventSystemExists();
+
+            Sprite builtinUiSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd")
+                ?? AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Background.psd");
+            Font builtinFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            // 1. Cria ou recria o prompt "APERTE QUALQUER TECLA PARA COMEÇAR" (Estado WaitingToStart)
+            Transform existingPrompt = canvasTransform.Find("StartPromptPanel");
+            if (existingPrompt != null)
+            {
+                Object.DestroyImmediate(existingPrompt.gameObject);
+            }
+
+            GameObject promptObj = new GameObject(
+                "StartPromptPanel",
+                typeof(RectTransform),
+                typeof(Image),
+                typeof(Button),
+                typeof(Outline),
+                typeof(CanvasGroup)
+            );
+            promptObj.transform.SetParent(canvasTransform, false);
+            if (uiLayer != -1)
+            {
+                promptObj.layer = uiLayer;
+            }
+
+            RectTransform promptRt = promptObj.GetComponent<RectTransform>();
+            promptRt.anchorMin = new Vector2(0.5f, 0.5f);
+            promptRt.anchorMax = new Vector2(0.5f, 0.5f);
+            promptRt.pivot = new Vector2(0.5f, 0.5f);
+            promptRt.anchoredPosition = new Vector2(0f, -45f);
+            promptRt.sizeDelta = new Vector2(780f, 114f);
+
+            Image promptBg = promptObj.GetComponent<Image>();
+            promptBg.sprite = builtinUiSprite;
+            promptBg.type = Image.Type.Sliced;
+            promptBg.color = new Color(0.05f, 0.08f, 0.16f, 0.88f);
+            promptBg.raycastTarget = true;
+
+            Outline promptBorder = promptObj.GetComponent<Outline>();
+            promptBorder.effectColor = new Color(1f, 0.78f, 0.16f, 1f);
+            promptBorder.effectDistance = new Vector2(3f, -3f);
+
+            Button promptButton = promptObj.GetComponent<Button>();
+            ColorBlock promptColors = promptButton.colors;
+            promptColors.normalColor = Color.white;
+            promptColors.highlightedColor = new Color(1.08f, 1.05f, 0.96f, 1f);
+            promptColors.pressedColor = new Color(0.88f, 0.88f, 0.88f, 1f);
+            promptColors.selectedColor = promptColors.highlightedColor;
+            promptButton.colors = promptColors;
+
+            CanvasGroup promptGroup = promptObj.GetComponent<CanvasGroup>();
+            promptGroup.alpha = 1f;
+            promptGroup.interactable = true;
+            promptGroup.blocksRaycasts = true;
+
+            GameObject promptTitleObj = new GameObject("PromptTitle", typeof(RectTransform), typeof(Text), typeof(Outline));
+            promptTitleObj.transform.SetParent(promptObj.transform, false);
+            if (uiLayer != -1) promptTitleObj.layer = uiLayer;
+
+            RectTransform promptTitleRt = promptTitleObj.GetComponent<RectTransform>();
+            promptTitleRt.anchorMin = new Vector2(0f, 0.36f);
+            promptTitleRt.anchorMax = new Vector2(1f, 1f);
+            promptTitleRt.offsetMin = new Vector2(16f, 0f);
+            promptTitleRt.offsetMax = new Vector2(-16f, -6f);
+
+            Text promptTitle = promptTitleObj.GetComponent<Text>();
+            promptTitle.text = "APERTE QUALQUER TECLA PARA COMEÇAR";
+            promptTitle.font = builtinFont;
+            promptTitle.fontSize = 30;
+            promptTitle.fontStyle = FontStyle.Bold;
+            promptTitle.alignment = TextAnchor.MiddleCenter;
+            promptTitle.color = new Color(1f, 0.92f, 0.36f, 1f);
+            promptTitle.raycastTarget = false;
+
+            Outline titleOutline = promptTitleObj.GetComponent<Outline>();
+            titleOutline.effectColor = new Color(0f, 0f, 0f, 0.98f);
+            titleOutline.effectDistance = new Vector2(2.2f, -2.2f);
+
+            GameObject promptSubObj = new GameObject("PromptSubtitle", typeof(RectTransform), typeof(Text), typeof(Outline));
+            promptSubObj.transform.SetParent(promptObj.transform, false);
+            if (uiLayer != -1) promptSubObj.layer = uiLayer;
+
+            RectTransform promptSubRt = promptSubObj.GetComponent<RectTransform>();
+            promptSubRt.anchorMin = new Vector2(0f, 0f);
+            promptSubRt.anchorMax = new Vector2(1f, 0.42f);
+            promptSubRt.offsetMin = new Vector2(16f, 6f);
+            promptSubRt.offsetMax = new Vector2(-16f, 0f);
+
+            Text promptSub = promptSubObj.GetComponent<Text>();
+            promptSub.text = "WASD: Mover / Pular   •   J: Combo   •   K: Ki Blast   •   H: Comandos";
+            promptSub.font = builtinFont;
+            promptSub.fontSize = 17;
+            promptSub.fontStyle = FontStyle.Bold;
+            promptSub.alignment = TextAnchor.MiddleCenter;
+            promptSub.color = new Color(0.92f, 0.96f, 1f, 0.94f);
+            promptSub.raycastTarget = false;
+
+            Outline subOutline = promptSubObj.GetComponent<Outline>();
+            subOutline.effectColor = new Color(0f, 0f, 0f, 0.92f);
+            subOutline.effectDistance = new Vector2(1.5f, -1.5f);
+
+            // Começa oculto na Scene View durante edição (MatchIntroManager ativa em WaitingToStart no Play)
+            promptObj.SetActive(false);
+
+            // 2. Cria ou recria o objeto de UI "LutemBanner" no centro do Canvas usando START-TEXT.png
             Transform existingBanner = canvasTransform.Find("LutemBanner");
             if (existingBanner != null)
             {
@@ -687,7 +1166,7 @@ namespace DragonBall.EditorTools
             // Começa desativado na cena para não poluir a Scene View durante edição
             bannerObj.SetActive(false);
 
-            // 2. Cria ou atualiza o GameObject MatchIntroManager e conecta todas as referências no Inspector
+            // 3. Cria ou atualiza o GameObject MatchIntroManager e conecta todas as referências no Inspector
             GameObject managerObj = GameObject.Find("MatchIntroManager") ?? new GameObject("MatchIntroManager");
             AudioSource audioSource = GetOrAdd<AudioSource>(managerObj);
             audioSource.playOnAwake = false;
@@ -696,6 +1175,7 @@ namespace DragonBall.EditorTools
 
             GameObject gokuObj = GameObject.Find("Goku");
             GameObject ginyuObj = GameObject.Find("CaptainGinyu");
+            Transform combatHudTf = canvasTransform.Find("CombatHUDGroup");
 
             SerializedObject so = new SerializedObject(introManager);
             so.FindProperty("gokuRoot").objectReferenceValue = gokuObj;
@@ -704,6 +1184,12 @@ namespace DragonBall.EditorTools
             so.FindProperty("gokuController").objectReferenceValue = gokuObj != null ? gokuObj.GetComponent<GokuController>() : null;
             so.FindProperty("gokuInputHandler").objectReferenceValue = gokuObj != null ? gokuObj.GetComponent<PlayerInputHandler>() : null;
             so.FindProperty("enemyAI").objectReferenceValue = ginyuObj != null ? ginyuObj.GetComponent<GinyuAI>() : null;
+            so.FindProperty("waitForStartInput").boolValue = true;
+            so.FindProperty("startPromptPanel").objectReferenceValue = promptRt;
+            so.FindProperty("startPromptCanvasGroup").objectReferenceValue = promptGroup;
+            so.FindProperty("startPromptButton").objectReferenceValue = promptButton;
+            so.FindProperty("combatHudRoot").objectReferenceValue = combatHudTf as RectTransform;
+            so.FindProperty("combatHudCanvasGroup").objectReferenceValue = combatHudTf != null ? combatHudTf.GetComponent<CanvasGroup>() : null;
             so.FindProperty("lutemBanner").objectReferenceValue = bannerRt;
             so.FindProperty("lutemCanvasGroup").objectReferenceValue = bannerGroup;
             so.FindProperty("audioSource").objectReferenceValue = audioSource;
@@ -1216,6 +1702,18 @@ namespace DragonBall.EditorTools
             return txt;
         }
 
+        private static void AssignStatusLabel(SpriteLifeBarUI lifeBarUI, Text label)
+        {
+            if (lifeBarUI == null)
+            {
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(lifeBarUI);
+            so.FindProperty("statusLabel").objectReferenceValue = label;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static void CreateSpriteLifeBar(
             Transform parent,
             string name,
@@ -1227,7 +1725,8 @@ namespace DragonBall.EditorTools
             Vector2 anchoredPos,
             Vector2 size,
             bool anchorTopLeft,
-            int uiLayer)
+            int uiLayer,
+            out SpriteLifeBarUI lifeBarUI)
         {
             GameObject obj = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(SpriteLifeBarUI));
             obj.transform.SetParent(parent, false);
@@ -1246,14 +1745,39 @@ namespace DragonBall.EditorTools
 
             Image img = obj.GetComponent<Image>();
             img.sprite = lifeStages != null && lifeStages.Length > 0 ? lifeStages[0] : null;
+            img.type = Image.Type.Simple;
             img.preserveAspect = true;
+            img.color = Color.white;
             img.raycastTarget = false;
 
-            SpriteLifeBarUI lifeBarUI = obj.GetComponent<SpriteLifeBarUI>();
+            // Camada filha sobreposta para efeito de "dano atrasado" (rastro suave ao trocar de estágio)
+            GameObject drainObj = new GameObject("DelayedDrainImage", typeof(RectTransform), typeof(Image));
+            drainObj.transform.SetParent(obj.transform, false);
+            if (uiLayer != -1)
+            {
+                drainObj.layer = uiLayer;
+            }
+
+            RectTransform drainRt = drainObj.GetComponent<RectTransform>();
+            drainRt.anchorMin = Vector2.zero;
+            drainRt.anchorMax = Vector2.one;
+            drainRt.offsetMin = Vector2.zero;
+            drainRt.offsetMax = Vector2.zero;
+
+            Image drainImg = drainObj.GetComponent<Image>();
+            drainImg.sprite = img.sprite;
+            drainImg.type = Image.Type.Simple;
+            drainImg.preserveAspect = true;
+            drainImg.color = new Color(1f, 0.85f, 0.45f, 0f);
+            drainImg.raycastTarget = false;
+            drainImg.enabled = false;
+
+            lifeBarUI = obj.GetComponent<SpriteLifeBarUI>();
             SerializedObject so = new SerializedObject(lifeBarUI);
             so.FindProperty("targetHealth").objectReferenceValue = targetHealth;
             so.FindProperty("autoFindTag").stringValue = autoFindTag;
             so.FindProperty("barImage").objectReferenceValue = img;
+            so.FindProperty("delayedDrainImage").objectReferenceValue = drainImg;
             so.FindProperty("statusLabel").objectReferenceValue = label;
             so.FindProperty("fighterDisplayName").stringValue = displayName;
 
@@ -1275,7 +1799,7 @@ namespace DragonBall.EditorTools
             Vector2 size,
             int uiLayer)
         {
-            GameObject barObj = new GameObject("GokuKiBar", typeof(RectTransform), typeof(Image), typeof(KiBarUI));
+            GameObject barObj = new GameObject("PlayerKiBar", typeof(RectTransform), typeof(Image), typeof(KiBarUI));
             barObj.transform.SetParent(parent, false);
             if (uiLayer != -1)
             {
@@ -1296,16 +1820,17 @@ namespace DragonBall.EditorTools
             barImg.color = Color.white;
             barImg.raycastTarget = false;
 
+            // Posicionado ao lado direito dos segmentos para manter a arte em pixel art totalmente desobstruída
             Text kiLabel = CreateHudText(
                 barObj.transform,
-                "KiLabel",
-                "KI  100/100",
+                "PlayerKiLabel",
+                "KI 100/100",
                 font,
-                fontSize: 15,
-                alignment: TextAnchor.MiddleCenter,
-                color: Color.white,
-                anchoredPos: Vector2.zero,
-                size: size,
+                fontSize: 16,
+                alignment: TextAnchor.MiddleLeft,
+                color: new Color(1f, 0.88f, 0.38f, 1f),
+                anchoredPos: new Vector2(size.x + 8f, -Mathf.Round(size.y * 0.42f)),
+                size: new Vector2(112f, 24f),
                 anchorTopLeft: true,
                 uiLayer
             );
@@ -1329,12 +1854,11 @@ namespace DragonBall.EditorTools
 
         private static void CreateCommandsPanel(
             Transform canvasTransform,
-            Texture2D commandsTexture,
-            Sprite uiSprite,
-            Font font,
+            Sprite commandsSprite,
             int uiLayer)
         {
-            GameObject panelObj = new GameObject("CommandsPanel", typeof(RectTransform), typeof(Image), typeof(CanvasGroup), typeof(CommandsHintUI));
+            // Arte COMANDOS-ATUALIZADOS copiar.png (430x147 -> proporção 2.925:1 -> 380x130) já possui moldura própria
+            GameObject panelObj = new GameObject("HUD_CommandsHint", typeof(RectTransform), typeof(Image), typeof(CanvasGroup), typeof(CommandsHintUI));
             panelObj.transform.SetParent(canvasTransform, false);
             if (uiLayer != -1)
             {
@@ -1345,37 +1869,15 @@ namespace DragonBall.EditorTools
             panelRt.anchorMin = new Vector2(0f, 0f);
             panelRt.anchorMax = new Vector2(0f, 0f);
             panelRt.pivot = new Vector2(0f, 0f);
-            panelRt.anchoredPosition = new Vector2(24f, 18f);
-            panelRt.sizeDelta = new Vector2(492f, 200f);
+            panelRt.anchoredPosition = new Vector2(28f, 22f);
+            panelRt.sizeDelta = new Vector2(380f, 130f);
 
-            Image panelBg = panelObj.GetComponent<Image>();
-            panelBg.sprite = uiSprite;
-            panelBg.type = Image.Type.Sliced;
-            panelBg.color = new Color(0.05f, 0.08f, 0.14f, 0.65f);
-            panelBg.raycastTarget = false;
-
-            // Arte COMANDOS-NOVO.png (1278x488, já recortada na proporção exata 2.619:1)
-            if (commandsTexture != null)
-            {
-                GameObject imgObj = new GameObject("CommandsArtwork", typeof(RectTransform), typeof(RawImage));
-                imgObj.transform.SetParent(panelObj.transform, false);
-                if (uiLayer != -1)
-                {
-                    imgObj.layer = uiLayer;
-                }
-
-                RectTransform imgRt = imgObj.GetComponent<RectTransform>();
-                imgRt.anchorMin = new Vector2(0.5f, 0.5f);
-                imgRt.anchorMax = new Vector2(0.5f, 0.5f);
-                imgRt.pivot = new Vector2(0.5f, 0.5f);
-                imgRt.anchoredPosition = Vector2.zero;
-                imgRt.sizeDelta = new Vector2(460f, 176f);
-
-                RawImage rawImg = imgObj.GetComponent<RawImage>();
-                rawImg.texture = commandsTexture;
-                rawImg.uvRect = new Rect(0f, 0f, 1f, 1f);
-                rawImg.raycastTarget = false;
-            }
+            Image panelImg = panelObj.GetComponent<Image>();
+            panelImg.sprite = commandsSprite;
+            panelImg.type = Image.Type.Simple;
+            panelImg.preserveAspect = true;
+            panelImg.color = Color.white;
+            panelImg.raycastTarget = false;
 
             CommandsHintUI hintUI = panelObj.GetComponent<CommandsHintUI>();
             SerializedObject hintSo = new SerializedObject(hintUI);
@@ -1455,7 +1957,7 @@ namespace DragonBall.EditorTools
 
             HealthSystem health = GetOrAdd<HealthSystem>(ginyuObj);
             SerializedObject healthSo = new SerializedObject(health);
-            healthSo.FindProperty("maxHealth").floatValue = 150f;
+            healthSo.FindProperty("maxHealth").floatValue = 300f;
             healthSo.FindProperty("invulnerabilityDuration").floatValue = 0.08f;
             healthSo.FindProperty("destroyOnDeath").boolValue = false;
             healthSo.FindProperty("body").objectReferenceValue = rb;
@@ -1473,7 +1975,7 @@ namespace DragonBall.EditorTools
             combatSo.FindProperty("attackDamage").floatValue = 12f;
             combatSo.FindProperty("knockbackForce").vector2Value = new Vector2(6f, 2.2f);
             combatSo.FindProperty("hitstunDuration").floatValue = 0.25f;
-            combatSo.FindProperty("attackCooldown").floatValue = 1.25f;
+            combatSo.FindProperty("attackCooldown").floatValue = 1.35f;
             combatSo.FindProperty("hitboxSize").vector2Value = new Vector2(1.25f, 1.05f);
             if (playerLayer != -1)
             {
@@ -1595,12 +2097,12 @@ namespace DragonBall.EditorTools
             AnimatorState deathState = sm.AddState("Death", new Vector3(780f, 220f, 0f));
             deathState.motion = deathClip;
 
-            // Idle <-> Walk
+            // Idle <-> Walk (histerese 0.09/0.11 evita deadzone exata em 0.1)
             AddInstantTransition(idleState, walkState,
                 ("IsDead", AnimatorConditionMode.IfNot, 0f),
-                ("Speed", AnimatorConditionMode.Greater, 0.1f));
+                ("Speed", AnimatorConditionMode.Greater, 0.09f));
             AddInstantTransition(walkState, idleState,
-                ("Speed", AnimatorConditionMode.Less, 0.1f));
+                ("Speed", AnimatorConditionMode.Less, 0.11f));
 
             // Any State -> Attack / Hurt / Death
             AddAnyStateTransition(sm, attackState, canTransitionToSelf: false,
@@ -1618,19 +2120,19 @@ namespace DragonBall.EditorTools
             AddInstantTransition(attackState, idleState,
                 ("IsDead", AnimatorConditionMode.IfNot, 0f),
                 ("IsAttacking", AnimatorConditionMode.IfNot, 0f),
-                ("Speed", AnimatorConditionMode.Less, 0.1f));
+                ("Speed", AnimatorConditionMode.Less, 0.11f));
             AddInstantTransition(attackState, walkState,
                 ("IsDead", AnimatorConditionMode.IfNot, 0f),
                 ("IsAttacking", AnimatorConditionMode.IfNot, 0f),
-                ("Speed", AnimatorConditionMode.Greater, 0.1f));
+                ("Speed", AnimatorConditionMode.Greater, 0.09f));
 
             // Retorno de Hurt -> Idle / Walk após concluir animação
             AddExitTimeTransition(hurtState, idleState, 0.95f,
                 ("IsDead", AnimatorConditionMode.IfNot, 0f),
-                ("Speed", AnimatorConditionMode.Less, 0.1f));
+                ("Speed", AnimatorConditionMode.Less, 0.11f));
             AddExitTimeTransition(hurtState, walkState, 0.95f,
                 ("IsDead", AnimatorConditionMode.IfNot, 0f),
-                ("Speed", AnimatorConditionMode.Greater, 0.1f));
+                ("Speed", AnimatorConditionMode.Greater, 0.09f));
 
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
@@ -2305,8 +2807,10 @@ namespace DragonBall.EditorTools
             combatSo.FindProperty("firePoint").objectReferenceValue = firePoint;
 
             SerializedProperty comboProp = combatSo.FindProperty("groundComboAttacks");
-            comboProp.arraySize = 1;
+            comboProp.arraySize = 3;
             comboProp.GetArrayElementAtIndex(0).objectReferenceValue = combo1;
+            comboProp.GetArrayElementAtIndex(1).objectReferenceValue = combo2;
+            comboProp.GetArrayElementAtIndex(2).objectReferenceValue = combo3;
 
             combatSo.FindProperty("airAttack").objectReferenceValue = airKick;
             combatSo.FindProperty("kiBlastAttack").objectReferenceValue = kiBlast;

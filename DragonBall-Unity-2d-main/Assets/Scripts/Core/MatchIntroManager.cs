@@ -2,17 +2,32 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 using DragonBall.Enemy;
 using DragonBall.Player;
 
 namespace DragonBall.Core
 {
     /// <summary>
-    /// Gerencia a sequência de introdução da partida (Match Intro):
-    /// 1. Trava os controles do Goku e a IA do inimigo ao carregar a cena;
-    /// 2. Mantém o Goku invisível até executar a animação de Teletransporte (Instant Transmission);
-    /// 3. Exibe o título "LUTEM!" no centro do Canvas com efeito de impacto (zoom/punch + pausa + fade-out);
-    /// 4. Libera os controles, ativa o inimigo e dispara o evento OnMatchStart.
+    /// Máquina de estados oficial do fluxo da partida.
+    /// </summary>
+    public enum MatchFlowState
+    {
+        WaitingToStart,
+        Intro,
+        Fighting,
+        MatchEnd
+    }
+
+    /// <summary>
+    /// Gerencia o fluxo completo de início da partida e visibilidade do HUD:
+    /// 1. WaitingToStart: trava controles/IA, mantém HUD 100% oculto e exibe "APERTE QUALQUER TECLA PARA COMEÇAR" pulsando;
+    /// 2. Intro: esconde o prompt suavemente, executa o Teleporte do Goku e o impacto "LUTEM!" mantendo o HUD oculto;
+    /// 3. Fighting: exibe o HUD com fade-in + slide-in (~0.25s), libera controles e ativa a IA do Ginyu;
+    /// 4. MatchEnd: estado final sincronizado com MatchEndManager.
     /// </summary>
     [DefaultExecutionOrder(-50)]
     public class MatchIntroManager : MonoBehaviour
@@ -26,8 +41,22 @@ namespace DragonBall.Core
         [SerializeField] private PlayerInputHandler gokuInputHandler;
 
         [Header("Referências do Inimigo (Opcional)")]
-        [Tooltip("IA do inimigo que também aguardará o fim do 'LUTEM!' para agir.")]
+        [Tooltip("IA do inimigo que aguardará o fim do 'LUTEM!' para agir.")]
         [SerializeField] private GinyuAI enemyAI;
+
+        [Header("UI - Tela de Espera ('Aperte para Começar')")]
+        [SerializeField] private bool waitForStartInput = true;
+        [SerializeField] private RectTransform startPromptPanel;
+        [SerializeField] private CanvasGroup startPromptCanvasGroup;
+        [SerializeField] private Button startPromptButton;
+        [SerializeField, Min(0.05f)] private float promptFadeOutDuration = 0.22f;
+        [SerializeField, Min(0.5f)] private float promptPulseFrequency = 1.6f;
+
+        [Header("UI - HUD de Combate (Oculto até Fighting)")]
+        [SerializeField] private RectTransform combatHudRoot;
+        [SerializeField] private CanvasGroup combatHudCanvasGroup;
+        [SerializeField, Min(0.05f)] private float hudRevealDuration = 0.26f;
+        [SerializeField] private float hudSlideOffsetY = 24f;
 
         [Header("UI - Título 'LUTEM!'")]
         [Tooltip("RectTransform do objeto 'LUTEM!' no Canvas.")]
@@ -43,7 +72,7 @@ namespace DragonBall.Core
         [Header("Configuração do Teleporte")]
         [SerializeField] private bool playOnStart = true;
         [Tooltip("Pausa inicial antes de o Goku aparecer com o teleporte.")]
-        [SerializeField, Min(0f)] private float delayBeforeTeleport = 0.30f;
+        [SerializeField, Min(0f)] private float delayBeforeTeleport = 0.22f;
         [Tooltip("Nome do parâmetro Trigger no Animator do Goku para iniciar o teleporte.")]
         [SerializeField] private string teleportTriggerName = "TeleportIntro";
         [Tooltip("Nome do estado no Animator do Goku que reproduz o Animation Clip de teleporte.")]
@@ -58,21 +87,32 @@ namespace DragonBall.Core
         [SerializeField, Range(0.7f, 1.0f)] private float lutemPunchSquashScale = 0.90f;
         [SerializeField, Min(0.05f)] private float lutemSlamDuration = 0.20f;
         [SerializeField, Min(0.03f)] private float lutemSettleDuration = 0.09f;
-        [SerializeField, Min(0.1f)] private float lutemHoldDuration = 0.80f;
-        [SerializeField, Min(0.05f)] private float lutemFadeOutDuration = 0.26f;
+        [SerializeField, Min(0.1f)] private float lutemHoldDuration = 0.72f;
+        [SerializeField, Min(0.05f)] private float lutemFadeOutDuration = 0.24f;
         [SerializeField, Min(0.5f)] private float lutemExitScale = 1.25f;
 
         [Header("Eventos (Inspector)")]
         [SerializeField] private UnityEvent onMatchStartUnityEvent;
 
-        private Coroutine introRoutine;
+        private Coroutine flowRoutine;
+        private Coroutine promptPulseRoutine;
+        private Coroutine hudRevealRoutine;
+
         private Vector3 lutemBaseScale = Vector3.one;
+        private Vector3 startPromptBaseScale = Vector3.one;
+        private Vector2 combatHudBaseAnchoredPos;
+        private float inputReadyRealtime;
+
+        public MatchFlowState CurrentState { get; private set; } = MatchFlowState.WaitingToStart;
 
         /// <summary>Indica se a sequência de introdução ainda está em andamento.</summary>
-        public bool IsIntroPlaying { get; private set; }
+        public bool IsIntroPlaying => CurrentState == MatchFlowState.WaitingToStart || CurrentState == MatchFlowState.Intro;
 
         /// <summary>Indica se a partida já foi liberada após o fim do 'LUTEM!'.</summary>
-        public bool HasMatchStarted { get; private set; }
+        public bool HasMatchStarted => CurrentState == MatchFlowState.Fighting;
+
+        /// <summary>Disparado sempre que a máquina de estados da partida muda.</summary>
+        public event Action<MatchFlowState> OnStateChanged;
 
         /// <summary>Disparado no momento em que a introdução começa (controles travados).</summary>
         public event Action OnIntroStarted;
@@ -82,11 +122,22 @@ namespace DragonBall.Core
 
         private void Awake()
         {
+            Time.timeScale = 1f;
             ResolveReferences();
 
             if (lutemBanner != null)
             {
                 lutemBaseScale = lutemBanner.localScale;
+            }
+
+            if (startPromptPanel != null)
+            {
+                startPromptBaseScale = startPromptPanel.localScale;
+            }
+
+            if (combatHudRoot != null)
+            {
+                combatHudBaseAnchoredPos = combatHudRoot.anchoredPosition;
             }
 
             if (playOnStart)
@@ -95,43 +146,147 @@ namespace DragonBall.Core
             }
         }
 
+        private void OnEnable()
+        {
+            if (startPromptButton != null)
+            {
+                startPromptButton.onClick.RemoveListener(BeginIntroFromPrompt);
+                startPromptButton.onClick.AddListener(BeginIntroFromPrompt);
+            }
+        }
+
         private void Start()
         {
-            if (playOnStart)
+            if (!playOnStart)
+            {
+                return;
+            }
+
+            if (waitForStartInput)
+            {
+                EnterWaitingToStartState();
+            }
+            else
             {
                 StartIntroSequence();
             }
         }
 
+        private void OnDisable()
+        {
+            if (startPromptButton != null)
+            {
+                startPromptButton.onClick.RemoveListener(BeginIntroFromPrompt);
+            }
+
+            StopPromptPulse();
+        }
+
+        private void Update()
+        {
+            if (CurrentState != MatchFlowState.WaitingToStart)
+            {
+                return;
+            }
+
+            // Pequena proteção (0.15s) para evitar pular a espera caso uma tecla já estivesse pressionada ao recarregar
+            if (Time.realtimeSinceStartup < inputReadyRealtime)
+            {
+                return;
+            }
+
+            if (WasAnyStartInputPressed())
+            {
+                BeginIntroFromPrompt();
+            }
+        }
+
         /// <summary>
-        /// Inicia (ou reinicia) a sequência de introdução da partida.
+        /// Chamado pelo prompt ("Aperte qualquer tecla / clique") para transicionar de WaitingToStart para Intro.
+        /// </summary>
+        public void BeginIntroFromPrompt()
+        {
+            if (CurrentState != MatchFlowState.WaitingToStart)
+            {
+                return;
+            }
+
+            if (flowRoutine != null)
+            {
+                StopCoroutine(flowRoutine);
+            }
+
+            StopPromptPulse();
+            flowRoutine = StartCoroutine(PlayTransitionAndIntroRoutine());
+        }
+
+        /// <summary>
+        /// Inicia diretamente a sequência de introdução (Teleporte + LUTEM!).
         /// </summary>
         public void StartIntroSequence()
         {
-            if (introRoutine != null)
+            if (flowRoutine != null)
             {
-                StopCoroutine(introRoutine);
+                StopCoroutine(flowRoutine);
             }
 
+            StopPromptPulse();
             PrepareInitialLockedState();
-            introRoutine = StartCoroutine(PlayMatchIntroRoutine());
+            HideStartPromptImmediate();
+            flowRoutine = StartCoroutine(PlayMatchIntroRoutine());
+        }
+
+        /// <summary>
+        /// Notificado pelo MatchEndManager quando um dos lutadores é derrotado.
+        /// </summary>
+        public void NotifyMatchEnded()
+        {
+            SetState(MatchFlowState.MatchEnd);
+            SetFightersLocked(true);
+        }
+
+        private void EnterWaitingToStartState()
+        {
+            PrepareInitialLockedState();
+            SetState(MatchFlowState.WaitingToStart);
+            inputReadyRealtime = Time.realtimeSinceStartup + 0.15f;
+
+            // Exibe prompt centralizado pulsando enquanto o HUD permanece 100% oculto
+            if (startPromptPanel != null)
+            {
+                startPromptPanel.gameObject.SetActive(true);
+                startPromptPanel.localScale = startPromptBaseScale;
+            }
+
+            if (startPromptCanvasGroup != null)
+            {
+                startPromptCanvasGroup.alpha = 1f;
+                startPromptCanvasGroup.interactable = true;
+                startPromptCanvasGroup.blocksRaycasts = true;
+            }
+
+            StopPromptPulse();
+            if (startPromptPanel != null && isActiveAndEnabled)
+            {
+                promptPulseRoutine = StartCoroutine(PulseStartPromptRoutine());
+            }
         }
 
         private void PrepareInitialLockedState()
         {
-            IsIntroPlaying = true;
-            HasMatchStarted = false;
-
             // 1. Trava controles do jogador e IA do inimigo imediatamente
             SetFightersLocked(true);
 
-            // 2. Mantém o Goku invisível sem desativar o GameObject raiz (preserva inicialização do HUD)
+            // 2. Mantém o Goku invisível aguardando o Teletransporte (sem desativar o GameObject raiz)
             if (gokuSpriteRenderer != null)
             {
                 gokuSpriteRenderer.enabled = false;
             }
 
-            // 3. Garante que o título "LUTEM!" comece oculto
+            // 3. Mantém o HUD de combate 100% oculto durante WaitingToStart e Intro
+            HideCombatHudImmediate();
+
+            // 4. Garante que o título "LUTEM!" comece oculto
             if (lutemCanvasGroup != null)
             {
                 lutemCanvasGroup.alpha = 0f;
@@ -146,14 +301,27 @@ namespace DragonBall.Core
             }
         }
 
+        private IEnumerator PlayTransitionAndIntroRoutine()
+        {
+            SetState(MatchFlowState.Intro);
+
+            // Faz o prompt desaparecer suavemente antes de iniciar o teleporte
+            yield return StartCoroutine(FadeOutStartPromptRoutine());
+
+            // Executa a introdução completa (HUD permanece oculto até o fim do LUTEM!)
+            yield return StartCoroutine(PlayMatchIntroRoutine());
+        }
+
         private IEnumerator PlayMatchIntroRoutine()
         {
+            SetState(MatchFlowState.Intro);
+            HideCombatHudImmediate();
             OnIntroStarted?.Invoke();
 
-            // Pausa breve de antecipação na arena vazia
+            // Pausa breve de antecipação na arena
             if (delayBeforeTeleport > 0f)
             {
-                yield return new WaitForSeconds(delayBeforeTeleport);
+                yield return new WaitForSecondsRealtime(delayBeforeTeleport);
             }
 
             // 1. Goku surge com o Teletransporte (Instant Transmission)
@@ -161,20 +329,171 @@ namespace DragonBall.Core
 
             if (delayAfterTeleport > 0f)
             {
-                yield return new WaitForSeconds(delayAfterTeleport);
+                yield return new WaitForSecondsRealtime(delayAfterTeleport);
             }
 
             // 2. Título "LUTEM!" entra com zoom/punch de impacto, segura e faz fade-out
             yield return StartCoroutine(PlayLutemBannerRoutine());
 
-            // 3. Libera controles, libera IA e dispara OnMatchStart
+            // 3. Transiciona para Fighting: revela HUD suavemente e libera controles + IA
+            SetState(MatchFlowState.Fighting);
+            RevealCombatHudAnimated();
             SetFightersLocked(false);
-            IsIntroPlaying = false;
-            HasMatchStarted = true;
-            introRoutine = null;
 
+            flowRoutine = null;
             OnMatchStart?.Invoke();
             onMatchStartUnityEvent?.Invoke();
+        }
+
+        private IEnumerator PulseStartPromptRoutine()
+        {
+            float phase = 0f;
+            while (CurrentState == MatchFlowState.WaitingToStart)
+            {
+                phase += Time.unscaledDeltaTime * promptPulseFrequency * Mathf.PI * 2f;
+                float wave = 0.5f - 0.5f * Mathf.Cos(phase); // 0..1 suave
+
+                if (startPromptCanvasGroup != null)
+                {
+                    startPromptCanvasGroup.alpha = Mathf.Lerp(0.62f, 1f, wave);
+                }
+
+                if (startPromptPanel != null)
+                {
+                    startPromptPanel.localScale = startPromptBaseScale * Mathf.Lerp(0.985f, 1.035f, wave);
+                }
+
+                yield return null;
+            }
+
+            promptPulseRoutine = null;
+        }
+
+        private IEnumerator FadeOutStartPromptRoutine()
+        {
+            if (startPromptPanel == null)
+            {
+                yield break;
+            }
+
+            if (startPromptCanvasGroup != null)
+            {
+                startPromptCanvasGroup.interactable = false;
+                startPromptCanvasGroup.blocksRaycasts = false;
+            }
+
+            float startAlpha = startPromptCanvasGroup != null ? startPromptCanvasGroup.alpha : 1f;
+            Vector3 initialScale = startPromptPanel.localScale;
+            float elapsed = 0f;
+
+            while (elapsed < promptFadeOutDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / promptFadeOutDuration);
+                float eased = 1f - (1f - t) * (1f - t);
+
+                if (startPromptCanvasGroup != null)
+                {
+                    startPromptCanvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, eased);
+                }
+
+                startPromptPanel.localScale = Vector3.Lerp(initialScale, startPromptBaseScale * 1.12f, eased);
+                yield return null;
+            }
+
+            HideStartPromptImmediate();
+        }
+
+        private void HideStartPromptImmediate()
+        {
+            if (startPromptCanvasGroup != null)
+            {
+                startPromptCanvasGroup.alpha = 0f;
+                startPromptCanvasGroup.interactable = false;
+                startPromptCanvasGroup.blocksRaycasts = false;
+            }
+
+            if (startPromptPanel != null)
+            {
+                startPromptPanel.localScale = startPromptBaseScale;
+                startPromptPanel.gameObject.SetActive(false);
+            }
+        }
+
+        private void HideCombatHudImmediate()
+        {
+            if (hudRevealRoutine != null)
+            {
+                StopCoroutine(hudRevealRoutine);
+                hudRevealRoutine = null;
+            }
+
+            if (combatHudCanvasGroup != null)
+            {
+                combatHudCanvasGroup.alpha = 0f;
+                combatHudCanvasGroup.interactable = false;
+                combatHudCanvasGroup.blocksRaycasts = false;
+            }
+
+            if (combatHudRoot != null)
+            {
+                combatHudRoot.anchoredPosition = combatHudBaseAnchoredPos;
+                combatHudRoot.gameObject.SetActive(false);
+            }
+        }
+
+        private void RevealCombatHudAnimated()
+        {
+            if (combatHudRoot == null)
+            {
+                return;
+            }
+
+            if (hudRevealRoutine != null)
+            {
+                StopCoroutine(hudRevealRoutine);
+            }
+
+            combatHudRoot.gameObject.SetActive(true);
+            hudRevealRoutine = StartCoroutine(HudRevealRoutine());
+        }
+
+        private IEnumerator HudRevealRoutine()
+        {
+            Vector2 startPos = combatHudBaseAnchoredPos + new Vector2(0f, hudSlideOffsetY);
+            combatHudRoot.anchoredPosition = startPos;
+
+            if (combatHudCanvasGroup != null)
+            {
+                combatHudCanvasGroup.alpha = 0f;
+                combatHudCanvasGroup.interactable = false;
+                combatHudCanvasGroup.blocksRaycasts = false;
+            }
+
+            float elapsed = 0f;
+            float duration = Mathf.Max(0.05f, hudRevealDuration);
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                float eased = 1f - Mathf.Pow(1f - t, 3f); // Ease-Out cúbico limpo
+
+                combatHudRoot.anchoredPosition = Vector2.Lerp(startPos, combatHudBaseAnchoredPos, eased);
+                if (combatHudCanvasGroup != null)
+                {
+                    combatHudCanvasGroup.alpha = eased;
+                }
+
+                yield return null;
+            }
+
+            combatHudRoot.anchoredPosition = combatHudBaseAnchoredPos;
+            if (combatHudCanvasGroup != null)
+            {
+                combatHudCanvasGroup.alpha = 1f;
+            }
+
+            hudRevealRoutine = null;
         }
 
         private IEnumerator PlayGokuTeleportRoutine()
@@ -271,7 +590,7 @@ namespace DragonBall.Core
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / lutemSlamDuration);
-                float eased = t * t * t; // Ease-In cúbico para sensação de impacto forte
+                float eased = t * t * t;
 
                 float currentScale = Mathf.Lerp(lutemStartScale, lutemPunchSquashScale, eased);
                 lutemBanner.localScale = lutemBaseScale * currentScale;
@@ -284,13 +603,16 @@ namespace DragonBall.Core
                 yield return null;
             }
 
+            // Micro screen shake no impacto do "LUTEM!"
+            CameraController2D.RequestShake(0.32f);
+
             // Fase B: Rebote rápido do squash para a escala final (1.0)
             elapsed = 0f;
             while (elapsed < lutemSettleDuration)
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / lutemSettleDuration);
-                float eased = 1f - Mathf.Pow(1f - t, 2f); // Ease-Out quadrático
+                float eased = 1f - Mathf.Pow(1f - t, 2f);
 
                 float currentScale = Mathf.Lerp(lutemPunchSquashScale, 1f, eased);
                 lutemBanner.localScale = lutemBaseScale * currentScale;
@@ -341,6 +663,17 @@ namespace DragonBall.Core
             lutemBanner.gameObject.SetActive(false);
         }
 
+        private void SetState(MatchFlowState newState)
+        {
+            if (CurrentState == newState)
+            {
+                return;
+            }
+
+            CurrentState = newState;
+            OnStateChanged?.Invoke(newState);
+        }
+
         private void SetFightersLocked(bool locked)
         {
             if (gokuInputHandler != null)
@@ -350,13 +683,51 @@ namespace DragonBall.Core
 
             if (gokuController != null)
             {
-                gokuController.SetMovementLocked(locked, stopHorizontalVelocity: true);
+                gokuController.SetExternalLock(locked, stopHorizontalVelocity: true);
             }
 
             if (enemyAI != null)
             {
                 enemyAI.SetBehaviorLocked(locked);
             }
+        }
+
+        private void StopPromptPulse()
+        {
+            if (promptPulseRoutine != null)
+            {
+                StopCoroutine(promptPulseRoutine);
+                promptPulseRoutine = null;
+            }
+        }
+
+        private static bool WasAnyStartInputPressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.anyKey.wasPressedThisFrame)
+            {
+                return true;
+            }
+
+            Mouse mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+            {
+                return true;
+            }
+
+            Gamepad pad = Gamepad.current;
+            if (pad != null && (pad.startButton.wasPressedThisFrame || pad.buttonSouth.wasPressedThisFrame))
+            {
+                return true;
+            }
+
+            return false;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.anyKeyDown || Input.GetMouseButtonDown(0);
+#else
+            return false;
+#endif
         }
 
         private void ResolveReferences()
@@ -392,6 +763,34 @@ namespace DragonBall.Core
             if (enemyAI == null)
             {
                 enemyAI = FindFirstObjectByType<GinyuAI>();
+            }
+
+            if (combatHudRoot == null)
+            {
+                GameObject canvasObj = GameObject.Find("CombatHUDCanvas");
+                if (canvasObj != null)
+                {
+                    Transform hudGroup = canvasObj.transform.Find("CombatHUDGroup");
+                    if (hudGroup != null)
+                    {
+                        combatHudRoot = hudGroup as RectTransform;
+                    }
+                }
+            }
+
+            if (combatHudRoot != null && combatHudCanvasGroup == null)
+            {
+                combatHudCanvasGroup = combatHudRoot.GetComponent<CanvasGroup>();
+            }
+
+            if (startPromptPanel != null && startPromptCanvasGroup == null)
+            {
+                startPromptCanvasGroup = startPromptPanel.GetComponent<CanvasGroup>();
+            }
+
+            if (startPromptPanel != null && startPromptButton == null)
+            {
+                startPromptButton = startPromptPanel.GetComponentInChildren<Button>();
             }
 
             if (lutemBanner != null && lutemCanvasGroup == null)
