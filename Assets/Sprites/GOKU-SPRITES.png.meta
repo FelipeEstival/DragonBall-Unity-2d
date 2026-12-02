@@ -1187,6 +1187,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Goku_Teleport_2
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 2787
+        width: 27
+        height: 51
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df7559fe9fb594ce1a7748a5f21caf18
+      internalID: 384995874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1248,6 +1270,7 @@ TextureImporter:
       Goku_Run_2: 6801929917450421168
       Goku_Teleport_0: 4451734692614938526
       Goku_Teleport_1: 73558864364652216
+      Goku_Teleport_2: 384995874
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

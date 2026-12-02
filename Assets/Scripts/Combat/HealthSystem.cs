@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using DragonBall.Core;
 
 namespace DragonBall.Combat
 {
@@ -21,8 +22,11 @@ namespace DragonBall.Combat
         [SerializeField] private Rigidbody2D body;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Animator animator;
-        [SerializeField] private Color hitFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
-        [SerializeField, Min(0.02f)] private float hitFlashDuration = 0.12f;
+        [SerializeField] private bool useWhiteShaderFlash = true;
+        [SerializeField] private Color hitFlashColor = Color.white;
+        [SerializeField, Min(0.02f)] private float hitFlashDuration = 0.085f;
+        [SerializeField, Range(0f, 0.2f)] private float koHitstopDuration = 0.12f;
+        [SerializeField, Range(0f, 1f)] private float koScreenShakeTrauma = 0.85f;
 
         [Header("Parâmetros Opcionais do Animator")]
         [SerializeField] private string hurtTriggerParam = "Hurt";
@@ -31,7 +35,11 @@ namespace DragonBall.Combat
 
         private float invulnerabilityTimer;
         private float hitstunTimer;
+        private float initialMaxHealth;
+        private bool hasInitializedBaseHealth;
         private Color originalSpriteColor = Color.white;
+        private Material originalSpriteMaterial;
+        private Material runtimeFlashMaterial;
         private Coroutine flashRoutine;
         private bool isDead;
 
@@ -42,6 +50,7 @@ namespace DragonBall.Combat
         private bool hasIsDeadBool;
         private bool hasDieTrigger;
 
+        public float BaseMaxHealth => hasInitializedBaseHealth ? initialMaxHealth : maxHealth;
         public float MaxHealth => maxHealth;
         public float CurrentHealth { get; private set; }
         public float NormalizedHealth => maxHealth > 0f ? CurrentHealth / maxHealth : 0f;
@@ -79,6 +88,13 @@ namespace DragonBall.Combat
             if (spriteRenderer != null)
             {
                 originalSpriteColor = spriteRenderer.color;
+                originalSpriteMaterial = spriteRenderer.sharedMaterial;
+            }
+
+            if (!hasInitializedBaseHealth)
+            {
+                initialMaxHealth = maxHealth;
+                hasInitializedBaseHealth = true;
             }
 
             CurrentHealth = maxHealth;
@@ -106,10 +122,59 @@ namespace DragonBall.Combat
 
         protected virtual void OnDisable()
         {
-            if (spriteRenderer != null)
+            if (flashRoutine != null)
             {
-                spriteRenderer.color = originalSpriteColor;
+                StopCoroutine(flashRoutine);
+                flashRoutine = null;
             }
+
+            RestoreSpriteVisuals();
+        }
+
+        protected virtual void OnDestroy()
+        {
+            if (runtimeFlashMaterial != null)
+            {
+                Destroy(runtimeFlashMaterial);
+                runtimeFlashMaterial = null;
+            }
+        }
+
+        /// <summary>
+        /// Define uma nova vida máxima (ex: escala de dificuldade), restaura a vida atual e atualiza a UI.
+        /// </summary>
+        public void SetMaxHealthAndRestore(float newMax)
+        {
+            SetMaxHealth(newMax, restoreFullHealth: true);
+        }
+
+        /// <summary>
+        /// Atualiza a vida máxima em tempo real. Quando restoreFullHealth é false (ex: troca de dificuldade
+        /// durante a pausa da partida), preserva a proporção atual de vida do lutador.
+        /// </summary>
+        public void SetMaxHealth(float newMax, bool restoreFullHealth)
+        {
+            if (!hasInitializedBaseHealth)
+            {
+                initialMaxHealth = maxHealth;
+                hasInitializedBaseHealth = true;
+            }
+
+            float previousMax = Mathf.Max(1f, maxHealth);
+            float healthRatio = Mathf.Clamp01(CurrentHealth / previousMax);
+
+            maxHealth = Mathf.Max(1f, newMax);
+            if (restoreFullHealth)
+            {
+                CurrentHealth = maxHealth;
+                isDead = false;
+            }
+            else if (!isDead)
+            {
+                CurrentHealth = Mathf.Clamp(Mathf.Round(maxHealth * healthRatio), 1f, maxHealth);
+            }
+
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
         }
 
         /// <summary>
@@ -221,6 +286,11 @@ namespace DragonBall.Combat
                 }
             }
 
+            // Impacto dramático de KO: freeze frame forte + tremor forte + explosão pixel art
+            HitstopController.RequestHitstop(koHitstopDuration);
+            CameraController2D.RequestShake(koScreenShakeTrauma);
+            HitEffectSpawner.SpawnKoBurst((Vector2)transform.position + Vector2.up * 0.9f);
+
             OnDeath?.Invoke();
 
             if (destroyOnDeath)
@@ -245,10 +315,63 @@ namespace DragonBall.Combat
 
         private IEnumerator HitFlashRoutine()
         {
-            spriteRenderer.color = hitFlashColor;
-            yield return new WaitForSecondsRealtime(hitFlashDuration);
-            spriteRenderer.color = originalSpriteColor;
+            Material flashMat = useWhiteShaderFlash ? GetOrCreateFlashMaterial() : null;
+            if (flashMat != null)
+            {
+                spriteRenderer.sharedMaterial = flashMat;
+                spriteRenderer.color = Color.white;
+            }
+            else
+            {
+                spriteRenderer.color = hitFlashColor == Color.white
+                    ? new Color(1f, 0.55f, 0.55f, 1f)
+                    : hitFlashColor;
+            }
+
+            float elapsed = 0f;
+            while (elapsed < hitFlashDuration)
+            {
+                if (!GameSettings.IsGamePaused)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                }
+                yield return null;
+            }
+            RestoreSpriteVisuals();
             flashRoutine = null;
+        }
+
+        private Material GetOrCreateFlashMaterial()
+        {
+            if (runtimeFlashMaterial != null)
+            {
+                return runtimeFlashMaterial;
+            }
+
+            Shader flashShader = Shader.Find("DragonBall/2D/SpriteHitFlash");
+            if (flashShader == null)
+            {
+                return null;
+            }
+
+            runtimeFlashMaterial = new Material(flashShader);
+            runtimeFlashMaterial.SetColor("_FlashColor", hitFlashColor);
+            return runtimeFlashMaterial;
+        }
+
+        private void RestoreSpriteVisuals()
+        {
+            if (spriteRenderer == null)
+            {
+                return;
+            }
+
+            if (originalSpriteMaterial != null)
+            {
+                spriteRenderer.sharedMaterial = originalSpriteMaterial;
+            }
+
+            spriteRenderer.color = originalSpriteColor;
         }
 
         private void CacheAnimatorParameters()

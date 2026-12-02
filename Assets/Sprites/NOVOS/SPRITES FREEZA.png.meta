@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: 9b083f2f0f9da476694256741f250443
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9100961883519506268
+    second: SPRITES FREEZA_0
+  - first:
+      213: 6575076773892892069
+    second: SPRITES FREEZA_1
+  - first:
+      213: -7887150999918505582
+    second: SPRITES FREEZA_2
+  - first:
+      213: 3941255292796968278
+    second: SPRITES FREEZA_3
+  - first:
+      213: 1593562430957586420
+    second: SPRITES FREEZA_4
+  - first:
+      213: -5488513652294599089
+    second: SPRITES FREEZA_5
+  - first:
+      213: 9016792391431988415
+    second: SPRITES FREEZA_6
+  - first:
+      213: -7387609539818878885
+    second: SPRITES FREEZA_7
+  - first:
+      213: 4886366007581125667
+    second: SPRITES FREEZA_8
+  - first:
+      213: -2838023158439504243
+    second: SPRITES FREEZA_9
+  - first:
+      213: -9122329501651920371
+    second: SPRITES FREEZA_10
+  - first:
+      213: 1245147102421679342
+    second: SPRITES FREEZA_11
+  - first:
+      213: 4135954092551001093
+    second: SPRITES FREEZA_12
+  - first:
+      213: -839645832947242333
+    second: SPRITES FREEZA_13
+  - first:
+      213: 2605356953009206490
+    second: SPRITES FREEZA_14
+  - first:
+      213: 6136031496232143304
+    second: SPRITES FREEZA_15
+  - first:
+      213: -4971099496089669410
+    second: SPRITES FREEZA_16
+  - first:
+      213: -8910190248414740221
+    second: SPRITES FREEZA_17
+  - first:
+      213: -5257275711434702016
+    second: SPRITES FREEZA_18
+  - first:
+      213: -2300825818135158869
+    second: SPRITES FREEZA_19
+  - first:
+      213: 7028264331945283651
+    second: SPRITES FREEZA_20
+  - first:
+      213: 455074801430331472
+    second: SPRITES FREEZA_21
+  - first:
+      213: -7415997004584516803
+    second: SPRITES FREEZA_22
+  - first:
+      213: -6590703640565071915
+    second: SPRITES FREEZA_23
+  - first:
+      213: 4835709065736986272
+    second: SPRITES FREEZA_24
+  - first:
+      213: 1567685192210649872
+    second: SPRITES FREEZA_25
+  - first:
+      213: 3235362252144986714
+    second: SPRITES FREEZA_26
+  - first:
+      213: 8308756037159126316
+    second: SPRITES FREEZA_27
+  - first:
+      213: -2671103696274221973
+    second: SPRITES FREEZA_28
+  - first:
+      213: -3554166101271328667
+    second: SPRITES FREEZA_29
+  - first:
+      213: -5678707407594171800
+    second: SPRITES FREEZA_30
+  - first:
+      213: -8699133098798747148
+    second: SPRITES FREEZA_31
+  - first:
+      213: -3339008786871963902
+    second: SPRITES FREEZA_32
+  - first:
+      213: -441845229284257506
+    second: SPRITES FREEZA_33
+  - first:
+      213: 7107220248168126666
+    second: SPRITES FREEZA_34
+  - first:
+      213: -7840230998787403962
+    second: SPRITES FREEZA_35
+  - first:
+      213: -8355731272282307615
+    second: SPRITES FREEZA_36
+  - first:
+      213: 4706580492060562916
+    second: SPRITES FREEZA_37
+  - first:
+      213: -2029820932589153068
+    second: SPRITES FREEZA_38
+  - first:
+      213: 2963822712414091556
+    second: SPRITES FREEZA_39
+  - first:
+      213: -4506292013278275358
+    second: SPRITES FREEZA_40
+  - first:
+      213: 5910232981422078342
+    second: SPRITES FREEZA_41
+  - first:
+      213: -7991496133768925676
+    second: SPRITES FREEZA_42
+  - first:
+      213: -8710976702303698044
+    second: SPRITES FREEZA_43
+  - first:
+      213: -6922891970053614831
+    second: SPRITES FREEZA_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPRITES FREEZA_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 540
+        width: 80
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57dc853d9c1d4e70800000000000000
+      internalID: 9100961883519506268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_1
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 540
+        width: 86
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5aec65d7d5f3b50800000000000000
+      internalID: 6575076773892892069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_2
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 540
+        width: 92
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2919df714f53b8290800000000000000
+      internalID: -7887150999918505582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_3
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 540
+        width: 86
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d9a40aec622b630800000000000000
+      internalID: 3941255292796968278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_4
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 551
+        width: 100
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f782a086987d1610800000000000000
+      internalID: 1593562430957586420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_5
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 548
+        width: 81
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e3912a9e1e4d3b0800000000000000
+      internalID: -5488513652294599089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 412
+        width: 91
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4afb038e4122d70800000000000000
+      internalID: 9016792391431988415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_7
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 412
+        width: 89
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b580fc7c340f97990800000000000000
+      internalID: -7387609539818878885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_8
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 412
+        width: 111
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32caa6caefbdfc340800000000000000
+      internalID: 4886366007581125667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 412
+        width: 103
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8691e059f05d98d0800000000000000
+      internalID: -2838023158439504243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_10
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 412
+        width: 98
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a98f186a9f66180800000000000000
+      internalID: -9122329501651920371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_11
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 412
+        width: 109
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec73fc41b6a74110800000000000000
+      internalID: 1245147102421679342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_12
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 412
+        width: 108
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50453dd755cd56930800000000000000
+      internalID: 4135954092551001093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_13
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 412
+        width: 117
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aaea06409af854f0800000000000000
+      internalID: -839645832947242333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_14
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 412
+        width: 87
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad435315856182420800000000000000
+      internalID: 2605356953009206490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_15
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 412
+        width: 75
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9868fb220972550800000000000000
+      internalID: 6136031496232143304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_16
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 412
+        width: 87
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0b378a85b130bb0800000000000000
+      internalID: -4971099496089669410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_17
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 371
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30107126d25a85480800000000000000
+      internalID: -8910190248414740221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_18
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 365
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04345ad38976a07b0800000000000000
+      internalID: -5257275711434702016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_19
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 371
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf9104db13d110e0800000000000000
+      internalID: -2300825818135158869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_20
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 360
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340952d2c29698160800000000000000
+      internalID: 7028264331945283651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 85
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0508c7dee10c05600800000000000000
+      internalID: 455074801430331472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_22
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 256
+        width: 97
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3301661406151990800000000000000
+      internalID: -7415997004584516803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_23
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 256
+        width: 70
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfbe3c35fd1984a0800000000000000
+      internalID: -6590703640565071915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_24
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 256
+        width: 90
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae936c46c3eb1340800000000000000
+      internalID: 4835709065736986272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_25
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 259
+        width: 90
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0131b59506981c510800000000000000
+      internalID: 1567685192210649872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_26
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 259
+        width: 92
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a4fce93d056ec20800000000000000
+      internalID: 3235362252144986714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_27
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 259
+        width: 73
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2580481891ae4370800000000000000
+      internalID: 8308756037159126316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_28
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 259
+        width: 73
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64975127555eead0800000000000000
+      internalID: -2671103696274221973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_29
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 259
+        width: 72
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568ccfcf2c01daec0800000000000000
+      internalID: -3554166101271328667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_30
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 259
+        width: 117
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86258fa23bd2131b0800000000000000
+      internalID: -5678707407594171800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_31
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 0
+        width: 150
+        height: 290
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1f1406988764780800000000000000
+      internalID: -8699133098798747148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_32
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 127
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fa69cf23579a1d0800000000000000
+      internalID: -3339008786871963902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_33
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 179
+        width: 204
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e119fceda104ed9f0800000000000000
+      internalID: -441845229284257506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_34
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 172
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac85688f82be1a260800000000000000
+      internalID: 7107220248168126666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_35
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 0
+        width: 92
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f45482277e13390800000000000000
+      internalID: -7840230998787403962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_36
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 0
+        width: 76
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e38dfcadaa7a0c80800000000000000
+      internalID: -8355731272282307615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_37
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 119
+        width: 111
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e59d006502215140800000000000000
+      internalID: 4706580492060562916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_38
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 0
+        width: 86
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d41f53cd90a4d3e0800000000000000
+      internalID: -2029820932589153068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_39
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 0
+        width: 220
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4293daecd0d912920800000000000000
+      internalID: 2963822712414091556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_40
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 92
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e85e5e0a4f6671c0800000000000000
+      internalID: -4506292013278275358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_41
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 201
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689f575359d550250800000000000000
+      internalID: 5910232981422078342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_42
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 0
+        width: 92
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eabca6b90881190800000000000000
+      internalID: -7991496133768925676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_43
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 0
+        width: 92
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4830c7c87d46c1780800000000000000
+      internalID: -8710976702303698044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPRITES FREEZA_44
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 0
+        width: 91
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113dc8aae62fcef90800000000000000
+      internalID: -6922891970053614831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPRITES FREEZA_0: 9100961883519506268
+      SPRITES FREEZA_1: 6575076773892892069
+      SPRITES FREEZA_10: -9122329501651920371
+      SPRITES FREEZA_11: 1245147102421679342
+      SPRITES FREEZA_12: 4135954092551001093
+      SPRITES FREEZA_13: -839645832947242333
+      SPRITES FREEZA_14: 2605356953009206490
+      SPRITES FREEZA_15: 6136031496232143304
+      SPRITES FREEZA_16: -4971099496089669410
+      SPRITES FREEZA_17: -8910190248414740221
+      SPRITES FREEZA_18: -5257275711434702016
+      SPRITES FREEZA_19: -2300825818135158869
+      SPRITES FREEZA_2: -7887150999918505582
+      SPRITES FREEZA_20: 7028264331945283651
+      SPRITES FREEZA_21: 455074801430331472
+      SPRITES FREEZA_22: -7415997004584516803
+      SPRITES FREEZA_23: -6590703640565071915
+      SPRITES FREEZA_24: 4835709065736986272
+      SPRITES FREEZA_25: 1567685192210649872
+      SPRITES FREEZA_26: 3235362252144986714
+      SPRITES FREEZA_27: 8308756037159126316
+      SPRITES FREEZA_28: -2671103696274221973
+      SPRITES FREEZA_29: -3554166101271328667
+      SPRITES FREEZA_3: 3941255292796968278
+      SPRITES FREEZA_30: -5678707407594171800
+      SPRITES FREEZA_31: -8699133098798747148
+      SPRITES FREEZA_32: -3339008786871963902
+      SPRITES FREEZA_33: -441845229284257506
+      SPRITES FREEZA_34: 7107220248168126666
+      SPRITES FREEZA_35: -7840230998787403962
+      SPRITES FREEZA_36: -8355731272282307615
+      SPRITES FREEZA_37: 4706580492060562916
+      SPRITES FREEZA_38: -2029820932589153068
+      SPRITES FREEZA_39: 2963822712414091556
+      SPRITES FREEZA_4: 1593562430957586420
+      SPRITES FREEZA_40: -4506292013278275358
+      SPRITES FREEZA_41: 5910232981422078342
+      SPRITES FREEZA_42: -7991496133768925676
+      SPRITES FREEZA_43: -8710976702303698044
+      SPRITES FREEZA_44: -6922891970053614831
+      SPRITES FREEZA_5: -5488513652294599089
+      SPRITES FREEZA_6: 9016792391431988415
+      SPRITES FREEZA_7: -7387609539818878885
+      SPRITES FREEZA_8: 4886366007581125667
+      SPRITES FREEZA_9: -2838023158439504243
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

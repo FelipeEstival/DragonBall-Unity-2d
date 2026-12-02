@@ -1,4 +1,3 @@
-
 # Arquivos gerados pelo Unity
 /[Ll]ibrary/
 /[Tt]emp/
@@ -10,9 +9,19 @@
 /[Mm]emory[Cc]aptures/
 /[Rr]ecordings/
 
-# Arquivos locais do editor e macOS
+# Arquivos locais do editor, agentes e macOS
 .vs/
+.agents/
 .DS_Store
+**/.DS_Store
 *.csproj
 *.sln
 *.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db

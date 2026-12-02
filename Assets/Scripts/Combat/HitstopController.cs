@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using DragonBall.Core;
 
 namespace DragonBall.Combat
 {
@@ -57,11 +58,33 @@ namespace DragonBall.Combat
         }
 
         /// <summary>
+        /// Cancela qualquer hitstop em andamento quando o jogo é pausado, impedindo que o hitstop
+        /// restaure Time.timeScale = 1 enquanto o menu de pausa estiver aberto.
+        /// </summary>
+        public static void CancelForPause()
+        {
+            if (instance == null)
+            {
+                return;
+            }
+
+            if (instance.activeRoutine != null)
+            {
+                instance.StopCoroutine(instance.activeRoutine);
+                instance.activeRoutine = null;
+            }
+
+            instance.isFrozen = false;
+            instance.stopEndRealtime = 0f;
+            instance.previousTimeScale = 1f;
+        }
+
+        /// <summary>
         /// Executa ou estende uma pausa de impacto usando tempo real (unscaled).
         /// </summary>
         public void TriggerHitstop(float duration)
         {
-            if (duration <= 0f || !isActiveAndEnabled)
+            if (duration <= 0f || !isActiveAndEnabled || GameSettings.IsGamePaused)
             {
                 return;
             }
@@ -89,6 +112,13 @@ namespace DragonBall.Combat
 
             while (Time.realtimeSinceStartup < stopEndRealtime)
             {
+                if (GameSettings.IsGamePaused)
+                {
+                    isFrozen = false;
+                    stopEndRealtime = 0f;
+                    activeRoutine = null;
+                    yield break;
+                }
                 yield return null;
             }
 
@@ -103,7 +133,10 @@ namespace DragonBall.Combat
                 return;
             }
 
-            Time.timeScale = previousTimeScale > 0.05f ? previousTimeScale : 1f;
+            if (!GameSettings.IsGamePaused)
+            {
+                Time.timeScale = previousTimeScale > 0.05f ? previousTimeScale : 1f;
+            }
             isFrozen = false;
             stopEndRealtime = 0f;
         }

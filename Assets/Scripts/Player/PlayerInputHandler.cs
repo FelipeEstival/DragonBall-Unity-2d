@@ -24,13 +24,32 @@ namespace DragonBall.Player
         public bool SpecialAttackPressed { get; private set; }
         public bool BlockHeld { get; private set; }
         public bool FlightTogglePressed { get; private set; }
+        public bool IsInputLocked { get; private set; }
+
+        /// <summary>
+        /// Trava ou libera a leitura de controles do jogador (ex: introdução de partida, cutscenes ou fim de luta).
+        /// </summary>
+        public void SetInputLocked(bool locked)
+        {
+            IsInputLocked = locked;
+            if (locked)
+            {
+                ClearInputs();
+            }
+        }
 
         private void Update()
         {
+            if (IsInputLocked)
+            {
+                ClearInputs();
+                return;
+            }
+
             ReadKeyboardInput();
         }
 
-        private void ReadKeyboardInput()
+        private void ClearInputs()
         {
             MoveX = 0f;
             MoveY = 0f;
@@ -41,6 +60,11 @@ namespace DragonBall.Player
             SpecialAttackPressed = false;
             BlockHeld = false;
             FlightTogglePressed = false;
+        }
+
+        private void ReadKeyboardInput()
+        {
+            ClearInputs();
 
 #if ENABLE_INPUT_SYSTEM
             Keyboard keyboard = Keyboard.current;
