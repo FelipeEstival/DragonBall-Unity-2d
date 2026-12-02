@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using DragonBall.Combat;
+using DragonBall.Core;
 
 namespace DragonBall.UI
 {
@@ -381,6 +382,12 @@ namespace DragonBall.UI
 
             while (isCriticalState && barImage != null)
             {
+                if (GameSettings.IsGamePaused)
+                {
+                    yield return null;
+                    continue;
+                }
+
                 phase += Time.unscaledDeltaTime * criticalPulseFrequency * Mathf.PI * 2f;
 
                 // Enquanto o feedback de dano está tocando, não disputa escala/cor

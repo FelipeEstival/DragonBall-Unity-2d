@@ -184,7 +184,7 @@ namespace DragonBall.Core
 
         private void Update()
         {
-            if (CurrentState != MatchFlowState.WaitingToStart)
+            if (CurrentState != MatchFlowState.WaitingToStart || GameSettings.IsGamePaused)
             {
                 return;
             }

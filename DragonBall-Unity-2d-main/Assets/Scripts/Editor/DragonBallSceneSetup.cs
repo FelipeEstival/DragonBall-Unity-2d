@@ -46,7 +46,8 @@ namespace DragonBall.EditorTools
         private const string DragonBallSpritePath = "Assets/Sprites/ESFERA-DRAGAO.png";
         private const string DragonBallGlowSpritePath = "Assets/Sprites/ESFERA-BRILHO.png";
         private const string NamekBgPath = "Assets/Sprites/NAMEKUZEI-BACKGROUND.jpg";
-        private const string GroundSpritePath = "Assets/Sprites/NOVO-CHAO-NAMEKUZEI.png";
+        private const string GroundSpritePath = "Assets/Sprites/NOVOS/CHAO-NAMEKUZEI.png";
+        private const string PixelFontPath = "Assets/PressStart2P-Regular.ttf";
 
         private const string AnimationsFolder = "Assets/Animations/Goku";
         private const string AnimatorControllerPath = "Assets/Animations/Goku/Goku.controller";
@@ -146,6 +147,11 @@ namespace DragonBall.EditorTools
             if (gokuObj != null && IsMatchEndMissing())
             {
                 SetupMatchEnd();
+            }
+
+            if (gokuObj != null && Object.FindFirstObjectByType<PauseMenuController>() == null)
+            {
+                SetupPauseMenu();
             }
 
             // Garante Câmera 2D dinâmica + Screen Shake e margem segura no fundo de Namekusei
@@ -368,15 +374,17 @@ namespace DragonBall.EditorTools
                 Object.DestroyImmediate(legacyGroundRenderer);
             }
 
-            float tileWidth = groundSprite != null ? groundSprite.bounds.size.x : 6.55f;
+            const float groundTileScale = 1.05f;
+            const float groundTileOffsetY = -0.6f;
+            float tileWidth = (groundSprite != null ? groundSprite.bounds.size.x : 19.2f) * groundTileScale;
             string[] tileNames = { "GroundTile_Left", "GroundTile_Center", "GroundTile_Right" };
             for (int i = 0; i < tileNames.Length; i++)
             {
                 Transform child = groundObj.transform.Find(tileNames[i]);
                 GameObject tileObj = child != null ? child.gameObject : new GameObject(tileNames[i]);
                 tileObj.transform.SetParent(groundObj.transform);
-                tileObj.transform.localPosition = new Vector3((i - 1) * tileWidth, 0f, 0f);
-                tileObj.transform.localScale = Vector3.one;
+                tileObj.transform.localPosition = new Vector3((i - 1) * tileWidth, groundTileOffsetY, 0f);
+                tileObj.transform.localScale = new Vector3(groundTileScale, groundTileScale, 1f);
                 if (groundLayer != -1)
                 {
                     tileObj.layer = groundLayer;
@@ -443,6 +451,7 @@ namespace DragonBall.EditorTools
             SetupCombatHUD();
             SetupMatchIntro();
             SetupMatchEnd();
+            SetupPauseMenu();
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             EditorSceneManager.SaveOpenScenes();
@@ -748,6 +757,48 @@ namespace DragonBall.EditorTools
             }
 
             return stages;
+        }
+
+        [MenuItem("Tools/Dragon Ball/Setup Pause Menu (In-Game)")]
+        public static void SetupPauseMenu()
+        {
+            EnsureEventSystemExists();
+
+            PauseMenuController controller = Object.FindFirstObjectByType<PauseMenuController>();
+            if (controller == null)
+            {
+                GameObject pauseObj = GameObject.Find("PauseMenuManager") ?? new GameObject("PauseMenuManager");
+                controller = GetOrAdd<PauseMenuController>(pauseObj);
+            }
+
+            Font pixelFont = AssetDatabase.LoadAssetAtPath<Font>(PixelFontPath);
+            if (pixelFont == null)
+            {
+                string[] fontGuids = AssetDatabase.FindAssets("PressStart2P t:Font");
+                if (fontGuids.Length > 0)
+                {
+                    pixelFont = AssetDatabase.LoadAssetAtPath<Font>(AssetDatabase.GUIDToAssetPath(fontGuids[0]));
+                }
+            }
+
+            SerializedObject so = new SerializedObject(controller);
+            SerializedProperty sceneProp = so.FindProperty("mainMenuSceneName");
+            if (sceneProp != null && string.IsNullOrEmpty(sceneProp.stringValue))
+            {
+                sceneProp.stringValue = "MainMenu";
+            }
+
+            SerializedProperty fontProp = so.FindProperty("pixelFont");
+            if (fontProp != null && pixelFont != null)
+            {
+                fontProp.objectReferenceValue = pixelFont;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            EditorSceneManager.SaveOpenScenes();
+
+            Debug.Log("[DragonBallSceneSetup] Menu de Pausa / Opções in-game (PauseMenuManager) configurado com sucesso!");
         }
 
         [MenuItem("Tools/Dragon Ball/Setup Combat HUD (Life-bar & Comandos)")]

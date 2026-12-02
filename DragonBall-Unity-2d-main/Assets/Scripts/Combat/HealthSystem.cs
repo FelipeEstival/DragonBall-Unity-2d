@@ -35,6 +35,8 @@ namespace DragonBall.Combat
 
         private float invulnerabilityTimer;
         private float hitstunTimer;
+        private float initialMaxHealth;
+        private bool hasInitializedBaseHealth;
         private Color originalSpriteColor = Color.white;
         private Material originalSpriteMaterial;
         private Material runtimeFlashMaterial;
@@ -48,6 +50,7 @@ namespace DragonBall.Combat
         private bool hasIsDeadBool;
         private bool hasDieTrigger;
 
+        public float BaseMaxHealth => hasInitializedBaseHealth ? initialMaxHealth : maxHealth;
         public float MaxHealth => maxHealth;
         public float CurrentHealth { get; private set; }
         public float NormalizedHealth => maxHealth > 0f ? CurrentHealth / maxHealth : 0f;
@@ -86,6 +89,12 @@ namespace DragonBall.Combat
             {
                 originalSpriteColor = spriteRenderer.color;
                 originalSpriteMaterial = spriteRenderer.sharedMaterial;
+            }
+
+            if (!hasInitializedBaseHealth)
+            {
+                initialMaxHealth = maxHealth;
+                hasInitializedBaseHealth = true;
             }
 
             CurrentHealth = maxHealth;
@@ -129,6 +138,43 @@ namespace DragonBall.Combat
                 Destroy(runtimeFlashMaterial);
                 runtimeFlashMaterial = null;
             }
+        }
+
+        /// <summary>
+        /// Define uma nova vida máxima (ex: escala de dificuldade), restaura a vida atual e atualiza a UI.
+        /// </summary>
+        public void SetMaxHealthAndRestore(float newMax)
+        {
+            SetMaxHealth(newMax, restoreFullHealth: true);
+        }
+
+        /// <summary>
+        /// Atualiza a vida máxima em tempo real. Quando restoreFullHealth é false (ex: troca de dificuldade
+        /// durante a pausa da partida), preserva a proporção atual de vida do lutador.
+        /// </summary>
+        public void SetMaxHealth(float newMax, bool restoreFullHealth)
+        {
+            if (!hasInitializedBaseHealth)
+            {
+                initialMaxHealth = maxHealth;
+                hasInitializedBaseHealth = true;
+            }
+
+            float previousMax = Mathf.Max(1f, maxHealth);
+            float healthRatio = Mathf.Clamp01(CurrentHealth / previousMax);
+
+            maxHealth = Mathf.Max(1f, newMax);
+            if (restoreFullHealth)
+            {
+                CurrentHealth = maxHealth;
+                isDead = false;
+            }
+            else if (!isDead)
+            {
+                CurrentHealth = Mathf.Clamp(Mathf.Round(maxHealth * healthRatio), 1f, maxHealth);
+            }
+
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
         }
 
         /// <summary>
@@ -282,7 +328,15 @@ namespace DragonBall.Combat
                     : hitFlashColor;
             }
 
-            yield return new WaitForSecondsRealtime(hitFlashDuration);
+            float elapsed = 0f;
+            while (elapsed < hitFlashDuration)
+            {
+                if (!GameSettings.IsGamePaused)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                }
+                yield return null;
+            }
             RestoreSpriteVisuals();
             flashRoutine = null;
         }

@@ -44,6 +44,9 @@ namespace DragonBall.Enemy
         [SerializeField] private string isAttackingParam = "IsAttacking";
 
         private Vector3 initialAttackPointLocalPos;
+        private float initialAttackDamage;
+        private float initialAttackCooldown;
+        private bool hasInitializedBaseStats;
         private int currentFacingDirection = 1;
         private float nextAllowedAttackTime;
         private float attackElapsedTimer;
@@ -61,6 +64,8 @@ namespace DragonBall.Enemy
         private readonly Collider2D[] overlapResults = new Collider2D[8];
         private ContactFilter2D playerContactFilter;
 
+        public float BaseAttackDamage => hasInitializedBaseStats ? initialAttackDamage : attackDamage;
+        public float BaseAttackCooldown => hasInitializedBaseStats ? initialAttackCooldown : attackCooldown;
         public bool IsAttacking => isAttacking;
         public bool IsOnCooldown => Time.time < nextAllowedAttackTime;
         public bool CanAttack => !isDisabledByDeath && !isAttacking && !IsOnCooldown;
@@ -107,6 +112,13 @@ namespace DragonBall.Enemy
                 }
             }
 
+            if (!hasInitializedBaseStats)
+            {
+                initialAttackDamage = attackDamage;
+                initialAttackCooldown = attackCooldown;
+                hasInitializedBaseStats = true;
+            }
+
             ConfigureContactFilter();
             CacheAnimatorParameters();
         }
@@ -131,6 +143,22 @@ namespace DragonBall.Enemy
             {
                 PerformHitDetection();
             }
+        }
+
+        /// <summary>
+        /// Ajusta dano e cooldown do inimigo conforme a dificuldade selecionada no menu.
+        /// </summary>
+        public void ConfigureDifficulty(float newDamage, float newCooldown)
+        {
+            if (!hasInitializedBaseStats)
+            {
+                initialAttackDamage = attackDamage;
+                initialAttackCooldown = attackCooldown;
+                hasInitializedBaseStats = true;
+            }
+
+            attackDamage = Mathf.Max(0f, newDamage);
+            attackCooldown = Mathf.Max(0.1f, newCooldown);
         }
 
         /// <summary>

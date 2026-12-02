@@ -63,7 +63,7 @@ namespace DragonBall.Core
         [Tooltip("Nome da próxima cena em Build Settings ao clicar no botão secundário após Vitória (opcional).")]
         [SerializeField] private string nextSceneName = string.Empty;
         [Tooltip("Nome da cena de Menu em Build Settings (opcional).")]
-        [SerializeField] private string menuSceneName = string.Empty;
+        [SerializeField] private string menuSceneName = "MainMenu";
 
         [Header("Áudio (Opcional)")]
         [SerializeField] private AudioSource audioSource;

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using DragonBall.Combat;
+using DragonBall.Core;
 
 namespace DragonBall.UI
 {
@@ -346,6 +347,12 @@ namespace DragonBall.UI
 
             while (isFullKi && fillImage != null)
             {
+                if (GameSettings.IsGamePaused)
+                {
+                    yield return null;
+                    continue;
+                }
+
                 phase += Time.unscaledDeltaTime * fullKiPulseFrequency * Mathf.PI * 2f;
 
                 if (insufficientFeedbackRoutine == null && fullKiPopRoutine == null)

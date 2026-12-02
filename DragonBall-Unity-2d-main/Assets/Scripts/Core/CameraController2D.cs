@@ -116,7 +116,7 @@ namespace DragonBall.Core
 
         private void LateUpdate()
         {
-            if (targetCamera == null)
+            if (targetCamera == null || GameSettings.IsGamePaused)
             {
                 return;
             }

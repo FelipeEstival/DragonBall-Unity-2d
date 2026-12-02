@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using DragonBall.Core;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -46,6 +47,11 @@ namespace DragonBall.UI
 
         private void Update()
         {
+            if (GameSettings.IsGamePaused)
+            {
+                return;
+            }
+
             if (WasTogglePressed())
             {
                 SetVisible(!isVisible, immediate: false);
