@@ -673,7 +673,10 @@ namespace DragonBall.Combat
 
             currentPhase = CombatPhase.Active;
             PerformMeleeHitDetection();
-            currentPhase = CombatPhase.Recovery;
+            if (IsAttacking)
+            {
+                currentPhase = CombatPhase.Recovery;
+            }
         }
 
         /// <summary>
@@ -731,20 +734,22 @@ namespace DragonBall.Combat
 
         private void PerformMeleeHitDetection()
         {
-            if (activeAttack == null)
+            // Guarda referência local: se TakeDamage matar o inimigo e cancelar o ataque, evita NullReferenceException
+            AttackData attack = activeAttack;
+            if (attack == null)
             {
                 return;
             }
 
             int facing = gokuController != null ? gokuController.FacingDirection : 1;
-            Vector2 hitboxCenter = GetWorldHitboxCenter(activeAttack, facing);
+            Vector2 hitboxCenter = GetWorldHitboxCenter(attack, facing);
             int hitCount;
 
-            if (activeAttack.hitboxShape == HitboxShape.Circle)
+            if (attack.hitboxShape == HitboxShape.Circle)
             {
                 hitCount = Physics2D.OverlapCircle(
                     hitboxCenter,
-                    activeAttack.hitboxRadius,
+                    attack.hitboxRadius,
                     enemyContactFilter,
                     overlapResults
                 );
@@ -753,7 +758,7 @@ namespace DragonBall.Combat
             {
                 hitCount = Physics2D.OverlapBox(
                     hitboxCenter,
-                    activeAttack.hitboxSize,
+                    attack.hitboxSize,
                     0f,
                     enemyContactFilter,
                     overlapResults
@@ -796,43 +801,43 @@ namespace DragonBall.Combat
                 }
 
                 Vector2 orientedKnockback = new Vector2(
-                    Mathf.Abs(activeAttack.knockbackForce.x) * facing,
-                    activeAttack.knockbackForce.y
+                    Mathf.Abs(attack.knockbackForce.x) * facing,
+                    attack.knockbackForce.y
                 );
 
                 Vector2 hitPoint = hitCollider.ClosestPoint(hitboxCenter);
                 DamageInfo info = new DamageInfo(
-                    activeAttack.damage,
+                    attack.damage,
                     orientedKnockback,
-                    activeAttack.hitstunDuration,
-                    activeAttack.hitstopDuration,
+                    attack.hitstunDuration,
+                    attack.hitstopDuration,
                     hitPoint,
                     gameObject,
-                    activeAttack.attackName
+                    attack.attackName
                 );
 
                 if (damageable.TakeDamage(info))
                 {
                     // Recupera Ki ao acertar golpe corpo a corpo
-                    if (kiSystem != null && activeAttack.kiGainOnHit > 0f)
+                    if (kiSystem != null && attack.kiGainOnHit > 0f)
                     {
-                        kiSystem.AddKi(activeAttack.kiGainOnHit);
+                        kiSystem.AddKi(attack.kiGainOnHit);
                     }
 
                     // Aplica pausa de impacto (hitstop)
                     if (hitstopController != null)
                     {
-                        hitstopController.TriggerHitstop(activeAttack.hitstopDuration);
+                        hitstopController.TriggerHitstop(attack.hitstopDuration);
                     }
                     else
                     {
-                        HitstopController.RequestHitstop(activeAttack.hitstopDuration);
+                        HitstopController.RequestHitstop(attack.hitstopDuration);
                     }
 
                     // Screen Shake proporcional à força do golpe (leve para jab, médio para cruzado/chute aéreo, forte para finalizador)
-                    bool isHeavyHit = activeAttack.damage >= 15f
+                    bool isHeavyHit = attack.damage >= 15f
                         || (groundComboAttacks != null && groundComboAttacks.Length > 1 && currentComboIndex >= groundComboAttacks.Length - 1);
-                    float shakeTrauma = isHeavyHit ? 0.50f : (activeAttack.damage >= 10f ? 0.30f : 0.22f);
+                    float shakeTrauma = isHeavyHit ? 0.50f : (attack.damage >= 10f ? 0.30f : 0.22f);
                     CameraController2D.RequestShake(shakeTrauma);
 
                     if (meleeHitVfxPrefab != null)
@@ -844,7 +849,13 @@ namespace DragonBall.Combat
                         HitEffectSpawner.SpawnMeleeHit(hitPoint, isHeavyHit);
                     }
 
-                    OnMeleeHitConnected?.Invoke(activeAttack, hitPoint);
+                    OnMeleeHitConnected?.Invoke(attack, hitPoint);
+
+                    // Se o golpe finalizou a luta e cancelou o ataque ativo, encerra o ciclo
+                    if (activeAttack == null)
+                    {
+                        break;
+                    }
                 }
             }
         }

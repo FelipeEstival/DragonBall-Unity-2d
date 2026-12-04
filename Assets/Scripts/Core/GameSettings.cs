@@ -42,6 +42,15 @@ namespace DragonBall.Core
             GameOptionId.Difficulty
         };
 
+        /// <summary>
+        /// Opções exibidas no menu de pausa durante a partida (sem alteração de dificuldade).
+        /// </summary>
+        public static readonly GameOptionId[] PauseMenuOptions =
+        {
+            GameOptionId.MusicVolume,
+            GameOptionId.SfxVolume
+        };
+
         public static int SharedOptionCount => SharedMenuOptions.Length;
 
         /// <summary>

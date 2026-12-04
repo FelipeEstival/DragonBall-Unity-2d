@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DragonBall.Combat;
 using DragonBall.Core;
@@ -73,12 +75,14 @@ namespace DragonBall.UI
             }
 
             CacheBaseVisualState();
+            ResolveStageBossNameIfEnemy();
         }
 
         private void OnEnable()
         {
             CacheBaseVisualState();
             ResolveTargetIfNeeded();
+            ResolveStageBossNameIfEnemy();
             Subscribe();
             RefreshImmediate();
         }
@@ -90,6 +94,8 @@ namespace DragonBall.UI
             {
                 ResolveTargetIfNeeded();
             }
+
+            ResolveStageBossNameIfEnemy();
 
             if (!isSubscribed)
             {
@@ -116,6 +122,10 @@ namespace DragonBall.UI
             if (!string.IsNullOrEmpty(displayName))
             {
                 fighterDisplayName = displayName;
+            }
+            else
+            {
+                ResolveStageBossNameIfEnemy();
             }
 
             lastKnownHealth = -1f;
@@ -151,6 +161,61 @@ namespace DragonBall.UI
             int maxNonEmptyIndex = stageCount - 2;
             int proportionalIndex = Mathf.RoundToInt((1f - ratio) * (stageCount - 1));
             return Mathf.Clamp(proportionalIndex, 0, maxNonEmptyIndex);
+        }
+
+        private void ResolveStageBossNameIfEnemy()
+        {
+            bool isEnemyBar =
+                string.Equals(autoFindTag, "Enemy", StringComparison.OrdinalIgnoreCase) ||
+                (targetHealth != null && targetHealth.CompareTag("Enemy")) ||
+                (targetHealth == null && !string.Equals(fighterDisplayName, "GOKU", StringComparison.OrdinalIgnoreCase));
+
+            if (!isEnemyBar)
+            {
+                return;
+            }
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            string sceneName = activeScene.name != null ? activeScene.name.Trim() : string.Empty;
+
+            if (sceneName.Equals("Fase1", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "GULDO";
+            }
+            else if (sceneName.Equals("Fase2", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "RECOOME";
+            }
+            else if (sceneName.Equals("Fase3", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "JEICE";
+            }
+            else if (sceneName.Equals("Fase4", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "BURTER";
+            }
+            else if (sceneName.Equals("Fase5", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "CAPITÃO GINYU";
+            }
+            else if (sceneName.Equals("Fase FInal", StringComparison.OrdinalIgnoreCase) ||
+                     sceneName.Equals("FaseFinal", StringComparison.OrdinalIgnoreCase) ||
+                     sceneName.Equals("Fase Final", StringComparison.OrdinalIgnoreCase))
+            {
+                fighterDisplayName = "FREEZA";
+            }
+            else
+            {
+                switch (activeScene.buildIndex)
+                {
+                    case 1: fighterDisplayName = "GULDO"; break;
+                    case 2: fighterDisplayName = "RECOOME"; break;
+                    case 3: fighterDisplayName = "JEICE"; break;
+                    case 4: fighterDisplayName = "BURTER"; break;
+                    case 5: fighterDisplayName = "CAPITÃO GINYU"; break;
+                    case 6: fighterDisplayName = "FREEZA"; break;
+                }
+            }
         }
 
         private void CacheBaseVisualState()

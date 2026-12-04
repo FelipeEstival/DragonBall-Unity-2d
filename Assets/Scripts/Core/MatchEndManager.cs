@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -8,17 +9,18 @@ using UnityEngine.UI;
 using DragonBall.Combat;
 using DragonBall.Enemy;
 using DragonBall.Player;
+using DragonBall.UI;
 
 namespace DragonBall.Core
 {
     /// <summary>
     /// Gerencia o fim de partida (Match End) de forma totalmente nativa na Unity (Coroutines + CanvasGroup):
-    /// 1. Escuta automaticamente o HealthSystem do Goku e do Inimigo (ou pode ser chamado manualmente via
-    ///    TriggerVictory() e TriggerDefeat());
+    /// 1. Escuta automaticamente o HealthSystem do Goku e do Inimigo;
     /// 2. Trava imediatamente os controles do jogador, cancela ataques ativos e paralisa a IA inimiga;
     /// 3. Em DERROTA: escurece o fundo e exibe "DERROTADO!" descendo de cima com impacto e fade-in;
-    /// 4. Em VITÓRIA: exibe "VITÓRIA!" com zoom/punch e revela a Esfera do Dragão com brilho giratório e flutuação;
-    /// 5. Exibe os botões de ação ("Jogar Novamente" / "Menu" ou "Próxima Fase") ao final da animação.
+    /// 4. Em VITÓRIA: executa a animação de teleporte do Goku sincronizada com 'SOM DE TELEPORTE',
+    ///    exibe "VITÓRIA!" com zoom/punch e revela a Esfera do Dragão com brilho giratório e flutuação;
+    /// 5. Exibe os botões de ação ("Jogar Novamente" / "Próxima Fase", "Batalha Final" ou "Menu").
     /// </summary>
     public class MatchEndManager : MonoBehaviour
     {
@@ -30,7 +32,21 @@ namespace DragonBall.Core
         [SerializeField] private GokuController gokuController;
         [SerializeField] private PlayerInputHandler gokuInputHandler;
         [SerializeField] private GokuCombatController gokuCombatController;
+        [SerializeField] private SpriteRenderer gokuSpriteRenderer;
+        [SerializeField] private Animator gokuAnimator;
         [SerializeField] private GinyuAI enemyAI;
+
+        [Header("Teleporte do Goku na Vitória")]
+        [SerializeField] private bool playVictoryTeleport = true;
+        [SerializeField, Min(0f)] private float delayBeforeVictoryTeleport = 0.35f;
+        [SerializeField] private string teleportTriggerName = "TeleportIntro";
+        [SerializeField] private string teleportStateName = "Goku_Teleport";
+        [SerializeField, Min(0.1f)] private float teleportFallbackDuration = 0.68f;
+        [SerializeField] private bool hideGokuAfterVictoryTeleport = true;
+
+        [Header("Cutscene Final (Derrotar Freeza)")]
+        [Tooltip("Controlador da cutscene final exibida automaticamente ao vencer a Fase Final.")]
+        [SerializeField] private FinalVictoryCutsceneController finalVictoryCutscene;
 
         [Header("UI - Container Raiz e Fundo Escurecido")]
         [Tooltip("GameObject raiz do painel de fim de partida (começa desativado na cena).")]
@@ -60,20 +76,21 @@ namespace DragonBall.Core
         [SerializeField] private Button playAgainButton;
         [SerializeField] private Button secondaryActionButton;
         [SerializeField] private Text secondaryActionLabel;
-        [Tooltip("Nome da próxima cena em Build Settings ao clicar no botão secundário após Vitória (opcional).")]
+        [Tooltip("Nome da próxima cena em Build Settings ao clicar no botão secundário após Vitória (deixe vazio para seguir a ordem automática do Build Settings).")]
         [SerializeField] private string nextSceneName = string.Empty;
-        [Tooltip("Nome da cena de Menu em Build Settings (opcional).")]
+        [Tooltip("Nome da cena de Menu em Build Settings.")]
         [SerializeField] private string menuSceneName = "MainMenu";
 
-        [Header("Áudio (Opcional)")]
+        [Header("Áudio")]
         [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip teleportSfx;
         [SerializeField] private AudioClip victorySfx;
         [SerializeField] private AudioClip dragonBallSfx;
         [SerializeField] private AudioClip defeatSfx;
 
         [Header("Tempos e Animações")]
-        [Tooltip("Pausa breve após o golpe final para o jogador ver a queda antes do banner surgir.")]
-        [SerializeField, Min(0f)] private float delayBeforeScreen = 0.50f;
+        [Tooltip("Pausa breve após o golpe final (ou após o teleporte) antes do banner surgir.")]
+        [SerializeField, Min(0f)] private float delayBeforeScreen = 0.25f;
         [SerializeField, Range(0f, 1f)] private float victoryBackdropAlpha = 0.58f;
         [SerializeField, Range(0f, 1f)] private float defeatBackdropAlpha = 0.74f;
         [SerializeField, Min(0.1f)] private float backdropFadeDuration = 0.45f;
@@ -122,6 +139,7 @@ namespace DragonBall.Core
         private void Awake()
         {
             ResolveReferences();
+            ResolveDefaultAudioClips();
             CacheBaseTransforms();
             ResetAndHideAllUI();
         }
@@ -134,8 +152,8 @@ namespace DragonBall.Core
 
         private void Start()
         {
-            // Garante resolução mesmo que algum lutador só finalize a inicialização no Awake
             ResolveReferences();
+            ResolveDefaultAudioClips();
             UnsubscribeEvents();
             SubscribeEvents();
         }
@@ -146,9 +164,6 @@ namespace DragonBall.Core
             UnbindButtons();
         }
 
-        /// <summary>
-        /// Dispara a sequência oficial de VITÓRIA (pode ser chamado pelo sistema de vida, chefe ou fases).
-        /// </summary>
         public void TriggerVictory()
         {
             if (HasMatchEnded)
@@ -163,12 +178,25 @@ namespace DragonBall.Core
             OnVictory?.Invoke();
             onVictoryUnityEvent?.Invoke();
 
+            if (ShouldPlayFinalVictoryCutscene())
+            {
+                if (finalVictoryCutscene == null)
+                {
+                    finalVictoryCutscene = FindFirstObjectByType<FinalVictoryCutsceneController>();
+                }
+                if (finalVictoryCutscene == null)
+                {
+                    finalVictoryCutscene = gameObject.AddComponent<FinalVictoryCutsceneController>();
+                }
+
+                ResetAndHideAllUI();
+                finalVictoryCutscene.PlayCutscene();
+                return;
+            }
+
             StartSequence(PlayVictoryRoutine());
         }
 
-        /// <summary>
-        /// Dispara a sequência oficial de DERROTA (pode ser chamado quando a vida do jogador chegar a 0).
-        /// </summary>
         public void TriggerDefeat()
         {
             if (HasMatchEnded)
@@ -186,9 +214,6 @@ namespace DragonBall.Core
             StartSequence(PlayDefeatRoutine());
         }
 
-        /// <summary>
-        /// Recarrega a cena atual para jogar a luta novamente.
-        /// </summary>
         public void RestartMatch()
         {
             Time.timeScale = 1f;
@@ -196,32 +221,38 @@ namespace DragonBall.Core
             SceneManager.LoadScene(current.buildIndex);
         }
 
-        /// <summary>
-        /// Carrega a próxima fase (em caso de vitória, se configurada) ou volta para o Menu.
-        /// </summary>
         public void GoToMenuOrNextScene()
         {
             Time.timeScale = 1f;
 
-            string targetScene = PlayerWon && !string.IsNullOrEmpty(nextSceneName)
-                ? nextSceneName
-                : menuSceneName;
-
-            if (!string.IsNullOrEmpty(targetScene) && Application.CanStreamedLevelBeLoaded(targetScene))
+            if (PlayerWon)
             {
-                SceneManager.LoadScene(targetScene);
+                if (!string.IsNullOrEmpty(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
+                {
+                    SceneManager.LoadScene(nextSceneName);
+                    return;
+                }
+
+                int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+                if (nextIndex > 0 && nextIndex < SceneManager.sceneCountInBuildSettings)
+                {
+                    SceneManager.LoadScene(nextIndex);
+                    return;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(menuSceneName) && Application.CanStreamedLevelBeLoaded(menuSceneName))
+            {
+                SceneManager.LoadScene(menuSceneName);
                 return;
             }
 
-            // Fallback seguro caso ainda só exista 1 cena nas Build Settings
-            int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
-            if (PlayerWon && nextIndex < SceneManager.sceneCountInBuildSettings)
+            if (SceneManager.sceneCountInBuildSettings > 0)
             {
-                SceneManager.LoadScene(nextIndex);
+                SceneManager.LoadScene(0);
                 return;
             }
 
-            Debug.Log("[MatchEndManager] Nenhuma cena de Menu/Próxima Fase configurada em Build Settings. Recarregando cena atual.");
             RestartMatch();
         }
 
@@ -243,6 +274,17 @@ namespace DragonBall.Core
 
         private IEnumerator PlayVictoryRoutine()
         {
+            // 1. Executa a animação de teleporte do Goku sincronizada com 'SOM DE TELEPORTE' ao derrotar o inimigo
+            if (playVictoryTeleport)
+            {
+                if (delayBeforeVictoryTeleport > 0f)
+                {
+                    yield return new WaitForSecondsRealtime(delayBeforeVictoryTeleport);
+                }
+
+                yield return StartCoroutine(PlayGokuVictoryTeleportRoutine());
+            }
+
             if (delayBeforeScreen > 0f)
             {
                 yield return new WaitForSecondsRealtime(delayBeforeScreen);
@@ -251,16 +293,15 @@ namespace DragonBall.Core
             PrepareRootForShow();
             ConfigureSecondaryButtonLabel(isVictory: true);
 
-            // 1. Escurece levemente o fundo para destacar o título dourado e a Esfera do Dragão
+            // 2. Escurece levemente o fundo para destacar o título dourado e a Esfera do Dragão
             yield return StartCoroutine(FadeCanvasGroupRoutine(darkBackdropGroup, 0f, victoryBackdropAlpha, backdropFadeDuration));
 
-            // 2. Título "VITÓRIA!" entra com efeito de zoom/punch de impacto
+            // 3. Título "VITÓRIA!" entra com efeito de zoom/punch de impacto
             if (victoryBanner != null)
             {
                 victoryBanner.gameObject.SetActive(true);
                 PlayClipIfAssigned(victorySfx);
 
-                // Slam: grande -> squash
                 float elapsed = 0f;
                 while (elapsed < victorySlamDuration)
                 {
@@ -276,7 +317,6 @@ namespace DragonBall.Core
                     yield return null;
                 }
 
-                // Rebote: squash -> escala normal
                 elapsed = 0f;
                 while (elapsed < victorySettleDuration)
                 {
@@ -299,7 +339,7 @@ namespace DragonBall.Core
                 }
             }
 
-            // 3. Recompensa: Esfera do Dragão surge crescendo com overshoot + brilho girando + flutuação
+            // 4. Recompensa: Esfera do Dragão surge crescendo com overshoot + brilho girando + flutuação
             if (delayBeforeDragonBall > 0f)
             {
                 yield return new WaitForSecondsRealtime(delayBeforeDragonBall);
@@ -316,7 +356,6 @@ namespace DragonBall.Core
 
                 PlayClipIfAssigned(dragonBallSfx);
 
-                // Cresce de 0 -> 1.18 -> 1.0 com curva elástica suave (Ease-Out Back)
                 float elapsed = 0f;
                 while (elapsed < dragonBallPopDuration)
                 {
@@ -338,11 +377,10 @@ namespace DragonBall.Core
                     dragonBallCanvasGroup.alpha = 1f;
                 }
 
-                // Mantém a Esfera flutuando e o brilho girando enquanto a tela estiver aberta
                 dragonBallLoopRoutine = StartCoroutine(AnimateDragonBallLoopRoutine());
             }
 
-            // 4. Exibe os botões de ação após a animação principal concluir
+            // 5. Exibe os botões de ação após a animação principal concluir
             if (delayBeforeButtons > 0f)
             {
                 yield return new WaitForSecondsRealtime(delayBeforeButtons);
@@ -352,6 +390,101 @@ namespace DragonBall.Core
 
             endSequenceRoutine = null;
             OnMatchEndSequenceFinished?.Invoke();
+        }
+
+        private IEnumerator PlayGokuVictoryTeleportRoutine()
+        {
+            ResolveReferences();
+            ResolveDefaultAudioClips();
+
+            AudioClip clipToPlay = teleportSfx != null
+                ? teleportSfx
+                : (matchIntroManager != null ? matchIntroManager.TeleportSfx : null);
+
+            string stateName = matchIntroManager != null && !string.IsNullOrEmpty(matchIntroManager.TeleportStateName)
+                ? matchIntroManager.TeleportStateName
+                : teleportStateName;
+
+            string triggerName = matchIntroManager != null && !string.IsNullOrEmpty(matchIntroManager.TeleportTriggerName)
+                ? matchIntroManager.TeleportTriggerName
+                : teleportTriggerName;
+
+            float fallbackDuration = matchIntroManager != null
+                ? matchIntroManager.TeleportFallbackDuration
+                : teleportFallbackDuration;
+
+            if (gokuAnimator == null || gokuAnimator.runtimeAnimatorController == null)
+            {
+                PlayClipIfAssigned(clipToPlay);
+                yield return new WaitForSecondsRealtime(fallbackDuration);
+                if (hideGokuAfterVictoryTeleport && gokuSpriteRenderer != null)
+                {
+                    gokuSpriteRenderer.enabled = false;
+                }
+                yield break;
+            }
+
+            int stateHash = Animator.StringToHash(stateName);
+            bool hasState = gokuAnimator.HasState(0, stateHash);
+            bool hasTrigger = HasAnimatorParameter(gokuAnimator, triggerName, AnimatorControllerParameterType.Trigger);
+
+            if (hasState)
+            {
+                gokuAnimator.Play(stateHash, 0, 0f);
+                gokuAnimator.Update(0f);
+            }
+            else if (hasTrigger)
+            {
+                gokuAnimator.ResetTrigger(triggerName);
+                gokuAnimator.SetTrigger(triggerName);
+                gokuAnimator.Update(0f);
+            }
+            else
+            {
+                PlayClipIfAssigned(clipToPlay);
+                yield return new WaitForSecondsRealtime(fallbackDuration);
+                if (hideGokuAfterVictoryTeleport && gokuSpriteRenderer != null)
+                {
+                    gokuSpriteRenderer.enabled = false;
+                }
+                yield break;
+            }
+
+            PlayClipIfAssigned(clipToPlay);
+
+            float waitEnterTimer = 0f;
+            while (waitEnterTimer < 0.25f)
+            {
+                AnimatorStateInfo info = gokuAnimator.GetCurrentAnimatorStateInfo(0);
+                if (info.shortNameHash == stateHash || info.IsName(stateName))
+                {
+                    break;
+                }
+
+                waitEnterTimer += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            float elapsed = 0f;
+            float maxWait = Mathf.Max(fallbackDuration + 0.5f, 1.5f);
+            while (elapsed < maxWait)
+            {
+                AnimatorStateInfo info = gokuAnimator.GetCurrentAnimatorStateInfo(0);
+                bool isInTeleport = info.shortNameHash == stateHash || info.IsName(stateName);
+
+                if (!isInTeleport || info.normalizedTime >= 0.98f)
+                {
+                    break;
+                }
+
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            if (hideGokuAfterVictoryTeleport && gokuSpriteRenderer != null)
+            {
+                gokuSpriteRenderer.enabled = false;
+            }
         }
 
         private IEnumerator PlayDefeatRoutine()
@@ -364,10 +497,8 @@ namespace DragonBall.Core
             PrepareRootForShow();
             ConfigureSecondaryButtonLabel(isVictory: false);
 
-            // 1. Escurece a tela com tom mais pesado/dramático
             yield return StartCoroutine(FadeCanvasGroupRoutine(darkBackdropGroup, 0f, defeatBackdropAlpha, backdropFadeDuration + 0.15f));
 
-            // 2. Título "DERROTADO!" desce de cima com fade-in lento e leve impacto no final
             if (defeatBanner != null)
             {
                 defeatBanner.gameObject.SetActive(true);
@@ -382,7 +513,7 @@ namespace DragonBall.Core
                 {
                     elapsed += Time.unscaledDeltaTime;
                     float t = Mathf.Clamp01(elapsed / defeatEnterDuration);
-                    float posEase = 1f - Mathf.Pow(1f - t, 3f); // Ease-Out cúbico
+                    float posEase = 1f - Mathf.Pow(1f - t, 3f);
 
                     defeatBanner.anchoredPosition = Vector2.Lerp(startPos, defeatBaseAnchoredPos, posEase);
                     defeatBanner.localScale = defeatBaseScale * Mathf.Lerp(1.06f, 1f, posEase);
@@ -395,7 +526,6 @@ namespace DragonBall.Core
                     yield return null;
                 }
 
-                // Micro impacto vertical ao pousar
                 float thudDuration = 0.10f;
                 elapsed = 0f;
                 while (elapsed < thudDuration)
@@ -415,7 +545,6 @@ namespace DragonBall.Core
                 }
             }
 
-            // 3. Exibe os botões de ação
             if (delayBeforeButtons > 0f)
             {
                 yield return new WaitForSecondsRealtime(delayBeforeButtons);
@@ -630,12 +759,66 @@ namespace DragonBall.Core
                 return;
             }
 
-            bool hasNext = isVictory && (
-                !string.IsNullOrEmpty(nextSceneName) ||
-                SceneManager.GetActiveScene().buildIndex + 1 < SceneManager.sceneCountInBuildSettings
-            );
+            secondaryActionLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
 
-            secondaryActionLabel.text = hasNext ? "PRÓXIMA FASE" : "MENU";
+            if (!isVictory)
+            {
+                secondaryActionLabel.text = "MENU";
+                return;
+            }
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            int currentBuildIndex = activeScene.buildIndex;
+            bool hasCustomNext = !string.IsNullOrEmpty(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName);
+            bool hasBuildIndexNext = currentBuildIndex >= 0 && currentBuildIndex + 1 < SceneManager.sceneCountInBuildSettings;
+
+            if (!hasCustomNext && !hasBuildIndexNext)
+            {
+                secondaryActionLabel.text = "MENU";
+                return;
+            }
+
+            secondaryActionLabel.text = IsNextSceneFinalBattle(activeScene)
+                ? "BATALHA FINAL"
+                : "PRÓXIMA FASE";
+        }
+
+        private bool IsNextSceneFinalBattle(Scene currentScene)
+        {
+            string currentName = currentScene.name != null ? currentScene.name.Trim() : string.Empty;
+            if (currentName.Equals("Fase5", StringComparison.OrdinalIgnoreCase) ||
+                currentName.Equals("Fase 5", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            string targetNextName = nextSceneName;
+            if (string.IsNullOrEmpty(targetNextName) &&
+                currentScene.buildIndex >= 0 &&
+                currentScene.buildIndex + 1 < SceneManager.sceneCountInBuildSettings)
+            {
+                string scenePath = SceneUtility.GetScenePathByBuildIndex(currentScene.buildIndex + 1);
+                if (!string.IsNullOrEmpty(scenePath))
+                {
+                    targetNextName = Path.GetFileNameWithoutExtension(scenePath);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(targetNextName))
+            {
+                string trimmed = targetNextName.Trim();
+                if (trimmed.Equals("Fase FInal", StringComparison.OrdinalIgnoreCase) ||
+                    trimmed.Equals("FaseFinal", StringComparison.OrdinalIgnoreCase) ||
+                    trimmed.Equals("Fase Final", StringComparison.OrdinalIgnoreCase) ||
+                    trimmed.IndexOf("Final", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    trimmed.IndexOf("Freeza", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    trimmed.IndexOf("Frieza", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+
+            return currentScene.buildIndex == 5;
         }
 
         private void CacheBaseTransforms()
@@ -676,6 +859,8 @@ namespace DragonBall.Core
                 if (gokuController == null) gokuController = playerObj.GetComponent<GokuController>();
                 if (gokuInputHandler == null) gokuInputHandler = playerObj.GetComponent<PlayerInputHandler>();
                 if (gokuCombatController == null) gokuCombatController = playerObj.GetComponent<GokuCombatController>();
+                if (gokuSpriteRenderer == null) gokuSpriteRenderer = playerObj.GetComponentInChildren<SpriteRenderer>();
+                if (gokuAnimator == null) gokuAnimator = playerObj.GetComponentInChildren<Animator>();
             }
 
             GameObject enemyObj = GameObject.FindGameObjectWithTag("Enemy");
@@ -698,7 +883,80 @@ namespace DragonBall.Core
             {
                 matchIntroManager = FindFirstObjectByType<MatchIntroManager>();
             }
+
+            if (finalVictoryCutscene == null)
+            {
+                finalVictoryCutscene = FindFirstObjectByType<FinalVictoryCutsceneController>();
+            }
         }
+
+        private bool ShouldPlayFinalVictoryCutscene()
+        {
+            if (finalVictoryCutscene != null)
+            {
+                return true;
+            }
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            string sceneName = activeScene.name != null ? activeScene.name.Trim() : string.Empty;
+            if (!string.IsNullOrEmpty(sceneName))
+            {
+                if (sceneName.Equals("Fase Final", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.Equals("Fase FInal", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.Equals("FaseFinal", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.IndexOf("Final", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    sceneName.IndexOf("Freeza", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    sceneName.IndexOf("Frieza", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+
+            return activeScene.buildIndex > 0 && activeScene.buildIndex == SceneManager.sceneCountInBuildSettings - 1 && SceneManager.sceneCountInBuildSettings >= 7;
+        }
+
+        private void ResolveDefaultAudioClips()
+        {
+            if (teleportSfx == null)
+            {
+                teleportSfx = Resources.Load<AudioClip>("SOM DE TELEPORTE");
+#if UNITY_EDITOR
+                if (teleportSfx == null)
+                {
+                    teleportSfx = FindProjectAudioClip("SOM DE TELEPORTE");
+                }
+#endif
+            }
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            ResolveDefaultAudioClips();
+        }
+
+        private static AudioClip FindProjectAudioClip(string exactName)
+        {
+            string[] guids = UnityEditor.AssetDatabase.FindAssets($"{exactName} t:AudioClip");
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                AudioClip clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (clip != null && string.Equals(clip.name, exactName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return clip;
+                }
+            }
+
+            if (guids.Length > 0)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            }
+
+            return null;
+        }
+#endif
 
         private void SubscribeEvents()
         {
@@ -772,7 +1030,29 @@ namespace DragonBall.Core
                 audioSource.playOnAwake = false;
             }
 
+            float effectiveSfx = SoundManager.HasInstance
+                ? SoundManager.Instance.EffectiveSfxVolume
+                : GameSettings.MasterVolume * GameSettings.SfxVolume;
+            audioSource.volume = Mathf.Clamp01(effectiveSfx);
             audioSource.PlayOneShot(clip);
+        }
+
+        private static bool HasAnimatorParameter(Animator anim, string paramName, AnimatorControllerParameterType type)
+        {
+            if (anim == null || string.IsNullOrEmpty(paramName))
+            {
+                return false;
+            }
+
+            foreach (AnimatorControllerParameter param in anim.parameters)
+            {
+                if (param.name == paramName && param.type == type)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

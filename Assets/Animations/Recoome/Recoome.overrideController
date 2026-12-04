@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Recoome
+  m_Controller: {fileID: 9100000, guid: df2df6e47953a4f018de0d5787a268fb, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: ca8a366eac87a458583878e84779537f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7c44e887597df05a7f51e6736c9389df, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fa67540808c7147fbb8f1aed0c9e7346, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ecc3c2e48bad54386a9a638092bb5c4e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6cd001a6dcefa4f14a361a014c9d8be6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9195c2572b6a3448c088082da508437d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 950997f402b514ad2870861db7fd0c5e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 386f4b1a50776ee86430e68301096d28, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e7acc5802926e4576ad360972d391a06, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e9a6ce22feb0c6958cfd28b8f7f40928, type: 2}

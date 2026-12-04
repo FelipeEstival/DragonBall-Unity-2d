@@ -20,25 +20,46 @@ namespace DragonBall.UI
     [DisallowMultipleComponent]
     public class StageSelectUI : MonoBehaviour
     {
+        [Serializable]
+        public class FaseMenuConfig
+        {
+            public string nome;
+            public string subtitulo;
+            public string sceneName;
+            public bool ativa = true;
+        }
+
+        [Header("Fases do Menu (Build Settings)")]
+        [Tooltip("Quando marcado, carrega automaticamente a ordem oficial do StageCatalog (Guldo até Freeza).")]
+        [SerializeField] private bool usarCatalogoPadrao = true;
+        [SerializeField] private List<FaseMenuConfig> fasesConfiguradas = new List<FaseMenuConfig>
+        {
+            new FaseMenuConfig { nome = "FASE 1", subtitulo = "GULDO", sceneName = "Fase1", ativa = true },
+            new FaseMenuConfig { nome = "FASE 2", subtitulo = "RECOOME", sceneName = "Fase2", ativa = true },
+            new FaseMenuConfig { nome = "FASE 3", subtitulo = "JEICE", sceneName = "Fase3", ativa = true },
+            new FaseMenuConfig { nome = "FASE 4", subtitulo = "BURTER", sceneName = "Fase4", ativa = true },
+            new FaseMenuConfig { nome = "FASE 5", subtitulo = "CAPITÃO GINYU", sceneName = "Fase5", ativa = true },
+            new FaseMenuConfig { nome = "FASE FINAL", subtitulo = "FREEZA", sceneName = "Fase Final", ativa = true }
+        };
+
         // Paleta oficial (INTERFACE DO PROJETO.html) com alto contraste de leitura
-        private static readonly Color32 BackdropScrimColor = new Color32(4, 14, 28, 128);       // escurecimento leve p/ leitura preservando Namekusei
-        private static readonly Color32 ModalBgColor = new Color32(5, 16, 46, 246);             // rgba(5, 16, 46, 0.96)
+        private static readonly Color32 BackdropScrimColor = new Color32(4, 14, 28, 128);
+        private static readonly Color32 ModalBgColor = new Color32(5, 16, 46, 246);
         private static readonly Color32 FooterBgColor = new Color32(4, 12, 36, 190);
-        private static readonly Color32 AccentGoldColor = new Color32(255, 214, 0, 255);        // #ffd600
-        private static readonly Color32 DefaultTextColor = new Color32(204, 218, 238, 255);     // discreto quando não focado
-        private static readonly Color32 InactiveTextColor = new Color32(138, 154, 181, 255);    // #8a9ab5
-        private static readonly Color32 FooterTextColor = new Color32(232, 240, 250, 220);      // #e8f0fa @ ~0.86
-        private static readonly Color32 PixelOutlineColor = new Color32(10, 22, 70, 255);       // #0a1646
-        private static readonly Color32 SelectedRowBgColor = new Color32(14, 42, 102, 224);     // destaque focado compacto
-        private static readonly Color32 UnselectedRowBgColor = new Color32(6, 18, 50, 90);      // card discreto
-        private static readonly Color32 LockedRowBgColor = new Color32(5, 14, 38, 80);          // card bloqueado
+        private static readonly Color32 AccentGoldColor = new Color32(255, 214, 0, 255);
+        private static readonly Color32 DefaultTextColor = new Color32(204, 218, 238, 255);
+        private static readonly Color32 InactiveTextColor = new Color32(138, 154, 181, 255);
+        private static readonly Color32 FooterTextColor = new Color32(232, 240, 250, 220);
+        private static readonly Color32 PixelOutlineColor = new Color32(10, 22, 70, 255);
+        private static readonly Color32 SelectedRowBgColor = new Color32(14, 42, 102, 224);
+        private static readonly Color32 UnselectedRowBgColor = new Color32(6, 18, 50, 90);
+        private static readonly Color32 LockedRowBgColor = new Color32(5, 14, 38, 80);
         private static readonly Color32 SelectedRowBorderColor = new Color32(255, 214, 0, 140);
         private static readonly Color32 DividerColor = new Color32(255, 214, 0, 115);
 
         private const float ReferenceWidth = 640f;
         private const float ReferenceHeight = 360f;
 
-        // Dimensões exatas das 3 zonas independentes do modal
         private const float ModalWidth = 404f;
         private const float MaxModalHeight = 296f;
         private const float HeaderZoneHeight = 36f;
@@ -50,9 +71,9 @@ namespace DragonBall.UI
         private const float CursorIconSize = 20f;
         private const float CursorBaseX = 8f;
         private const float CursorStepOffsetX = 2f;
-        private const float CursorStepHalfPeriod = 0.25f; // .5s steps(1) infinite
+        private const float CursorStepHalfPeriod = 0.25f;
         private const float InactiveRowOpacity = 0.45f;
-        private const float StepFadeDuration = 0.6f;      // opacity .6s steps(6)
+        private const float StepFadeDuration = 0.6f;
         private const int StepFadeSteps = 6;
 
         private struct SelectableEntry
@@ -117,9 +138,6 @@ namespace DragonBall.UI
         public bool IsTransitioning => isTransitioning;
         public IReadOnlyList<StageDefinition> Stages => stages;
 
-        /// <summary>
-        /// Configura a lista expansível de fases, tipografia, áudio e callback de retorno ao menu principal.
-        /// </summary>
         public void Initialize(
             List<StageDefinition> stageDefinitions,
             Font font,
@@ -129,13 +147,14 @@ namespace DragonBall.UI
             Action onClose)
         {
             stages.Clear();
-            if (stageDefinitions != null && stageDefinitions.Count > 0)
+            if (usarCatalogoPadrao || stageDefinitions == null || stageDefinitions.Count == 0)
             {
-                stages.AddRange(stageDefinitions);
+                Action onStart1 = (stageDefinitions != null && stageDefinitions.Count > 0) ? stageDefinitions[0]?.onStart : null;
+                stages.AddRange(StageCatalog.CreateDefaultStages(null, onStart1));
             }
             else
             {
-                stages.AddRange(StageCatalog.CreateDefaultStages());
+                stages.AddRange(stageDefinitions);
             }
 
             pixelFont = ResolveFont(font);
@@ -156,13 +175,14 @@ namespace DragonBall.UI
             HideImmediate();
         }
 
-        /// <summary>
-        /// Permite atualizar a lista de fases em tempo de execução (ex: desbloquear Fase 2/3) sem refatorar a UI.
-        /// </summary>
         public void SetStages(List<StageDefinition> stageDefinitions)
         {
             stages.Clear();
-            if (stageDefinitions != null)
+            if (usarCatalogoPadrao || stageDefinitions == null || stageDefinitions.Count == 0)
+            {
+                stages.AddRange(StageCatalog.CreateDefaultStages());
+            }
+            else
             {
                 stages.AddRange(stageDefinitions);
             }
@@ -292,26 +312,58 @@ namespace DragonBall.UI
         {
             entries.Clear();
 
-            for (int i = 0; i < stages.Count; i++)
+            if (!usarCatalogoPadrao && fasesConfiguradas != null && fasesConfiguradas.Count > 0)
             {
-                StageDefinition stage = stages[i];
-                if (stage == null)
+                for (int i = 0; i < fasesConfiguradas.Count; i++)
                 {
-                    continue;
+                    FaseMenuConfig fase = fasesConfiguradas[i];
+                    if (fase == null)
+                    {
+                        continue;
+                    }
+
+                    string subtitle = !string.IsNullOrEmpty(fase.subtitulo)
+                        ? fase.subtitulo
+                        : (fase.ativa ? string.Empty : "EM BREVE");
+
+                    FaseMenuConfig capturedFase = fase;
+                    int fallbackBuildIndex = i + 1;
+                    entries.Add(new SelectableEntry
+                    {
+                        Label = string.IsNullOrEmpty(fase.nome) ? $"FASE {i + 1}" : fase.nome,
+                        RightSubtitle = subtitle,
+                        IsActive = fase.ativa,
+                        OnConfirm = () => StartConfiguredStage(capturedFase, fallbackBuildIndex)
+                    });
                 }
+            }
+            else
+            {
+                List<StageDefinition> sourceStages = stages.Count > 0
+                    ? stages
+                    : StageCatalog.CreateDefaultStages();
 
-                string subtitle = !string.IsNullOrEmpty(stage.subtitulo)
-                    ? stage.subtitulo
-                    : (stage.ativa ? string.Empty : "EM BREVE");
-
-                StageDefinition capturedStage = stage;
-                entries.Add(new SelectableEntry
+                for (int i = 0; i < sourceStages.Count; i++)
                 {
-                    Label = string.IsNullOrEmpty(stage.nome) ? $"FASE {i + 1}" : stage.nome,
-                    RightSubtitle = subtitle,
-                    IsActive = stage.ativa,
-                    OnConfirm = () => StartStage(capturedStage)
-                });
+                    StageDefinition stage = sourceStages[i];
+                    if (stage == null)
+                    {
+                        continue;
+                    }
+
+                    string subtitle = !string.IsNullOrEmpty(stage.subtitulo)
+                        ? stage.subtitulo
+                        : (stage.ativa ? string.Empty : "EM BREVE");
+
+                    StageDefinition capturedStage = stage;
+                    entries.Add(new SelectableEntry
+                    {
+                        Label = string.IsNullOrEmpty(stage.nome) ? $"FASE {i + 1}" : stage.nome,
+                        RightSubtitle = subtitle,
+                        IsActive = stage.ativa,
+                        OnConfirm = () => StartStage(capturedStage)
+                    });
+                }
             }
 
             entries.Add(new SelectableEntry
@@ -347,7 +399,6 @@ namespace DragonBall.UI
                 rowViews.Add(CreateRowView(listContentRt, i, uiLayer));
             }
 
-            // Calcula altura exata das 3 zonas (Cabeçalho + Lista + Rodapé) com teto seguro e scroll automático se exceder
             float contentHeight = entries.Count * RowHeight + Mathf.Max(0, entries.Count - 1) * RowSpacing;
             float idealModalHeight = HeaderZoneHeight + ListVerticalMargin + contentHeight + ListVerticalMargin + FooterZoneHeight;
             float clampedModalHeight = Mathf.Clamp(idealModalHeight, 140f, MaxModalHeight);
@@ -443,7 +494,6 @@ namespace DragonBall.UI
                             row.IconImage.sprite = activeDragonBallSprites[i % activeDragonBallSprites.Length];
                         }
 
-                        // Esfera em destaque total quando selecionada; discreta quando não selecionada
                         row.IconImage.color = isSelected
                             ? Color.white
                             : new Color(0.75f, 0.78f, 0.85f, 0.28f);
@@ -674,6 +724,68 @@ namespace DragonBall.UI
 
         #region Transição de Início de Fase (Fade Preto em 6 Degraus)
 
+        private void StartConfiguredStage(FaseMenuConfig fase, int fallbackBuildIndex)
+        {
+            if (fase == null || !fase.ativa || isTransitioning)
+            {
+                return;
+            }
+
+            PlayConfirmSfx();
+            if (startStageRoutine != null)
+            {
+                StopCoroutine(startStageRoutine);
+            }
+            startStageRoutine = StartCoroutine(FadeAndLaunchConfiguredStageRoutine(fase.sceneName, fallbackBuildIndex));
+        }
+
+        private IEnumerator FadeAndLaunchConfiguredStageRoutine(string sceneName, int fallbackBuildIndex)
+        {
+            isTransitioning = true;
+            ResetCursorIfNeeded();
+
+            if (fadeOverlayImage != null)
+            {
+                fadeOverlayImage.gameObject.SetActive(true);
+                fadeOverlayImage.raycastTarget = true;
+
+                float elapsed = 0f;
+                while (elapsed < StepFadeDuration)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float rawT = Mathf.Clamp01(elapsed / StepFadeDuration);
+                    float steppedAlpha = Mathf.Floor(rawT * StepFadeSteps) / StepFadeSteps;
+                    fadeOverlayImage.color = new Color(0f, 0f, 0f, steppedAlpha);
+                    yield return null;
+                }
+
+                fadeOverlayImage.color = Color.black;
+            }
+
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+
+            if (!string.IsNullOrEmpty(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                SceneManager.LoadScene(sceneName);
+            }
+            else if (fallbackBuildIndex > 0 && fallbackBuildIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(fallbackBuildIndex);
+            }
+            else
+            {
+                isTransitioning = false;
+                if (fadeOverlayImage != null)
+                {
+                    fadeOverlayImage.color = new Color(0f, 0f, 0f, 0f);
+                    fadeOverlayImage.gameObject.SetActive(false);
+                }
+            }
+
+            startStageRoutine = null;
+        }
+
         private void StartStage(StageDefinition stage)
         {
             if (stage == null || !stage.ativa || isTransitioning)
@@ -803,7 +915,6 @@ namespace DragonBall.UI
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
 
-            // Escurecimento leve para melhorar a leitura do modal mantendo o cenário vivo de Namekusei atrás
             backdropScrimRoot = new GameObject("StageSelectBackdropScrim", typeof(RectTransform), typeof(Image));
             backdropScrimRoot.transform.SetParent(canvasObj.transform, false);
             if (uiLayer != -1) backdropScrimRoot.layer = uiLayer;
@@ -816,7 +927,6 @@ namespace DragonBall.UI
             scrimImg.color = BackdropScrimColor;
             scrimImg.raycastTarget = true;
 
-            // Palco central 640x360
             GameObject stageObj = new GameObject("StageSelectStage_640x360", typeof(RectTransform));
             stageObj.transform.SetParent(canvasObj.transform, false);
             if (uiLayer != -1) stageObj.layer = uiLayer;
@@ -827,7 +937,6 @@ namespace DragonBall.UI
             stageRt.anchoredPosition = Vector2.zero;
             stageRt.sizeDelta = new Vector2(ReferenceWidth, ReferenceHeight);
 
-            // Caixa modal centralizada dividida em 3 zonas independentes
             modalRoot = new GameObject("StageSelectModalPanel", typeof(RectTransform), typeof(Image));
             modalRoot.transform.SetParent(stageRt, false);
             if (uiLayer != -1) modalRoot.layer = uiLayer;
@@ -843,7 +952,6 @@ namespace DragonBall.UI
             modalBg.color = ModalBgColor;
             modalBg.raycastTarget = true;
 
-            // === ZONA 1: CABEÇALHO (Topo fixo — nunca colide com a lista) ===
             GameObject headerZone = new GameObject("HeaderZone", typeof(RectTransform));
             headerZone.transform.SetParent(modalRoot.transform, false);
             if (uiLayer != -1) headerZone.layer = uiLayer;
@@ -880,7 +988,6 @@ namespace DragonBall.UI
                 Vector2.zero, new Vector2(-28f, 1f), DividerColor, uiLayer
             );
 
-            // === ZONA 2: ÁREA DA LISTA (Centro isolado com RectMask2D + suporte a Scroll interno) ===
             GameObject listZone = new GameObject("ListZone", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect));
             listZone.transform.SetParent(modalRoot.transform, false);
             if (uiLayer != -1) listZone.layer = uiLayer;
@@ -904,7 +1011,7 @@ namespace DragonBall.UI
             vlg.spacing = RowSpacing;
             vlg.childAlignment = TextAnchor.UpperCenter;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = true; // Garante altura compacta exata (RowHeight = 28px) para cada card!
+            vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
 
@@ -916,7 +1023,6 @@ namespace DragonBall.UI
             listScrollRect.movementType = ScrollRect.MovementType.Clamped;
             listScrollRect.scrollSensitivity = 20f;
 
-            // === ZONA 3: RODAPÉ (Base fixa separada por divisória sutil) ===
             GameObject footerZone = new GameObject("FooterZone", typeof(RectTransform), typeof(Image));
             footerZone.transform.SetParent(modalRoot.transform, false);
             if (uiLayer != -1) footerZone.layer = uiLayer;
@@ -957,13 +1063,11 @@ namespace DragonBall.UI
             footerTxt.raycastTarget = false;
             ApplyPixelTextOutline(footerObj);
 
-            // Borda externa 2px solid #ffd600 por cima das zonas
             CreateEdgeImage(modalRoot.transform, "BorderTop", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 2f), AccentGoldColor, uiLayer);
             CreateEdgeImage(modalRoot.transform, "BorderBottom", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(0f, 2f), AccentGoldColor, uiLayer);
             CreateEdgeImage(modalRoot.transform, "BorderLeft", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(2f, 0f), AccentGoldColor, uiLayer);
             CreateEdgeImage(modalRoot.transform, "BorderRight", new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(2f, 0f), AccentGoldColor, uiLayer);
 
-            // Overlay preto de fade em 6 degraus (#fd) acima de tudo
             GameObject fadeObj = new GameObject("StageStepFadeOverlay", typeof(RectTransform), typeof(Image));
             fadeObj.transform.SetParent(canvasObj.transform, false);
             if (uiLayer != -1) fadeObj.layer = uiLayer;
@@ -1027,7 +1131,6 @@ namespace DragonBall.UI
             );
             bottomBorder.enabled = false;
 
-            // Ícone da Esfera do Dragão (quando ativa) ou cadeado (quando bloqueada)
             GameObject iconObj = new GameObject("StageCursorIcon", typeof(RectTransform), typeof(Image));
             iconObj.transform.SetParent(rowObj.transform, false);
             if (uiLayer != -1) iconObj.layer = uiLayer;
@@ -1042,7 +1145,6 @@ namespace DragonBall.UI
             iconImg.preserveAspect = true;
             iconImg.raycastTarget = false;
 
-            // Nome da fase à esquerda
             GameObject labelObj = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelObj.transform.SetParent(rowObj.transform, false);
             if (uiLayer != -1) labelObj.layer = uiLayer;
@@ -1062,7 +1164,6 @@ namespace DragonBall.UI
             labelText.raycastTarget = false;
             ApplyPixelTextOutline(labelObj);
 
-            // Nome do chefe / selo EM BREVE à direita
             GameObject subObj = new GameObject("Subtitle", typeof(RectTransform), typeof(Text));
             subObj.transform.SetParent(rowObj.transform, false);
             if (uiLayer != -1) subObj.layer = uiLayer;

@@ -473,9 +473,9 @@ namespace DragonBall.UI
             }
             else
             {
-                for (int i = 0; i < GameSettings.SharedMenuOptions.Length; i++)
+                for (int i = 0; i < GameSettings.PauseMenuOptions.Length; i++)
                 {
-                    GameOptionId optionId = GameSettings.SharedMenuOptions[i];
+                    GameOptionId optionId = GameSettings.PauseMenuOptions[i];
                     currentItems.Add(new MenuItemEntry
                     {
                         Label = GameSettings.GetOptionLabel(optionId),

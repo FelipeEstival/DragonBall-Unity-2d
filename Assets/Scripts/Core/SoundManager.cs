@@ -160,6 +160,7 @@ namespace DragonBall.Core
             DontDestroyOnLoad(gameObject);
 
             EnsureAudioSources();
+            ResolveDefaultAudioClips();
             LoadVolumeSettings();
             RebuildAudioMaps();
             ApplyVolumes();
@@ -172,7 +173,7 @@ namespace DragonBall.Core
         {
             if (playMusicOnStart)
             {
-                PlayMusicForScene(SceneManager.GetActiveScene().name, 0f);
+                PlayMusicForScene(SceneManager.GetActiveScene(), 0f);
             }
         }
 
@@ -189,12 +190,18 @@ namespace DragonBall.Core
         {
             if (playMusicOnStart)
             {
-                PlayMusicForScene(scene.name, defaultMusicFadeDuration);
+                PlayMusicForScene(scene, defaultMusicFadeDuration);
             }
         }
 
-        private void PlayMusicForScene(string sceneName, float fadeDuration)
+        private void PlayMusicForScene(Scene scene, float fadeDuration)
         {
+            if (musicMap.Count == 0)
+            {
+                RebuildAudioMaps();
+            }
+
+            string sceneName = scene.name ?? string.Empty;
             bool isMenuScene = !string.IsNullOrEmpty(sceneName) &&
                                sceneName.IndexOf("Menu", StringComparison.OrdinalIgnoreCase) >= 0;
 
@@ -202,10 +209,33 @@ namespace DragonBall.Core
             {
                 PlayNamekMusic(NamekMusicPhase.Opening, fadeDuration);
             }
+            else if (IsFinalBattleScene(scene) && musicMap.ContainsKey(NamekMusicPhase.FriezaBoss))
+            {
+                PlayNamekMusic(NamekMusicPhase.FriezaBoss, fadeDuration);
+            }
             else
             {
                 PlayNamekMusic(initialMusicPhase, fadeDuration);
             }
+        }
+
+        private static bool IsFinalBattleScene(Scene scene)
+        {
+            string sceneName = scene.name != null ? scene.name.Trim() : string.Empty;
+            if (!string.IsNullOrEmpty(sceneName))
+            {
+                if (sceneName.Equals("Fase FInal", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.Equals("FaseFinal", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.Equals("Fase Final", StringComparison.OrdinalIgnoreCase) ||
+                    sceneName.IndexOf("Final", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    sceneName.IndexOf("Freeza", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    sceneName.IndexOf("Frieza", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+
+            return scene.buildIndex == 6;
         }
 
         private void OnValidate()
@@ -213,6 +243,8 @@ namespace DragonBall.Core
             masterVolume = Mathf.Clamp01(masterVolume);
             musicVolume = Mathf.Clamp01(musicVolume);
             sfxVolume = Mathf.Clamp01(sfxVolume);
+
+            ResolveDefaultAudioClips();
 
             if (Application.isPlaying && instance == this)
             {
@@ -222,12 +254,62 @@ namespace DragonBall.Core
             }
         }
 
+        private void ResolveDefaultAudioClips()
+        {
+            if (friezaBossClip == null)
+            {
+                friezaBossClip = Resources.Load<AudioClip>("BATALHA FINAL");
+#if UNITY_EDITOR
+                if (friezaBossClip == null)
+                {
+                    friezaBossClip = FindProjectAudioClip("BATALHA FINAL");
+                }
+#endif
+            }
+
+            if (teleportClip == null)
+            {
+                teleportClip = Resources.Load<AudioClip>("SOM DE TELEPORTE");
+#if UNITY_EDITOR
+                if (teleportClip == null)
+                {
+                    teleportClip = FindProjectAudioClip("SOM DE TELEPORTE");
+                }
+#endif
+            }
+        }
+
+#if UNITY_EDITOR
+        private static AudioClip FindProjectAudioClip(string exactName)
+        {
+            string[] guids = UnityEditor.AssetDatabase.FindAssets($"{exactName} t:AudioClip");
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                AudioClip clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (clip != null && string.Equals(clip.name, exactName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return clip;
+                }
+            }
+
+            if (guids.Length > 0)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            }
+
+            return null;
+        }
+#endif
+
         #region Música de Namekusei
 
         public void PlayOpeningMusic(float fadeDuration = -1f) => PlayNamekMusic(NamekMusicPhase.Opening, fadeDuration);
         public void PlayStageIntroMusic(float fadeDuration = 0f) => PlayNamekMusic(NamekMusicPhase.StageIntro, fadeDuration);
         public void PlayPreFightMusic(float fadeDuration = -1f) => PlayNamekMusic(NamekMusicPhase.Exploration, fadeDuration);
         public void PlayBattleMusic(float fadeDuration = -1f) => PlayNamekMusic(NamekMusicPhase.Battle, fadeDuration);
+        public void PlayFriezaBossMusic(float fadeDuration = -1f) => PlayNamekMusic(NamekMusicPhase.FriezaBoss, fadeDuration);
 
         public void PlayNamekMusic(NamekMusicPhase phase, float fadeDuration = -1f)
         {
@@ -544,7 +626,6 @@ namespace DragonBall.Core
 
             if (PlayerPrefs.HasKey(MusicVolumePrefKey))
             {
-                // Converte automaticamente caso tenha sido salvo como inteiro (0..100) pela versão antiga
                 int legacyInt = PlayerPrefs.GetInt(MusicVolumePrefKey, -1);
                 if (legacyInt >= 0)
                 {

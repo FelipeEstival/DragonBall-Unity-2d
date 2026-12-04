@@ -23,6 +23,9 @@ TextureImporter:
   - first:
       213: 5392614801270079844
     second: MENU-LOGO-DB_6
+  - first:
+      213: 1011130062
+    second: MENU-LOGO-DB_Full
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -297,6 +300,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: MENU-LOGO-DB_Full
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 988
+        height: 749
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac8e4fa4f0553b0f696984a00a90b3e8
+      internalID: 1011130062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -311,6 +336,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      MENU-LOGO-DB_Full: 1011130062
       MENU-LOGO-DB_0: -3509735187734687724
       MENU-LOGO-DB_1: 3900507477187255369
       MENU-LOGO-DB_2: -2265626254143549183

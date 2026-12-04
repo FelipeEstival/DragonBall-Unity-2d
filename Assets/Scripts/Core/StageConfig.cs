@@ -5,8 +5,6 @@ namespace DragonBall.Core
 {
     /// <summary>
     /// Modelo de configuração de uma fase na tela de Seleção de Fases.
-    /// Para habilitar novas fases no futuro, basta ajustar 'ativa = true', 'subtitulo' e 'sceneName'
-    /// (ou atribuir 'onStart') sem alterar a interface.
     /// </summary>
     [Serializable]
     public class StageDefinition
@@ -40,14 +38,14 @@ namespace DragonBall.Core
     }
 
     /// <summary>
-    /// Catálogo central de fases da Saga Freeza.
+    /// Catálogo central de fases da Saga Freeza (ordem crescente de poder até o Freeza).
     /// </summary>
     public static class StageCatalog
     {
-        public const string DefaultStage1Scene = "SampleScene";
+        public const string DefaultStage1Scene = "Fase1";
 
         /// <summary>
-        /// Retorna a configuração padrão das fases (Fase 1 ativa; Fases 2 e 3 bloqueadas para expansão futura).
+        /// Retorna a sequência completa: Guldo -> Recoome -> Jeice -> Burter -> Capitão Ginyu -> Freeza.
         /// </summary>
         public static List<StageDefinition> CreateDefaultStages(string stage1SceneName = null, Action onStartStage1 = null)
         {
@@ -58,27 +56,51 @@ namespace DragonBall.Core
             return new List<StageDefinition>
             {
                 new StageDefinition(
-                    id: "fase-1-ginyu",
+                    id: "fase-1-guldo",
                     nome: "FASE 1",
-                    subtitulo: "CAPITÃO GINYU",
+                    subtitulo: "GULDO",
                     ativa: true,
                     sceneName: resolvedScene,
                     onStart: onStartStage1
                 ),
                 new StageDefinition(
-                    id: "fase-2",
+                    id: "fase-2-recoome",
                     nome: "FASE 2",
-                    subtitulo: "EM BREVE",
-                    ativa: false,
-                    sceneName: string.Empty,
+                    subtitulo: "RECOOME",
+                    ativa: true,
+                    sceneName: "Fase2",
                     onStart: null
                 ),
                 new StageDefinition(
-                    id: "fase-3",
+                    id: "fase-3-jeice",
                     nome: "FASE 3",
-                    subtitulo: "EM BREVE",
-                    ativa: false,
-                    sceneName: string.Empty,
+                    subtitulo: "JEICE",
+                    ativa: true,
+                    sceneName: "Fase3",
+                    onStart: null
+                ),
+                new StageDefinition(
+                    id: "fase-4-burter",
+                    nome: "FASE 4",
+                    subtitulo: "BURTER",
+                    ativa: true,
+                    sceneName: "Fase4",
+                    onStart: null
+                ),
+                new StageDefinition(
+                    id: "fase-5-ginyu",
+                    nome: "FASE 5",
+                    subtitulo: "CAPITÃO GINYU",
+                    ativa: true,
+                    sceneName: "Fase5",
+                    onStart: null
+                ),
+                new StageDefinition(
+                    id: "fase-final-freeza",
+                    nome: "FASE FINAL",
+                    subtitulo: "FREEZA",
+                    ativa: true,
+                    sceneName: "Fase Final",
                     onStart: null
                 )
             };

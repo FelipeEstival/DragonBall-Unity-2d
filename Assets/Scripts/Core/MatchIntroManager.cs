@@ -25,8 +25,8 @@ namespace DragonBall.Core
     /// <summary>
     /// Gerencia o fluxo completo de início da partida e visibilidade do HUD:
     /// 1. WaitingToStart: trava controles/IA, mantém HUD 100% oculto e exibe "APERTE QUALQUER TECLA PARA COMEÇAR" pulsando;
-    /// 2. Intro: esconde o prompt suavemente, executa o Teleporte do Goku e o impacto "LUTEM!" mantendo o HUD oculto;
-    /// 3. Fighting: exibe o HUD com fade-in + slide-in (~0.25s), libera controles e ativa a IA do Ginyu;
+    /// 2. Intro: esconde o prompt suavemente, executa o Teleporte do Goku sincronizado com 'SOM DE TELEPORTE' e o impacto "LUTEM!";
+    /// 3. Fighting: exibe o HUD com fade-in + slide-in (~0.25s), libera controles e ativa a IA inimiga;
     /// 4. MatchEnd: estado final sincronizado com MatchEndManager.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -64,9 +64,11 @@ namespace DragonBall.Core
         [Tooltip("CanvasGroup do objeto 'LUTEM!' para controlar o fade-in / fade-out.")]
         [SerializeField] private CanvasGroup lutemCanvasGroup;
 
-        [Header("Áudio (Opcional)")]
+        [Header("Áudio")]
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioClip teleportSfx;
+        [Tooltip("Ponto inicial (em segundos) do áudio de teleporte para cortar o silêncio da ponta.")]
+        [SerializeField, Min(0f)] private float teleportStartOffset = 0.7f;
         [SerializeField] private AudioClip lutemSfx;
 
         [Header("Configuração do Teleporte")]
@@ -104,6 +106,11 @@ namespace DragonBall.Core
         private float inputReadyRealtime;
 
         public MatchFlowState CurrentState { get; private set; } = MatchFlowState.WaitingToStart;
+        public string TeleportTriggerName => teleportTriggerName;
+        public string TeleportStateName => teleportStateName;
+        public float TeleportFallbackDuration => teleportFallbackDuration;
+        public AudioClip TeleportSfx => teleportSfx;
+        public float TeleportStartOffset => teleportStartOffset;
 
         /// <summary>Indica se a sequência de introdução ainda está em andamento.</summary>
         public bool IsIntroPlaying => CurrentState == MatchFlowState.WaitingToStart || CurrentState == MatchFlowState.Intro;
@@ -124,6 +131,7 @@ namespace DragonBall.Core
         {
             Time.timeScale = 1f;
             ResolveReferences();
+            ResolveDefaultAudioClips();
 
             if (lutemBanner != null)
             {
@@ -189,7 +197,6 @@ namespace DragonBall.Core
                 return;
             }
 
-            // Pequena proteção (0.15s) para evitar pular a espera caso uma tecla já estivesse pressionada ao recarregar
             if (Time.realtimeSinceStartup < inputReadyRealtime)
             {
                 return;
@@ -201,9 +208,6 @@ namespace DragonBall.Core
             }
         }
 
-        /// <summary>
-        /// Chamado pelo prompt ("Aperte qualquer tecla / clique") para transicionar de WaitingToStart para Intro.
-        /// </summary>
         public void BeginIntroFromPrompt()
         {
             if (CurrentState != MatchFlowState.WaitingToStart)
@@ -220,9 +224,6 @@ namespace DragonBall.Core
             flowRoutine = StartCoroutine(PlayTransitionAndIntroRoutine());
         }
 
-        /// <summary>
-        /// Inicia diretamente a sequência de introdução (Teleporte + LUTEM!).
-        /// </summary>
         public void StartIntroSequence()
         {
             if (flowRoutine != null)
@@ -236,13 +237,15 @@ namespace DragonBall.Core
             flowRoutine = StartCoroutine(PlayMatchIntroRoutine());
         }
 
-        /// <summary>
-        /// Notificado pelo MatchEndManager quando um dos lutadores é derrotado.
-        /// </summary>
         public void NotifyMatchEnded()
         {
             SetState(MatchFlowState.MatchEnd);
             SetFightersLocked(true);
+        }
+
+        public void HideCombatHud()
+        {
+            HideCombatHudImmediate();
         }
 
         private void EnterWaitingToStartState()
@@ -251,7 +254,6 @@ namespace DragonBall.Core
             SetState(MatchFlowState.WaitingToStart);
             inputReadyRealtime = Time.realtimeSinceStartup + 0.15f;
 
-            // Exibe prompt centralizado pulsando enquanto o HUD permanece 100% oculto
             if (startPromptPanel != null)
             {
                 startPromptPanel.gameObject.SetActive(true);
@@ -274,19 +276,15 @@ namespace DragonBall.Core
 
         private void PrepareInitialLockedState()
         {
-            // 1. Trava controles do jogador e IA do inimigo imediatamente
             SetFightersLocked(true);
 
-            // 2. Mantém o Goku invisível aguardando o Teletransporte (sem desativar o GameObject raiz)
             if (gokuSpriteRenderer != null)
             {
                 gokuSpriteRenderer.enabled = false;
             }
 
-            // 3. Mantém o HUD de combate 100% oculto durante WaitingToStart e Intro
             HideCombatHudImmediate();
 
-            // 4. Garante que o título "LUTEM!" comece oculto
             if (lutemCanvasGroup != null)
             {
                 lutemCanvasGroup.alpha = 0f;
@@ -304,11 +302,7 @@ namespace DragonBall.Core
         private IEnumerator PlayTransitionAndIntroRoutine()
         {
             SetState(MatchFlowState.Intro);
-
-            // Faz o prompt desaparecer suavemente antes de iniciar o teleporte
             yield return StartCoroutine(FadeOutStartPromptRoutine());
-
-            // Executa a introdução completa (HUD permanece oculto até o fim do LUTEM!)
             yield return StartCoroutine(PlayMatchIntroRoutine());
         }
 
@@ -318,13 +312,12 @@ namespace DragonBall.Core
             HideCombatHudImmediate();
             OnIntroStarted?.Invoke();
 
-            // Pausa breve de antecipação na arena
             if (delayBeforeTeleport > 0f)
             {
                 yield return new WaitForSecondsRealtime(delayBeforeTeleport);
             }
 
-            // 1. Goku surge com o Teletransporte (Instant Transmission)
+            // 1. Goku surge com o Teletransporte + 'SOM DE TELEPORTE' sincronizado
             yield return StartCoroutine(PlayGokuTeleportRoutine());
 
             if (delayAfterTeleport > 0f)
@@ -351,7 +344,7 @@ namespace DragonBall.Core
             while (CurrentState == MatchFlowState.WaitingToStart)
             {
                 phase += Time.unscaledDeltaTime * promptPulseFrequency * Mathf.PI * 2f;
-                float wave = 0.5f - 0.5f * Mathf.Cos(phase); // 0..1 suave
+                float wave = 0.5f - 0.5f * Mathf.Cos(phase);
 
                 if (startPromptCanvasGroup != null)
                 {
@@ -476,7 +469,7 @@ namespace DragonBall.Core
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float eased = 1f - Mathf.Pow(1f - t, 3f); // Ease-Out cúbico limpo
+                float eased = 1f - Mathf.Pow(1f - t, 3f);
 
                 combatHudRoot.anchoredPosition = Vector2.Lerp(startPos, combatHudBaseAnchoredPos, eased);
                 if (combatHudCanvasGroup != null)
@@ -498,14 +491,13 @@ namespace DragonBall.Core
 
         private IEnumerator PlayGokuTeleportRoutine()
         {
-            PlayClipIfAssigned(teleportSfx);
-
             if (gokuAnimator == null || gokuAnimator.runtimeAnimatorController == null)
             {
                 if (gokuSpriteRenderer != null)
                 {
                     gokuSpriteRenderer.enabled = true;
                 }
+                PlayClipIfAssigned(teleportSfx, teleportStartOffset);
                 yield return new WaitForSeconds(teleportFallbackDuration);
                 yield break;
             }
@@ -514,8 +506,7 @@ namespace DragonBall.Core
             bool hasState = gokuAnimator.HasState(0, stateHash);
             bool hasTrigger = HasAnimatorParameter(gokuAnimator, teleportTriggerName, AnimatorControllerParameterType.Trigger);
 
-            // Inicia o estado de teleporte e força Update(0f) ANTES de exibir o SpriteRenderer
-            // para evitar qualquer "piscada" de 1 frame no sprite de Idle.
+            // Inicia o frame 0 da animação de teleporte e dispara o som cortado no exato mesmo frame
             if (hasState)
             {
                 gokuAnimator.Play(stateHash, 0, 0f);
@@ -533,6 +524,7 @@ namespace DragonBall.Core
                 {
                     gokuSpriteRenderer.enabled = true;
                 }
+                PlayClipIfAssigned(teleportSfx, teleportStartOffset);
                 yield return new WaitForSeconds(teleportFallbackDuration);
                 yield break;
             }
@@ -541,6 +533,7 @@ namespace DragonBall.Core
             {
                 gokuSpriteRenderer.enabled = true;
             }
+            PlayClipIfAssigned(teleportSfx, teleportStartOffset);
 
             // Aguarda o Animator entrar no estado de teleporte (até 0.25s de tolerância)
             float waitEnterTimer = 0f;
@@ -556,7 +549,7 @@ namespace DragonBall.Core
                 yield return null;
             }
 
-            // Aguarda o clip concluir (sem loop) com teto de segurança
+            // Aguarda o clip concluir com teto de segurança
             float elapsed = 0f;
             float maxWait = Mathf.Max(teleportFallbackDuration + 0.5f, 1.5f);
             while (elapsed < maxWait)
@@ -584,7 +577,6 @@ namespace DragonBall.Core
             lutemBanner.gameObject.SetActive(true);
             PlayClipIfAssigned(lutemSfx);
 
-            // Fase A: Slam-in (vem grande com aceleração e bate na tela com squash)
             float elapsed = 0f;
             while (elapsed < lutemSlamDuration)
             {
@@ -603,10 +595,8 @@ namespace DragonBall.Core
                 yield return null;
             }
 
-            // Micro screen shake no impacto do "LUTEM!"
             CameraController2D.RequestShake(0.32f);
 
-            // Fase B: Rebote rápido do squash para a escala final (1.0)
             elapsed = 0f;
             while (elapsed < lutemSettleDuration)
             {
@@ -631,13 +621,11 @@ namespace DragonBall.Core
                 lutemCanvasGroup.alpha = 1f;
             }
 
-            // Fase C: Pausa dramática na tela
             if (lutemHoldDuration > 0f)
             {
                 yield return new WaitForSecondsRealtime(lutemHoldDuration);
             }
 
-            // Fase D: Desaparece com fade-out + leve expansão
             elapsed = 0f;
             while (elapsed < lutemFadeOutDuration)
             {
@@ -804,7 +792,50 @@ namespace DragonBall.Core
             }
         }
 
-        private void PlayClipIfAssigned(AudioClip clip)
+        private void ResolveDefaultAudioClips()
+        {
+            if (teleportSfx == null)
+            {
+                teleportSfx = Resources.Load<AudioClip>("SOM DE TELEPORTE");
+#if UNITY_EDITOR
+                if (teleportSfx == null)
+                {
+                    teleportSfx = FindProjectAudioClip("SOM DE TELEPORTE");
+                }
+#endif
+            }
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            ResolveDefaultAudioClips();
+        }
+
+        private static AudioClip FindProjectAudioClip(string exactName)
+        {
+            string[] guids = UnityEditor.AssetDatabase.FindAssets($"{exactName} t:AudioClip");
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                AudioClip clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (clip != null && string.Equals(clip.name, exactName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return clip;
+                }
+            }
+
+            if (guids.Length > 0)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            }
+
+            return null;
+        }
+#endif
+
+        private void PlayClipIfAssigned(AudioClip clip, float startOffset = 0f)
         {
             if (clip == null)
             {
@@ -817,7 +848,24 @@ namespace DragonBall.Core
                 audioSource.playOnAwake = false;
             }
 
-            audioSource.PlayOneShot(clip);
+            float effectiveSfx = SoundManager.HasInstance
+                ? SoundManager.Instance.EffectiveSfxVolume
+                : GameSettings.MasterVolume * GameSettings.SfxVolume;
+            audioSource.volume = Mathf.Clamp01(effectiveSfx);
+
+            if (startOffset > 0f)
+            {
+                float safeTime = Mathf.Clamp(startOffset, 0f, Mathf.Max(0f, clip.length - 0.02f));
+                audioSource.Stop();
+                audioSource.clip = clip;
+                audioSource.loop = false;
+                audioSource.time = safeTime;
+                audioSource.Play();
+            }
+            else
+            {
+                audioSource.PlayOneShot(clip);
+            }
         }
 
         private static bool HasAnimatorParameter(Animator anim, string paramName, AnimatorControllerParameterType type)
